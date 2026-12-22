@@ -5,6 +5,10 @@
 ```
 index.html            built app (HTML + CSS + JS + session data inlined)
 voices/*.mp3          one audio sprite per voice; offsets are inside index.html
+icon.svg              favicon (browser tab)
+icon-192/512.png      home-screen icons (maskable), listed in manifest.json
+apple-touch-icon.png  iPhone home-screen icon
+manifest.json         lets "Add to home screen" open it like an app
 src/
   figure.py           2D stick-figure geometry (Python side) + cairo drawing for contact sheets
   poses.py            pose library: every pose as joint angles
@@ -15,6 +19,7 @@ src/
   tts_gen.py          renders every cue with Kokoro TTS into clips/{voice}/{hash}.wav
   build_app.py        joins clips into sprites, prunes overlapping cues, writes app/index.html
   app_template.html   the app itself; build_app fills in the session data and voice list
+  make_icons.py       draws the logo into icon.svg, the PNG icons and manifest.json
   sheet.py            contact sheet of poses (sheet.png) for checking poses by eye
   tests/              headless Chrome (Playwright) checks: errors, theme, audio, zoom, poses
 ```
@@ -36,7 +41,7 @@ Per-segment spec `C[name]`: `rep` cues spoken on each loop transition ("Exhale, 
 2. Adds the Turkish fields via `tr.tr_text()`.
 3. Per voice: trims each clip, joins them into one MP3 sprite (64 kbps mono) and records offsets.
 4. Drops optional cues that would overlap using the real clip lengths, and consecutive duplicates.
-5. Writes `app/index.html` and `app/voices/*.mp3`. Copy them to the repo root to update the site.
+5. Writes `app/index.html` and `app/voices/*.mp3`. `python3 make_icons.py` writes the icons and manifest into `app/`. Copy them to the repo root to update the site.
 
 Run from `src/`: `python3 tts_gen.py texts_en.json` (needs `kokoro-onnx` and the Kokoro model files; the path is set at the top of the file), then `python3 build_app.py`.
 
@@ -46,5 +51,6 @@ Run from `src/`: `python3 tts_gen.py texts_en.json` (needs `kokoro-onnx` and the
 - **Breath:** inhale/exhale cues drive a diaphragmatic breath (belly and lower ribs widen, shoulders stay still).
 - **Camera:** zoom 1–5× follows the body and moves toward the head as you zoom in.
 - **Audio:** WebAudio schedules sprite slices about 1.2 s ahead; countdown beeps in the last 3 s; "device Turkish" uses `speechSynthesis`.
-- **Start screen:** "wawa awen" brand line above the series title.
+- **Logo:** the sitelen pona glyphs *wawa* (a figure with raised arms) stacked on *awen* (legs planted), which together read as a person in Urdhva Hastasana. Lilac `#b79cff` on `#0c0c0e`.
+- **Start screen:** the logo mark and "wawa awen" above the series title.
 - **UI:** TR/EN, voice picker, beeps toggle, yin-yang dark/light button (`data-mode`), accent swatches; position and settings saved in `localStorage`.

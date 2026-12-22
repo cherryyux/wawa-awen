@@ -1,6 +1,8 @@
 # wawa awen
 
-*toki pona: "lasting strength"*. Follow-along yoga + workout sessions. More series will be added.
+<img src="icon-192.png" width="96" alt="wawa awen logo">
+
+*toki pona: "lasting strength"*. The logo is the sitelen pona glyphs wawa and awen stacked: a figure with arms raised, feet planted. Follow-along yoga + workout sessions. More series will be added.
 
 ## Series 1: Full Body Flow
 
@@ -13,6 +15,7 @@ A 74-minute follow-along session that combines yoga and workout: warm-up, yoga c
 - Dark / light mode (yin-yang button) and accent colours
 - Zoom on the avatar (+ / −, mouse wheel or pinch)
 - Picks up where you left off
+- Add it to your phone's home screen and it opens like an app
 
 ---
 

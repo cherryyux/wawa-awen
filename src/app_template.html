@@ -4,7 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>wawa awen · Full Body Flow</title>
-<meta name="claude:search" content="A guided follow-along workout player for a 73-minute full body session: yoga warm-up, yoga cardio, leg and arm toning, core and a long cool-down. Animated figures demonstrate every move while a calm voice cues each step, with a countdown timer, what comes next, and a section bar to jump around. Like a home workout video, but pausable, with a choice of voices and light or dark mode.">
+<meta name="claude:search" content="A guided follow-along workout player for a 74-minute full body session: yoga warm-up, yoga cardio, leg and arm toning, core and a long cool-down. Animated figures demonstrate every move while a calm voice cues each step, with a countdown timer, what comes next, and a section bar to jump around. Like a home workout video, but pausable, with a choice of voices and light or dark mode.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0c0c0e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500&display=swap">
 <style>
@@ -44,6 +48,7 @@ button,select{font:inherit;color:inherit}
 .start[hidden]{display:none}
 .start div{text-align:center}
 .start h1{font:700 clamp(32px,5vw,52px)/1.05 "Inter Tight",Inter,sans-serif;color:var(--ink);margin:0 0 6px}
+.start .mark{display:block;width:72px;height:72px;margin:0 auto 12px;color:var(--accs)}
 .start .brand{font:600 15px/1 "Inter Tight",Inter,sans-serif;letter-spacing:.32em;color:var(--accs);margin:0 0 14px}
 .start p{margin:0 0 22px;color:var(--muted)}
 .go{background:var(--accs);color:var(--onacc);border:0;border-radius:999px;padding:14px 34px;font:600 18px/1 "Inter Tight",Inter,sans-serif;cursor:pointer;min-height:48px}
@@ -56,6 +61,7 @@ button,select{font:inherit;color:inherit}
 <div class="bar" id="bar"></div>
 <div class="zoom" id="zoomBox"><button class="zb" id="zIn" aria-label="Zoom in">+</button><button class="zb" id="zOut" aria-label="Zoom out">−</button></div>
 <div class="start" id="start"><div>
+<svg class="mark" viewBox="-20 0 140 140" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 8L31 40M80 8L69 40"/><ellipse cx="50" cy="45" rx="13" ry="17"/><path d="M14 128H30L50 72L70 128H86"/></svg>
 <p class="brand">wawa awen</p>
 <h1>Full Body Flow</h1>
 <p id="startSub">Warm-up · Yoga cardio · Legs · Arms · Core · Cool-down</p>
