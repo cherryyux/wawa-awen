@@ -833,9 +833,10 @@ $('lang').addEventListener('click', () => {
 });
 const bb = $('beep'); bb.setAttribute('aria-pressed', String(beeps));
 bb.addEventListener('click', () => {beeps = !beeps; store.set('beeps', beeps); bb.setAttribute('aria-pressed', String(beeps))});
-const SW = [['Lime', 'Lime', '#a3e635'], ['Acid', 'Asit', '#c8ff2e'], ['Lilac', 'Lila', '#b79cff'], ['Coral', 'Mercan', '#ff7a59'],
+const SW = [['Lime', 'Lime', '#a3e635'], ['Lilac', 'Lila', '#b79cff'], ['Coral', 'Mercan', '#ff7a59'],
   ['Sky', 'Gök', '#5cc8ff'], ['Pink', 'Pembe', '#ff6fb5'], ['Mono', 'Mono', 'mono']];
 let acc = store.get('acc', '#a3e635');
+if (!SW.some(s => s[2] === acc)) acc = '#a3e635';  // a colour that was removed (e.g. Acid) falls back to Lime
 function setAcc(v){
   acc = v; store.set('acc', v);
   const root = document.documentElement.style;

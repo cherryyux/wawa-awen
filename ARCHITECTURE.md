@@ -53,4 +53,4 @@ Run from `src/`: `python3 tts_gen.py texts_en.json` (needs `kokoro-onnx` and the
 - **Audio:** WebAudio schedules sprite slices about 1.2 s ahead; countdown beeps in the last 3 s; "device Turkish" uses `speechSynthesis`.
 - **Logo:** the sitelen pona glyphs *wawa* (a figure with raised arms) stacked on *awen* (legs planted), which together read as a person in Urdhva Hastasana. Lime `#a3e635` on `#0c0c0e`.
 - **Start screen:** the logo mark and "wawa awen" above the series title.
-- **UI:** TR/EN, voice picker, beeps toggle, yin-yang dark/light button (`data-mode`), accent swatches (Lime default, Acid, Lilac, Coral, Sky, Pink, Mono); position and settings saved in `localStorage`.
+- **UI:** TR/EN, voice picker, beeps toggle, yin-yang dark/light button (`data-mode`), accent swatches (Lime default, Lilac, Coral, Sky, Pink, Mono; a saved colour that no longer exists falls back to Lime); position and settings saved in `localStorage`.
