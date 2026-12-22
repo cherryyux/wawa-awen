@@ -4,7 +4,7 @@ and app/apple-touch-icon.png (iPhone home screen), plus app/manifest.json."""
 import json, os
 import cairocffi as cairo
 
-BG, ACC = '#0c0c0e', '#b79cff'
+BG, ACC = '#0c0c0e', '#a3e635'
 # mark geometry in its own units (x 14..86, y 4..132, centre 50,68)
 ARMS = [((20, 8), (31, 40)), ((80, 8), (69, 40))]
 OVAL = (50, 45, 13, 17)

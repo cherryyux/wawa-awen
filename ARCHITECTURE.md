@@ -47,10 +47,10 @@ Run from `src/`: `python3 tts_gen.py texts_en.json` (needs `kokoro-onnx` and the
 
 ## App (`app_template.html`)
 - **Timeline:** `SEGS` → `PARTS`; poses interpolate with shortest-angle blending, or crossfade when the view changes.
-- **Figure:** canvas drawing of the avatar: skin in the accent colour, black shorts and crop top, curly hair with bangs, 8 long rastas (2 fuchsia/purple), 2 braids beside the face (fuchsia/purple/black, black ties), big eyes, round black lips, hands, feet, joint rings. Hair moves with Verlet physics.
+- **Figure:** canvas drawing of the avatar: skin in the accent colour (lime by default), freckles over the nose and cheeks, black shorts and crop top, curly hair with bangs, 8 long rastas (2 fuchsia/purple), 2 braids beside the face (fuchsia/purple/black, black ties), big eyes, round black lips, hands, feet, joint rings. Hair moves with Verlet physics.
 - **Breath:** inhale/exhale cues drive a diaphragmatic breath (belly and lower ribs widen, shoulders stay still).
 - **Camera:** zoom 1–5× follows the body and moves toward the head as you zoom in.
 - **Audio:** WebAudio schedules sprite slices about 1.2 s ahead; countdown beeps in the last 3 s; "device Turkish" uses `speechSynthesis`.
-- **Logo:** the sitelen pona glyphs *wawa* (a figure with raised arms) stacked on *awen* (legs planted), which together read as a person in Urdhva Hastasana. Lilac `#b79cff` on `#0c0c0e`.
+- **Logo:** the sitelen pona glyphs *wawa* (a figure with raised arms) stacked on *awen* (legs planted), which together read as a person in Urdhva Hastasana. Lime `#a3e635` on `#0c0c0e`.
 - **Start screen:** the logo mark and "wawa awen" above the series title.
-- **UI:** TR/EN, voice picker, beeps toggle, yin-yang dark/light button (`data-mode`), accent swatches; position and settings saved in `localStorage`.
+- **UI:** TR/EN, voice picker, beeps toggle, yin-yang dark/light button (`data-mode`), accent swatches (Lime default, Acid, Lilac, Coral, Sky, Pink, Mono); position and settings saved in `localStorage`.

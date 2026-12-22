@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500&display=swap">
 <style>
-:root{color-scheme:light dark;--acc:#b79cff;
+:root{color-scheme:light dark;--acc:#a3e635;
 --bg:light-dark(#f4f4f2,#0b0b0c);--panel:light-dark(#ffffff,#131315);--ink:light-dark(#121214,#f4f4f5);--muted:light-dark(#6c6c72,#8f8f97);
 --line:light-dark(#dcdcd8,#27272b);--mat:light-dark(#e6e6e2,#19191c);--floor:light-dark(#cfcfca,#2a2a2e);
 --fig:light-dark(color-mix(in srgb,var(--acc) 62%,#000),var(--acc));--fig2:light-dark(color-mix(in srgb,var(--acc) 40%,#f4f4f2),color-mix(in srgb,var(--acc) 38%,#0b0b0c));
@@ -376,17 +376,23 @@ function drawFace(c, p, g, T, S, K, stage){
     line([at(cx0 - w * .44, cy0 + hh * .02), at(cx0, cy0 - hh * .06), at(cx0 + w * .44, cy0 + hh * .02)], '#3a3a40', .03);
     c.fillStyle = 'rgba(255,255,255,.3)'; E(cx0 + w * .24, cy0 - hh * .3, w * .07, hh * .045); E(cx0 - w * .12, cy0 + hh * .3, w * .06, hh * .035);
   };
+  const freckles = pts => {c.fillStyle = 'rgba(0,0,0,.3)';
+    for (const [x, y, r] of pts){const q = at(x, y); c.beginPath(); c.arc(q[0], q[1], Math.max(.5, r * R * S), 0, 7); c.fill()}};
   if (!f){
     const pp = rot(u, -90);
     eye(-.34, -.14, .5, .21, -1); eye(.34, -.14, .5, .21, 1);
     line([at(-.6, .16), at(-.38, .23), at(-.16, .17)], K.hair, .04); line([at(.16, .17), at(.38, .23), at(.6, .16)], K.hair, .04);
     line([at(.0, -.24), at(.04, -.34), at(-.03, -.37)], K.joint, .03);
+    freckles([[-.53, -.33, .026], [-.44, -.29, .02], [-.38, -.38, .028], [-.29, -.32, .018], [-.48, -.43, .018], [-.23, -.4, .022], [-.58, -.4, .016],
+      [-.11, -.27, .017], [.09, -.29, .018], [-.01, -.3, .014],
+      [.5, -.32, .024], [.42, -.39, .028], [.35, -.3, .018], [.27, -.37, .021], [.55, -.41, .017], [.46, -.46, .018], [.21, -.31, .015]]);
     lips(0, -.63, .66, .36);
   } else {
     // nose and chin on the profile
     c.fillStyle = K.skin; c.beginPath(); c.moveTo(...at(.88, .05)); c.quadraticCurveTo(...at(1.16, -.2), ...at(1.0, -.3)); c.lineTo(...at(.8, -.3)); c.closePath(); c.fill();
     c.beginPath(); c.moveTo(...at(.75, -.55)); c.quadraticCurveTo(...at(.95, -.62), ...at(.78, -.86)); c.lineTo(...at(.5, -.8)); c.closePath(); c.fill();
     eye(.58, -.04, .38, .19, 1);
+    freckles([[.55, -.3, .026], [.66, -.27, .02], [.62, -.38, .028], [.74, -.33, .022], [.5, -.4, .02], [.82, -.25, .017], [.7, -.44, .018], [.44, -.32, .016]]);
     line([at(.42, .18), at(.62, .24), at(.82, .18)], K.hair, .04);
     c.fillStyle = K.lip;
     for (const [x, y, rx, ry] of [[.9, -.5, .15, .1], [.88, -.66, .17, .12]]){const p0 = at(x, y), ang = Math.atan2(-u[1], u[0]) - Math.PI / 2;
@@ -827,9 +833,9 @@ $('lang').addEventListener('click', () => {
 });
 const bb = $('beep'); bb.setAttribute('aria-pressed', String(beeps));
 bb.addEventListener('click', () => {beeps = !beeps; store.set('beeps', beeps); bb.setAttribute('aria-pressed', String(beeps))});
-const SW = [['Lilac', 'Lila', '#b79cff'], ['Acid', 'Asit', '#c8ff2e'], ['Coral', 'Mercan', '#ff7a59'],
+const SW = [['Lime', 'Lime', '#a3e635'], ['Acid', 'Asit', '#c8ff2e'], ['Lilac', 'Lila', '#b79cff'], ['Coral', 'Mercan', '#ff7a59'],
   ['Sky', 'Gök', '#5cc8ff'], ['Pink', 'Pembe', '#ff6fb5'], ['Mono', 'Mono', 'mono']];
-let acc = store.get('acc', '#b79cff');
+let acc = store.get('acc', '#a3e635');
 function setAcc(v){
   acc = v; store.set('acc', v);
   const root = document.documentElement.style;
