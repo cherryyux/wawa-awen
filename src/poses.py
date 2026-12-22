@@ -71,6 +71,17 @@ S['crescent'] = P(t=92, h=95, ua1=95, fa1=94, ua2=98, fa2=96,
 S['warrior1'] = P(t=92, h=95, ua1=95, fa1=94, ua2=98, fa2=96,
                   th1=-25, sh1=-95, ft1=0, th2=-133, sh2=-133, ft2=-12)
 S['warrior1_l'] = swap_legs(S['warrior1'])
+# sun B: right foot steps between the hands (back heel up), then the back heel grounds before rising to warrior one
+S['lunge_hands'] = P(t=10, h=-5, spine=0.02, ua1=-86, fa1=-88, hd1=0, ua2=-90, fa2=-90, hd2=0,
+                     th1=-10, sh1=-95, ft1=0, th2=-145, sh2=-145, ft2=-50)
+S['lunge_hands_l'] = swap_legs(S['lunge_hands'])
+S['w1_prep'] = P(t=55, h=48, ua1=-92, fa1=-96, ua2=-95, fa2=-99,
+                 th1=-25, sh1=-95, ft1=0, th2=-133, sh2=-133, ft2=-12)
+S['w1_prep_l'] = swap_legs(S['w1_prep'])
+# seated with legs straight (Dandasana) for ankle circles: flexed, halfway, pointed
+S['staff'] = P(t=95, h=88, ua1=-100, fa1=-100, ua2=-102, fa2=-102, th1=0, sh1=0, ft1=85, th2=-1, sh2=-1, ft2=83)
+S['staff_mid'] = mod(S['staff'], ft1=50, ft2=48)
+S['staff_point'] = mod(S['staff'], ft1=15, ft2=13)
 S['kneedrive'] = P(t=88, h=90, ua1=-125, fa1=-70, ua2=-55, fa2=10,
                    th1=-90, sh1=-90, ft1=0, th2=12, sh2=-92, ft2=-15)
 S['crescent_run'] = mod(S['crescent'], ua1=-60, fa1=0, ua2=-125, fa2=-75)
@@ -122,6 +133,9 @@ def seat(**kw):
 S['seat'] = seat(ua1=-62, fa1=-22, ua2=-118, fa2=-158)
 S['seat_heart'] = seat(ua1=-112, fa1=128, hd1=95, ua2=-68, fa2=52, hd2=85)
 S['seat_shrug'] = mod(S['seat'], shrug=0.05, ua1=-56, ua2=-124)
+S['seat_sh_up'] = mod(S['seat'], shrug=0.06, ua1=-60, ua2=-120)
+S['seat_sh_fwd'] = mod(S['seat'], ua1=-72, fa1=-40, ua2=-108, fa2=-140)   # shoulders roll in and forward
+S['seat_sh_back'] = mod(S['seat'], ua1=-52, fa1=-14, ua2=-128, fa2=-166)  # shoulders roll back, chest opens
 S['seat_tilt_r'] = mod(S['seat'], h=70)
 S['seat_tilt_l'] = mod(S['seat'], h=110)
 S['seat_out'] = seat(ua1=0, fa1=0, ua2=180, fa2=180)
@@ -131,6 +145,12 @@ S['seat_front'] = seat(ua1=-25, fa1=-25, ua2=205, fa2=205, Ls=dict(ua1=0.32, fa1
 S['seat_up'] = seat(ua1=88, fa1=88, ua2=92, fa2=92)
 S['seat_squeeze'] = seat(ua1=-55, fa1=-20, ua2=235, fa2=200, Ls=dict(ua1=0.6, fa1=0.35, ua2=0.6, fa2=0.35, hd1=0.6, hd2=0.6))
 S['seat_cactus'] = seat(ua1=0, fa1=90, ua2=180, fa2=90)
+# wrist circles: arms reach forward, hands trace up, out, down, in
+_WR = dict(ua1=-25, fa1=-25, ua2=205, fa2=205, Ls=dict(ua1=0.32, fa1=0.32, ua2=0.32, fa2=0.32, hd1=1.0, hd2=1.0))
+S['seat_wr_up'] = seat(hd1=80, hd2=100, **_WR)
+S['seat_wr_out'] = seat(hd1=-5, hd2=185, **_WR)
+S['seat_wr_down'] = seat(hd1=-80, hd2=260, **_WR)
+S['seat_wr_in'] = seat(hd1=175, hd2=5, **_WR)
 S['seat_cactus_hi'] = seat(ua1=8, fa1=95, ua2=172, fa2=85)
 S['seat_cactus_fwd'] = seat(ua1=0, fa1=-55, ua2=180, fa2=235, Ls=dict(fa1=0.4, fa2=0.4, hd1=0.6, hd2=0.6))
 S['seat_elbows_in'] = seat(ua1=150, fa1=90, ua2=30, fa2=90, Ls=dict(ua1=0.55, ua2=0.55))

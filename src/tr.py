@@ -29,7 +29,7 @@ NAMES = {
 }
 NAMES["Side plank L"] = "Yan plank sol"; NAMES["Side plank R"] = "Yan plank sağ"
 TIPS = {
-    "Mat, water, and about seventy-five minutes.": "Mat, su ve yaklaşık 75 dakika.",
+    "Mat, water, and about seventy-five minutes.": "Mat, su ve yaklaşık 75 dakika.", "Mat, water, and about eighty minutes.": "Mat, su ve yaklaşık 80 dakika.",
     "Slow breaths. Shoulders down, neck soft.": "Yavaş nefes. Omuzlar aşağıda, boyun yumuşak.",
     "Inhale: belly down, gaze up. Exhale: round the back.": "Nefes al: göbek aşağı, bakış yukarı. Ver: sırtı yuvarla.",
     "Opposite arm and leg. Hips stay level.": "Çapraz kol ve bacak. Kalça düz kalsın.",
@@ -299,4 +299,25 @@ CUE_MAP.update({
         "Yan yat, başını alttaki kolunun üstüne bırak. Üstteki dizi bük, o ayağı öne bas.",
     "Head rests on your bottom arm. Kick the top leg up, stop, then lift the bottom leg to tap the feet together.":
         "Başın alttaki kolunun üstünde. Üstteki bacağı yukarı savur, dur, sonra alttaki bacağı kaldırıp ayakları birbirine değdir.",
+})
+CUE_MAP.update({
+    "Inhale, down dog.": "Nefes al, aşağı bakan köpek.",
+    "Exhale, step forward.": "Nefes ver, öne adım.",
+})
+NAMES.update({"Wrists and ankles": "El ve ayak bilekleri"})
+TIPS.update({"Slow circles, both directions.": "Yavaş daireler, iki yöne de."})
+CUE_MAP.update({
+    "Roll your shoulders forward. Up, forward and down.": "Omuzlarını öne doğru çevir. Yukarı, öne ve aşağı.",
+    "Now roll them back. Up, back and down, away from your ears.": "Şimdi geriye çevir. Yukarı, geri ve aşağı, kulaklarından uzağa.",
+    "Exhale, roll forward and down.": "Nefes ver, öne ve aşağı çevir.",
+    "Reach your arms forward and circle your wrists, slowly.": "Kollarını öne uzat, bileklerini yavaşça çevir.",
+    "Now the other direction.": "Şimdi diğer yöne.",
+    "Stretch your legs out in front, Dandasana. Circle your ankles, slowly.": "Bacaklarını öne uzat, Dandasana. Ayak bileklerini yavaşça çevir.",
+    "Other direction. Then point and flex your feet.": "Diğer yöne. Sonra ayaklarını uzat ve kendine çek.",
+    "Inhale, slow circles.": "Nefes al, yavaş daireler.", "Exhale, soften.": "Nefes ver, gevşe.",
+    "Inhale, right foot between your hands.": "Nefes al, sağ ayak ellerin arasına.",
+    "Inhale, left foot between your hands.": "Nefes al, sol ayak ellerin arasına.",
+    "Exhale, ground the back heel. Square your hips.": "Nefes ver, arka topuğu yere bas. Kalçanı öne çevir.",
+    "Inhale, rise up. Warrior one.": "Nefes al, yüksel. Savaşçı bir.", "Inhale, warrior one.": "Nefes al, savaşçı bir.",
+    "Exhale, stay. Sink a little deeper.": "Nefes ver, kal. Biraz daha derine in.",
 })

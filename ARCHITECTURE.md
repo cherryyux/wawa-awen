@@ -31,10 +31,11 @@ Helpers: `mirror()` flips a pose to the other side, `swap_sides()`, `swap_legs()
 Side-lying poses share `LIE` (torso flat on the floor, head resting on the bottom arm reaching overhead).
 
 ## Session (`session.py`)
-`seg(name, duration, parts, cues, tip=…)` builds one exercise. Parts are `hold(t, pose)`, `loop(t, [poses], period)` or `flow([...])` (sun salutations, one pose per breath). Cues are `(time, text)`. `build()` applies the Sanskrit rewrites, runs `coach.enrich()` and returns JSON: sections, segments, unique cue texts and the Sanskrit name map.
+`seg(name, duration, parts, cues, tip=…)` builds one exercise. Parts are `hold(t, pose)`, `loop(t, [poses], period)` or `flow([...])` (sun salutations, one pose per breath).
+Sun salutations follow Maya's own breath pattern: one inhale in down dog, exhale step forward, inhale half lift, exhale fold. In Sun B each warrior side is: inhale foot between the hands, exhale ground the back heel, inhale rise to warrior one, exhale + inhale stay, exhale to plank. Cues are `(time, text)`. `build()` applies the Sanskrit rewrites, runs `coach.enrich()` and returns JSON: sections, segments, unique cue texts and the Sanskrit name map.
 
 ## Coaching (`coach.py`)
-Per-segment spec `C[name]`: `rep` cues spoken on each loop transition ("Exhale, lift." / "Inhale, lower."), `breath` lists for holds, `tips`. Fast reps are combined into one cue per out-and-back. Optional cues may be shifted or dropped by the build if they would overlap; rep cues never move.
+Per-segment spec `C[name]`: `rep` cues spoken on each loop transition (`rep_parts` gives one loop of a segment its own, e.g. shoulders rolling forward, then back) ("Exhale, lift." / "Inhale, lower."), `breath` lists for holds, `tips`. Fast reps are combined into one cue per out-and-back. Optional cues may be shifted or dropped by the build if they would overlap; rep cues never move.
 
 ## Build (`build_app.py`)
 1. Checks `texts_en.json` matches the session (if not, regenerate voices with `tts_gen.py`).

@@ -13,7 +13,7 @@ POSE_SK = {
  'revtable_dip': 'Ardha Purvottanasana', 'pigeon': 'Eka Pada Rajakapotasana', 'pigeon_m': 'Eka Pada Rajakapotasana',
  'pigeon_fold': 'Eka Pada Rajakapotasana', 'pigeon_fold_m': 'Eka Pada Rajakapotasana', 'seatfold': 'Paschimottanasana',
  'twist': 'Supta Matsyendrasana', 'twist_l': 'Supta Matsyendrasana', 'kneeschest': 'Apanasana', 'savasana': 'Savasana',
- 'seat': 'Sukhasana', 'seat_tilt_r': 'Sukhasana', 'seat_tilt_l': 'Sukhasana', 'seat_shrug': 'Sukhasana',
+ 'seat': 'Sukhasana', 'seat_tilt_r': 'Sukhasana', 'seat_tilt_l': 'Sukhasana', 'seat_shrug': 'Sukhasana', 'seat_sh_up': 'Sukhasana', 'seat_sh_fwd': 'Sukhasana', 'seat_sh_back': 'Sukhasana', 'seat_wr_up': 'Sukhasana', 'seat_wr_out': 'Sukhasana', 'seat_wr_down': 'Sukhasana', 'seat_wr_in': 'Sukhasana', 'staff': 'Dandasana', 'staff_mid': 'Dandasana', 'staff_point': 'Dandasana', 'w1_prep': 'Virabhadrasana I', 'w1_prep_l': 'Virabhadrasana I',
  'sidebend_l': 'Indudalasana', 'sidebend_r': 'Indudalasana', 'rise_toes': 'Utkatasana',
 }
 # voice cue rewrites (old English -> English with Sanskrit), with Turkish captions
@@ -38,6 +38,8 @@ CUE = {
  "Exhale, downward dog. Hips up and back.": ("Exhale, Adho Mukha Svanasana. Hips up and back.", "Nefes ver, Adho Mukha Svanasana. Kalça yukarı ve geri."),
  "Inhale, step forward. Halfway lift.": ("Inhale, step forward. Ardha Uttanasana.", "Nefes al, öne adım. Ardha Uttanasana."),
  "Exhale, fold. Let your head hang.": ("Exhale, Uttanasana. Let your head hang.", "Nefes ver, Uttanasana. Başını sarkıt."),
+ "Inhale in downward dog. Lengthen your spine.": ("Inhale in Adho Mukha Svanasana. Lengthen your spine.", "Adho Mukha Svanasana'da nefes al. Omurganı uzat."),
+ "Exhale, step forward. Fold.": ("Exhale, step forward. Uttanasana.", "Nefes ver, öne adım. Uttanasana."),
  "Inhale, rise all the way up. Arms overhead.": ("Inhale, rise all the way up. Urdhva Hastasana.", "Nefes al, tamamen yüksel. Urdhva Hastasana."),
  "Exhale, tadasana. Arms by your sides.": ("Exhale, Tadasana. Arms by your sides.", "Nefes ver, Tadasana. Kollar yanlarda."),
  # cardio / arms / core / cool-down
@@ -64,19 +66,23 @@ CUE = {
 SUN_A_FAST_SK = [('arms_up', 'Inhale, Urdhva Hastasana.', 'Inhale, arms up.'), ('fold', 'Exhale, Uttanasana.'), ('halflift', 'Inhale, Ardha Uttanasana.'),
                  ('plank', 'Exhale, step back. Phalakasana.'), ('plank', 'Inhale, Phalakasana.'), ('chaturanga', 'Exhale, Chaturanga.'),
                  ('updog', 'Inhale, Urdhva Mukha Svanasana.'), ('downdog', 'Exhale, Adho Mukha Svanasana.'),
+                 ('downdog', 'Inhale, Adho Mukha Svanasana.'), ('fold', 'Exhale, step forward. Uttanasana.'),
                  ('halflift', 'Inhale, Ardha Uttanasana.'), ('fold', 'Exhale, Uttanasana.'),
                  ('arms_up', 'Inhale, Urdhva Hastasana.'), ('mountain', 'Exhale, Tadasana.')]
 VIN_SK = [('plank', 'Exhale, step back. Phalakasana.'), ('plank', 'Inhale, Phalakasana.'), ('chaturanga', 'Exhale, Chaturanga.'),
           ('updog', 'Inhale, Urdhva Mukha Svanasana.'), ('downdog', 'Exhale, Adho Mukha Svanasana.')]
 SUN_B_FAST_SK = ([('chair', 'Inhale, Utkatasana. Arms up.', 'Inhale, Utkatasana.'), ('fold', 'Exhale, Uttanasana.'), ('halflift', 'Inhale, Ardha Uttanasana.')] + VIN_SK +
-                 [('warrior1', 'Inhale, Virabhadrasana One.')] + VIN_SK +
-                 [('warrior1_l', 'Inhale, Virabhadrasana One.')] + VIN_SK +
-                 [('halflift', 'Inhale, Ardha Uttanasana.'), ('fold', 'Exhale, Uttanasana.'), ('chair', 'Inhale, Utkatasana.'),
+                 [('lunge_hands', 'Inhale, right foot forward.'), ('w1_prep', 'Exhale, ground the back heel.'),
+                  ('warrior1', 'Inhale, Virabhadrasana One.'), ('warrior1', 'Exhale, stay.'), ('warrior1', 'Inhale, reach up.')] + VIN_SK +
+                 [('lunge_hands_l', 'Inhale, left foot forward.'), ('w1_prep_l', 'Exhale, ground the back heel.'),
+                  ('warrior1_l', 'Inhale, Virabhadrasana One.'), ('warrior1_l', 'Exhale, stay.'), ('warrior1_l', 'Inhale, reach up.')] + VIN_SK +
+                 [('downdog', 'Inhale, Adho Mukha Svanasana.'), ('fold', 'Exhale, step forward. Uttanasana.'),
+                  ('halflift', 'Inhale, Ardha Uttanasana.'), ('fold', 'Exhale, Uttanasana.'), ('chair', 'Inhale, Utkatasana.'),
                   ('mountain', 'Exhale, Tadasana.')])
 FAST_TR = {
  'Inhale, Urdhva Hastasana.': 'Nefes al, Urdhva Hastasana.', 'Exhale, Uttanasana.': 'Nefes ver, Uttanasana.',
  'Inhale, Ardha Uttanasana.': 'Nefes al, Ardha Uttanasana.', 'Exhale, step back. Phalakasana.': 'Nefes ver, geri adım. Phalakasana.',
- 'Inhale, Phalakasana.': 'Nefes al, Phalakasana.', 'Exhale, Chaturanga.': 'Nefes ver, Chaturanga.',
+ 'Inhale, Phalakasana.': 'Nefes al, Phalakasana.', 'Inhale, right foot forward.': 'Nefes al, sağ ayak öne.', 'Inhale, left foot forward.': 'Nefes al, sol ayak öne.', 'Exhale, ground the back heel.': 'Nefes ver, arka topuğu yere bas.', 'Exhale, stay.': 'Nefes ver, kal.', 'Inhale, reach up.': 'Nefes al, yukarı uzan.', 'Inhale, Adho Mukha Svanasana.': 'Nefes al, Adho Mukha Svanasana.', 'Exhale, step forward. Uttanasana.': 'Nefes ver, öne adım. Uttanasana.', 'Exhale, Chaturanga.': 'Nefes ver, Chaturanga.',
  'Inhale, Urdhva Mukha Svanasana.': 'Nefes al, Urdhva Mukha Svanasana.', 'Exhale, Adho Mukha Svanasana.': 'Nefes ver, Adho Mukha Svanasana.',
  'Inhale, step forward. Ardha Uttanasana.': 'Nefes al, öne adım. Ardha Uttanasana.', 'Exhale, Tadasana.': 'Nefes ver, Tadasana.',
  'Inhale, Utkatasana. Arms up.': 'Nefes al, Utkatasana. Kollar yukarı.', 'Inhale, Utkatasana.': 'Nefes al, Utkatasana.',

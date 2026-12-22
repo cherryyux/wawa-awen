@@ -46,19 +46,28 @@ SUN_A = [('arms_up', 'Inhale, sweep your arms up overhead.'), ('fold', 'Exhale, 
          ('halflift', 'Inhale, halfway lift. Long, flat back.'), ('plank', 'Exhale, step back to plank. Shoulders over wrists.'),
          ('plank', 'Inhale in plank. Long from head to heels.'),
          ('chaturanga', 'Exhale, lower halfway down. Elbows hug in.'), ('updog', 'Inhale, upward dog. Open your chest.'),
-         ('downdog', 'Exhale, downward dog. Hips up and back.'), ('halflift', 'Inhale, step forward. Halfway lift.'),
+         ('downdog', 'Exhale, downward dog. Hips up and back.'), ('downdog', 'Inhale in downward dog. Lengthen your spine.'),
+         ('fold', 'Exhale, step forward. Fold.'), ('halflift', 'Inhale, halfway lift. Long, flat back.'),
          ('fold', 'Exhale, fold. Let your head hang.'), ('arms_up', 'Inhale, rise all the way up. Arms overhead.'),
          ('mountain', 'Exhale, tadasana. Arms by your sides.')]
 SUN_A_FAST = [('arms_up', 'Inhale, arms up.'), ('fold', 'Exhale, fold.'), ('halflift', 'Inhale, half lift.'),
               ('plank', 'Exhale, step back to plank.'), ('plank', 'Inhale, plank.'), ('chaturanga', 'Exhale, lower down.'),
-              ('updog', 'Inhale, up dog.'), ('downdog', 'Exhale, down dog.'), ('halflift', 'Inhale, step forward, lift.'), ('fold', 'Exhale, fold.'),
+              ('updog', 'Inhale, up dog.'), ('downdog', 'Exhale, down dog.'), ('downdog', 'Inhale, down dog.'),
+              ('fold', 'Exhale, step forward.'), ('halflift', 'Inhale, half lift.'), ('fold', 'Exhale, fold.'),
               ('arms_up', 'Inhale, rise up.'), ('mountain', 'Exhale, tadasana.')]
 VIN = [('plank', 'Exhale, step back to plank.'), ('plank', 'Inhale, plank.'), ('chaturanga', 'Exhale, lower down.'), ('updog', 'Inhale, up dog.'),
        ('downdog', 'Exhale, down dog.')]
 SUN_B_FAST = ([('chair', 'Inhale, chair pose. Arms up.', 'Inhale, chair.'), ('fold', 'Exhale, fold.'), ('halflift', 'Inhale, half lift.')] + VIN +
-              [('warrior1', 'Inhale, right foot up. Warrior one.')] + VIN +
-              [('warrior1_l', 'Inhale, left foot up. Warrior one.')] + VIN +
-              [('halflift', 'Inhale, step forward, half lift.'), ('fold', 'Exhale, fold.'), ('chair', 'Inhale, chair pose.'),
+              [('lunge_hands', 'Inhale, right foot between your hands.', 'Inhale, right foot forward.'),
+               ('w1_prep', 'Exhale, ground the back heel. Square your hips.', 'Exhale, ground the back heel.'),
+               ('warrior1', 'Inhale, rise up. Warrior one.', 'Inhale, warrior one.'),
+               ('warrior1', 'Exhale, stay. Sink a little deeper.', 'Exhale, stay.'), ('warrior1', 'Inhale, reach up.')] + VIN +
+              [('lunge_hands_l', 'Inhale, left foot between your hands.', 'Inhale, left foot forward.'),
+               ('w1_prep_l', 'Exhale, ground the back heel. Square your hips.', 'Exhale, ground the back heel.'),
+               ('warrior1_l', 'Inhale, rise up. Warrior one.', 'Inhale, warrior one.'),
+               ('warrior1_l', 'Exhale, stay. Sink a little deeper.', 'Exhale, stay.'), ('warrior1_l', 'Inhale, reach up.')] + VIN +
+              [('downdog', 'Inhale, down dog.'), ('fold', 'Exhale, step forward.'), ('halflift', 'Inhale, half lift.'),
+               ('fold', 'Exhale, fold.'), ('chair', 'Inhale, chair pose.'),
                ('mountain', 'Exhale, tadasana.')])
 ROUND = ['', 'Round two. ', 'Round three. ', 'Round four. ', 'Last round. ']
 
@@ -79,15 +88,26 @@ section('Warm-up')
 seg('Welcome', 16, [hold(0, 'seat', 0.1)],
     [(0.6, 'Welcome to your full body flow. A warm-up, yoga cardio, legs, arms, core, and a long cool-down. '
            'Grab your mat and some water, and let\'s begin.')],
-    tip='Mat, water, and about seventy-five minutes.', beeps=False)
+    tip='Mat, water, and about eighty minutes.', beeps=False)
 
 # ================= WARM-UP =================
-seg('Breathe and roll the shoulders', 60,
-    [hold(0, 'seat', 1.0), loop(14, ['seat', 'seat_shrug'], 6, 1.0), loop(32, ['seat', 'seat_tilt_r', 'seat', 'seat_tilt_l'], 12)],
+seg('Breathe and roll the shoulders', 75,
+    [hold(0, 'seat', 1.0), loop(12, ['seat_sh_fwd', 'seat_sh_up'], 6, 1.0), loop(30, ['seat_sh_back', 'seat_sh_up'], 6, 1.0),
+     loop(48, ['seat', 'seat_tilt_r', 'seat', 'seat_tilt_l'], 12)],
     [(0.4, 'Come to a comfortable seat. Close your eyes and take a few slow, deep breaths.'),
-     (14, 'Roll your shoulders back, slowly, and let them drop away from your ears.'),
-     (32, 'Now gently tilt your head. Right ear toward the right shoulder. Then the left.')],
+     (12, 'Roll your shoulders forward. Up, forward and down.'),
+     (30, 'Now roll them back. Up, back and down, away from your ears.'),
+     (48, 'Now gently tilt your head. Right ear toward the right shoulder. Then the left.')],
     tip='Slow breaths. Shoulders down, neck soft.')
+WR = ['seat_wr_up', 'seat_wr_out', 'seat_wr_down', 'seat_wr_in']
+seg('Wrists and ankles', 60,
+    [hold(0, 'seat_wr_up', 1.2), loop(3, WR, 3.2, 0.6), loop(16, WR[::-1], 3.2, 0.6),
+     hold(30, 'staff', 1.6), loop(33, ['staff', 'staff_mid', 'staff_point', 'staff_mid'], 4.0, 0.8)],
+    [(0.4, 'Reach your arms forward and circle your wrists, slowly.'),
+     (16, 'Now the other direction.'),
+     (30, 'Stretch your legs out in front, Dandasana. Circle your ankles, slowly.'),
+     (46, 'Other direction. Then point and flex your feet.')],
+    tip='Slow circles, both directions.')
 seg('Cat–cow', 60, [hold(0, 'table', 1.6), loop(4, ['cow', 'cat'], 8, 1.6)],
     [(0.4, 'Come onto all fours. Wrists under shoulders, knees under hips.')],
     tip='Inhale: belly down, gaze up. Exhale: round the back.')
@@ -110,12 +130,7 @@ seg('Side bends', 60,
     [hold(0, 'stand_up', 1.2), loop(4.2, ['stand_up', 'sidebend_l', 'stand_up', 'sidebend_r'], 10, 1.0)],
     [(0.4, 'Reach both arms up. Exhale, and bend to one side.')],
     tip='Arms up. Bend side to side with the breath.')
-p, c, t = flow(SUN_A, 3, [5, 5, 4, 5, 4, 4, 5, 12, 5, 5, 5, 5], 1.6)
-c[7] = (c[7][0], 'Exhale, downward dog. Stay here for a few breaths.')
-for r in range(3):
-    t6 = c[r * 12 + 7][0]
-    c += [(round(t6 + 4.6, 2), 'Inhale, lengthen your spine.'), (round(t6 + 8.2, 2), 'Exhale, press your heels down.')]
-c.sort()
+p, c, t = flow(SUN_A, 3, [5, 5, 4, 5, 4, 4, 5, 5, 5, 5, 4, 5, 5, 5], 1.6)
 seg('Slow sun salutation A', round(t), p, c, tip='Three slow rounds. One breath per movement.', beeps=False)
 seg('Low lunge', 60, [hold(0, 'lowlunge', 2.0), hold(30, 'lowlunge_l', 2.4)],
     [(0.4, 'Step one foot back and lower the knee into a low lunge. Arms up, sink the hips.'),
@@ -128,7 +143,7 @@ seg('Get ready', 15, [hold(0, 'mountain', 2.0)],
     [(0.4, 'Now we raise the heart rate. One breath per movement. Stay light on your feet, and keep breathing.')],
     tip='Keep moving. Breathe through the nose if you can.', beeps=False)
 import sanskrit
-p, c, t = flow(SUN_A_FAST, 5, [3, 3, 3, 3, 3, 3, 3, 6, 3, 3, 3, 3], 1.0, alt=sanskrit.SUN_A_FAST_SK)
+p, c, t = flow(SUN_A_FAST, 5, 3, 1.0, alt=sanskrit.SUN_A_FAST_SK)
 seg('Sun salutation A × 5', round(t), p, c, tip='One breath, one movement. Keep the pace.', beeps=False, short='Sun A × 5')
 seg('Shake it out', 15, [loop(0, ['stand_out_lo', 'stand_front'], 0.7, 1.0)],
     [(0.4, 'Nice. Shake out your arms. Sun salutation B is next.')], tip='Shake out the arms and legs.')

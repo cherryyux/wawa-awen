@@ -3,7 +3,8 @@
 # rep: text for the move toward pose index i of the loop (None = silent)
 # tips: form tips, breath: breath reminders for holds / fast loops
 C = {
- 'Breathe and roll the shoulders': dict(rep=['Exhale, roll back and down.', 'Inhale, shoulders up.'], breath=['Breathe in, slowly.', 'And breathe out.', 'Inhale, sit tall.', 'Exhale, soften your shoulders.']),
+ 'Wrists and ankles': dict(breath=['Inhale, slow circles.', 'Exhale, soften.']),
+ 'Breathe and roll the shoulders': dict(rep_parts={1: ['Exhale, roll forward and down.', 'Inhale, shoulders up.'], 2: ['Exhale, roll back and down.', 'Inhale, shoulders up.']}, breath=['Breathe in, slowly.', 'And breathe out.', 'Inhale, sit tall.', 'Exhale, soften your shoulders.']),
  'Cat–cow': dict(rep=['Inhale, cow. Belly drops, chest opens.', 'Exhale, round into cat. Chin to chest.'],
                  rep_short=['Inhale, cow.', 'Exhale, cat.'], every=0),
  'Bird dog': dict(rep=['Inhale, reach.', 'Exhale, centre.', 'Inhale, switch.', 'Exhale, centre.'], every=0,
@@ -78,7 +79,7 @@ def enrich(seg):
         t1 = seg['parts'][pi + 1]['t0'] if pi + 1 < len(seg['parts']) else dur
         n = len(p['poses'])
         step = p['period'] / n if p['kind'] == 'loop' and n else 0
-        rep = spec.get('rep')
+        rep = spec.get('rep_parts', {}).get(pi, spec.get('rep'))   # a loop can have its own rep cues
         if rep and p['kind'] == 'loop' and step >= 0.8 and len(rep) == n:
             k = 0
             # fast reps: one cue covers a whole out-and-back so the breath never skips a phase
