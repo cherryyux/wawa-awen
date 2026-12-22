@@ -1,0 +1,6 @@
+__pycache__/
+src/clips/
+*.wav
+*.png
+*.jpg
+src/app/

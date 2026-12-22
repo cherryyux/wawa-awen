@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>wawa awen · Full Body Flow</title>
+<meta name="claude:search" content="A guided follow-along workout player for a 73-minute full body session: yoga warm-up, yoga cardio, leg and arm toning, core and a long cool-down. Animated figures demonstrate every move while a calm voice cues each step, with a countdown timer, what comes next, and a section bar to jump around. Like a home workout video, but pausable, with a choice of voices and light or dark mode.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light dark;--acc:#b79cff;
+--bg:light-dark(#f4f4f2,#0b0b0c);--panel:light-dark(#ffffff,#131315);--ink:light-dark(#121214,#f4f4f5);--muted:light-dark(#6c6c72,#8f8f97);
+--line:light-dark(#dcdcd8,#27272b);--mat:light-dark(#e6e6e2,#19191c);--floor:light-dark(#cfcfca,#2a2a2e);
+--fig:light-dark(color-mix(in srgb,var(--acc) 62%,#000),var(--acc));--fig2:light-dark(color-mix(in srgb,var(--acc) 40%,#f4f4f2),color-mix(in srgb,var(--acc) 38%,#0b0b0c));
+--accs:light-dark(color-mix(in srgb,var(--acc) 62%,#000),var(--acc));--stage:light-dark(#f2f2ef,#17171a);--cloth:light-dark(#131315,#030304);--cloth2:light-dark(#66666c,#2e2e34);--hair:light-dark(#161618,#070708);--hairrim:light-dark(#4b4b52,#3c3c45);--rim:light-dark(rgba(0,0,0,0),color-mix(in srgb,var(--acc) 55%,transparent));--joint:color-mix(in srgb,var(--fig) 66%,#000);--lip:#09090a;--onacc:light-dark(#fff,#0b0b0c);--soft:light-dark(#efefec,#1c1c1f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-mode=light][data-mode]{color-scheme:light}:root[data-mode=dark][data-mode]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--muted);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+button,select{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{display:grid;grid-template-columns:minmax(0,1fr) 420px;height:100vh;height:100dvh}
+.stage{position:relative;overflow:hidden;background:var(--stage)}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.top{position:absolute;left:24px;right:24px;top:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--muted);pointer-events:none;font-variant-numeric:tabular-nums}
+.top b{font:600 15px/1.2 "Inter Tight",Inter,sans-serif;color:var(--ink)}
+.bar{position:absolute;left:24px;right:24px;bottom:16px;display:flex;gap:6px}
+.sec{flex:1 1 0;background:none;border:0;padding:12px 0 0;cursor:pointer;text-align:left;position:relative;min-height:44px}
+.sec i{position:absolute;left:0;right:0;top:0;height:5px;border-radius:3px;background:var(--line);overflow:hidden}
+.sec i s{position:absolute;inset:0 auto 0 0;width:0;background:var(--accs);border-radius:3px}
+.sec span{display:block;font-size:12px;line-height:1.2;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-top:6px}
+.sec.on span{color:var(--ink);font-weight:500}
+.sec:focus-visible{outline:2px solid var(--accs);outline-offset:2px;border-radius:4px}
+.zoom{position:absolute;right:20px;top:46px;display:flex;flex-direction:column;gap:6px}
+.zb{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:color-mix(in srgb,var(--stage) 80%,transparent);color:var(--ink);font:500 22px/1 Inter,sans-serif;cursor:pointer}
+.zb:focus-visible{outline:2px solid var(--accs);outline-offset:2px}
+#cv{touch-action:none;cursor:grab}
+.start{position:absolute;inset:0;display:grid;place-items:center;background:color-mix(in srgb,var(--stage) 62%,transparent)}
+.start[hidden]{display:none}
+.start div{text-align:center}
+.start h1{font:700 clamp(32px,5vw,52px)/1.05 "Inter Tight",Inter,sans-serif;color:var(--ink);margin:0 0 6px}
+.start .brand{font:600 15px/1 "Inter Tight",Inter,sans-serif;letter-spacing:.32em;color:var(--accs);margin:0 0 14px}
+.start p{margin:0 0 22px;color:var(--muted)}
+.go{background:var(--accs);color:var(--onacc);border:0;border-radius:999px;padding:14px 34px;font:600 18px/1 "Inter Tight",Inter,sans-serif;cursor:pointer;min-height:48px}
+.ghost{display:block;margin:12px auto 0;background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;min-height:44px}
+</style>
+<div class="app">
+<section class="stage" id="stage">
+<canvas id="cv" aria-label="Animated figure showing the current move" role="img"></canvas>
+<div class="top"><span><b id="secLbl">Welcome</b> <span id="secCount"></span></span><span id="clock">0:00 / 0:00</span></div>
+<div class="bar" id="bar"></div>
+<div class="zoom" id="zoomBox"><button class="zb" id="zIn" aria-label="Zoom in">+</button><button class="zb" id="zOut" aria-label="Zoom out">−</button></div>
+<div class="start" id="start"><div>
+<p class="brand">wawa awen</p>
+<h1>Full Body Flow</h1>
+<p id="startSub">Warm-up · Yoga cardio · Legs · Arms · Core · Cool-down</p>
+<button class="go" id="goBtn">Start</button>
+<button class="ghost" id="resumeBtn" hidden>Resume</button>
+</div></div>
+</section>
+
+<style>
+.panel{background:var(--panel);color:var(--ink);display:flex;flex-direction:column;padding:28px 32px 22px;overflow:auto;border-left:1px solid var(--line)}
+.kick{font-size:14px;color:var(--muted)}
+.panel h2{font:600 clamp(28px,3vw,40px)/1.08 "Inter Tight",Inter,sans-serif;margin:6px 0 10px;color:var(--ink)}
+.sk{margin:-4px 0 10px;font:italic 500 18px/1.3 "Inter Tight",Inter,sans-serif;color:var(--accs);min-height:1.3em}
+.tip{font-size:17px;color:var(--ink);opacity:.82;margin:0}
+.cap{min-height:3.2em;margin:14px 0 0;font-size:15px;color:var(--muted);font-style:italic}
+.timer{font:700 clamp(72px,9vw,128px)/1 "Inter Tight",Inter,sans-serif;color:var(--accs);margin:auto 0 0;padding-top:12px;font-variant-numeric:tabular-nums;letter-spacing:-1px}
+.seg{height:5px;border-radius:3px;background:var(--line);margin:12px 0 18px;overflow:hidden}
+.seg s{display:block;height:100%;width:0;background:var(--accs)}
+.next{font-size:14px;color:var(--muted)}
+.next b{display:block;font:600 20px/1.25 "Inter Tight",Inter,sans-serif;color:var(--ink)}
+.ctl{display:flex;align-items:center;justify-content:center;gap:14px;margin:20px 0 14px}
+.ic{width:48px;height:48px;border-radius:50%;border:0;background:var(--soft);display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+.ic:hover{background:var(--line)}
+.ic.big{width:68px;height:68px;background:var(--accs);color:var(--onacc)}
+.ic:focus-visible,.opt select:focus-visible,.sw:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.ic svg{width:22px;height:22px}.ic.big svg{width:28px;height:28px}
+.opts{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.opt{flex:1 1 160px;display:flex;align-items:center;gap:8px;background:var(--soft);border-radius:12px;padding:0 12px;min-height:44px}
+.opt label{font-size:13px;color:var(--muted)}
+.opt select{flex:1;background:transparent;border:0;color:var(--ink);font-size:16px;min-height:44px;cursor:pointer}
+.opt select option{color:#111;background:#fff}
+.ic.sm{width:44px;height:44px;border-radius:12px}
+.ic[aria-pressed=false]{opacity:.5}
+.sws{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;align-items:center}
+.sws span{font-size:13px;color:var(--muted);margin-right:2px}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--panel);box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0;position:relative}
+.sw::before{content:"";position:absolute;inset:-9px}
+.sw[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+.note{font-size:12px;color:var(--muted);margin-top:10px}
+@media (max-width:900px){
+.app{grid-template-columns:1fr;grid-template-rows:56vh auto;height:auto}
+.stage{height:56vh;min-height:340px}
+.panel{padding:20px 18px 24px;overflow:visible}
+.timer{margin-top:10px}
+.sec span{font-size:11px}
+.top{left:14px;right:14px;top:12px}.bar{left:14px;right:14px}
+}
+</style>
+<aside class="panel">
+<div class="kick" id="kick">Welcome</div>
+<h2 id="name">Full Body Flow</h2>
+<p class="sk" id="sk"></p>
+<p class="tip" id="tip"></p>
+<p class="cap" id="cap" aria-live="polite"></p>
+<div class="timer" id="timer">0:00</div>
+<div class="seg"><s id="segFill"></s></div>
+<div class="next">Next<b id="next">—</b></div>
+<div class="ctl">
+<button class="ic" id="prev" aria-label="Previous move"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+<button class="ic big" id="play" aria-label="Play"><svg viewBox="0 0 24 24" fill="currentColor" id="playIc"><path d="M7 4v16l13-8z"/></svg></button>
+<button class="ic" id="nextBtn" aria-label="Next move"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+</div>
+<div class="opts">
+<div class="opt"><label for="voice" id="voiceLbl">Voice</label><select id="voice"></select></div>
+<button class="ic sm" id="lang" aria-label="Language: Türkçe / English" title="Türkçe / English" style="font:600 14px/1 Inter,sans-serif">TR</button>
+<button class="ic sm" id="beep" aria-pressed="true" aria-label="Countdown beeps" title="Countdown beeps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg></button>
+<button class="ic sm" id="theme" aria-label="Switch light or dark mode" title="Light / dark"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 1.5a10.5 10.5 0 0 0 0 21a5.25 5.25 0 0 0 0-10.5a5.25 5.25 0 0 1 0-10.5z" fill="currentColor"/><circle cx="12" cy="6.75" r="1.6" fill="currentColor"/><circle cx="12" cy="17.25" r="1.6" fill="var(--soft)"/></svg></button>
+</div>
+<div class="sws" id="sws"><span id="colLbl">Colour</span></div>
+<div class="note" id="note">Space: play/pause · ← →: previous/next move</div>
+</aside>
+</div>
+
+<script>
+{
+const D = /*SESSION*/null;
+const VOICES = /*VOICES*/[];
+const $ = id => document.getElementById(id);
+const store = {get(k, d){try{const v = localStorage.getItem('ffb.' + k); return v === null ? d : JSON.parse(v)}catch(e){return d}},
+  set(k, v){try{localStorage.setItem('ffb.' + k, JSON.stringify(v))}catch(e){}}};
+
+// ---------------- figure engine ----------------
+const LEN = {torso:.5, neck:.1, ua:.29, fa:.25, hand:.085, th:.43, sh:.41}, HEAD_R = .105;
+const KEYS = ['t','h','ua1','fa1','ua2','fa2','th1','sh1','ft1','th2','sh2','ft2','hd1','hd2'];
+const dv = a => {const r = a * Math.PI / 180; return [Math.cos(r), Math.sin(r)]};
+const add = (p, v, s = 1) => [p[0] + v[0] * s, p[1] + v[1] * s];
+const lerpA = (a, b, u) => a + ((((b - a + 180) % 360) + 360) % 360 - 180) * u;
+const ease = u => u * u * (3 - 2 * u);
+function full(p){
+  const q = Object.assign({view:'side', face:1, spine:0, lift:0, shrug:0, Ls:{}, top:false}, p);
+  if (q.h === undefined) q.h = q.t;
+  for (const s of '12') if (q['hd' + s] === undefined) q['hd' + s] = q['fa' + s];
+  return q;
+}
+function interp(a, b, u){
+  const o = Object.assign({}, a);
+  for (const k of KEYS) o[k] = lerpA(a[k], b[k], u);
+  o.spine = a.spine + (b.spine - a.spine) * u;
+  o.lift = a.lift + (b.lift - a.lift) * u;
+  o.shrug = a.shrug + (b.shrug - a.shrug) * u;
+  const Ls = {};
+  for (const k of new Set([...Object.keys(a.Ls), ...Object.keys(b.Ls)])) Ls[k] = (a.Ls[k] ?? 1) + ((b.Ls[k] ?? 1) - (a.Ls[k] ?? 1)) * u;
+  o.Ls = Ls;
+  if (u >= .5){o.view = b.view; o.face = b.face; o.top = b.top}
+  return o;
+}
+function bez(p0, c, p1, n){
+  const out = [];
+  for (let i = 0; i <= n; i++){const u = i / n, a = (1 - u) * (1 - u), b = 2 * (1 - u) * u, cc = u * u;
+    out.push([a * p0[0] + b * c[0] + cc * p1[0], a * p0[1] + b * c[1] + cc * p1[1]])}
+  return out;
+}
+function geom(p){
+  const Ls = p.Ls, ln = (k, base) => LEN[base] * (Ls[k] ?? 1);
+  const front = p.view === 'front', face = p.face;
+  const td = dv(p.t), P = [0, 0], C = add(P, td, LEN.torso);
+  const back = front ? dv(p.t + 90) : dv(p.t + 90 * face);
+  const mid = [(P[0] + C[0]) / 2, (P[1] + C[1]) / 2];
+  const spine = bez(P, add(mid, back, p.spine), C, 14);
+  const perp = dv(p.t - 90);
+  let sh1, sh2, hp1, hp2;
+  if (front){sh1 = add(add(C, perp, .165), td, -.03 + p.shrug); sh2 = add(add(C, perp, -.165), td, -.03 + p.shrug); hp1 = add(P, perp, .09); hp2 = add(P, perp, -.09)}
+  else {sh1 = sh2 = add(C, td, -.03 + p.shrug); hp1 = hp2 = P}
+  const neck = add(C, dv(p.h), LEN.neck), head = add(neck, dv(p.h), HEAD_R * .92);
+  const bun = front ? add(head, dv(p.h), HEAD_R * .95) : add(add(head, dv(p.h), .035), dv(p.h + 90 * face), HEAD_R * .98);
+  const g = {spine, front, C, neck, head, bun};
+  for (const [s, shj, hpj] of [['1', sh1, hp1], ['2', sh2, hp2]]){
+    const e = add(shj, dv(p['ua' + s]), ln('ua' + s, 'ua')), w = add(e, dv(p['fa' + s]), ln('fa' + s, 'fa'));
+    const hd = add(w, dv(p['hd' + s]), LEN.hand * (Ls['hd' + s] ?? 1));
+    const k = add(hpj, dv(p['th' + s]), ln('th' + s, 'th')), a = add(k, dv(p['sh' + s]), ln('sh' + s, 'sh'));
+    const fl = Ls['ft' + s] ?? (front ? .5 : 1);
+    g['arm' + s] = [shj, e, w, hd];
+    g['leg' + s] = [hpj, k, a, add(a, dv(p['ft' + s]), .15 * fl), add(a, dv(p['ft' + s]), -.05 * fl)];
+  }
+  return g;
+}
+let BREATH = .5;
+function torsoR(u, front){
+  // diaphragmatic breath: belly and lower ribs expand, chest barely moves, shoulders stay put
+  const belly = Math.exp(-((u - .36) ** 2) / .018), ribs = Math.exp(-((u - .6) ** 2) / .01);
+  const k = 1 + (BREATH - .5) * (front ? .09 * belly + .06 * ribs : .38 * belly + .05 * ribs);
+  return torsoR0(u, front) * k;
+}
+function torsoR0(u, front){
+  const pr = front ? [[0, .165], [.4, .125], [.72, .15], [1, .16]] : [[0, .115], [.42, .095], [.74, .11], [1, .078]];
+  for (let i = 0; i < pr.length - 1; i++){const [u0, r0] = pr[i], [u1, r1] = pr[i + 1];
+    if (u <= u1){let t = (u - u0) / (u1 - u0); t = t * t * (3 - 2 * t); return r0 + (r1 - r0) * t}}
+  return pr[pr.length - 1][1];
+}
+function bbox(g){
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  const f = (q, r) => {x0 = Math.min(x0, q[0] - r); x1 = Math.max(x1, q[0] + r); y0 = Math.min(y0, q[1] - r); y1 = Math.max(y1, q[1] + r)};
+  for (const q of g.spine) f(q, .12);
+  f(g.head, HEAD_R); f(g.bun, .045);
+  for (const s of '12'){for (const q of g['arm' + s]) f(q, .035); for (const q of g['leg' + s]) f(q, .035)}
+  return [x0, y0, x1, y1];
+}
+function capPath(c, a, b, ra, rb){
+  const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy);
+  c.moveTo(a[0] + ra, a[1]);
+  if (d < 1e-6){c.arc(a[0], a[1], Math.max(ra, rb), 0, 2 * Math.PI); return}
+  const ang = Math.atan2(dy, dx), phi = Math.acos(Math.max(-.99, Math.min(.99, (ra - rb) / d)));
+  c.moveTo(a[0] + Math.cos(ang + phi) * ra, a[1] + Math.sin(ang + phi) * ra);
+  c.arc(a[0], a[1], ra, ang + phi, ang + 2 * Math.PI - phi);
+  c.arc(b[0], b[1], rb, ang - phi, ang + phi);
+  c.closePath();
+}
+function shapes(c, caps, col, outline, lw){
+  if (outline){c.beginPath(); for (const k of caps) capPath(c, ...k); c.strokeStyle = outline; c.lineWidth = lw; c.stroke()}
+  c.beginPath(); for (const k of caps) capPath(c, ...k); c.fillStyle = col; c.fill();
+}
+// ---------------- character ----------------
+const HAIR_N = 8, HAIR_SEG = 9, HAIR_LEN = [.6, .64, .62, .66, .58, .63, .61, .65];
+const rot = (v, a) => {const r = a * Math.PI / 180, c = Math.cos(r), s = Math.sin(r); return [v[0] * c - v[1] * s, v[0] * s + v[1] * c]};
+function headFrame(p, g){
+  const u = dv(p.h);
+  const f = g.front ? null : rot(u, -90 * p.face);
+  const b = f ? [-f[0], -f[1]] : null;
+  return {u, f, b, c: g.head, R: HEAD_R};
+}
+function hairAnchors(p, g){
+  const {u, b, c, R} = headFrame(p, g), out = [];
+  for (let k = 0; k < HAIR_N; k++){
+    const t = k / (HAIR_N - 1);
+    if (b){const ph = 100 + 55 * t; const d = add(rot(u, 0), [0, 0]);
+      const dir = [u[0] * Math.cos(ph * Math.PI / 180) + b[0] * Math.sin(ph * Math.PI / 180), u[1] * Math.cos(ph * Math.PI / 180) + b[1] * Math.sin(ph * Math.PI / 180)];
+      out.push(add(c, dir, .88 * R));}
+    else {const pp = rot(u, -90); out.push(add(add(c, u, -.55 * R), pp, (t - .5) * 1.2 * R))}
+  }
+  return out;
+}
+const HAIR = {strands: null, key: '', lastT: -1, lastWall: 0};
+const CURL = {strands: null};
+const CURL_N = 9, CURL_SEG = 4, CURL_LEN = [.17, .2, .22, .21, .2, .22, .21, .19, .17];
+function curlAnchors(p, g){
+  const {u, b, c, R} = headFrame(p, g), out = [];
+  for (let k = 0; k < CURL_N; k++){
+    const t = k / (CURL_N - 1);
+    if (b){const ph = (55 + 150 * t) * Math.PI / 180; out.push(add(c, [u[0] * Math.cos(ph) + b[0] * Math.sin(ph), u[1] * Math.cos(ph) + b[1] * Math.sin(ph)], .92 * R))}
+    else {const pp = rot(u, -90), side = k < CURL_N / 2 ? -1 : 1, tt = (k % Math.ceil(CURL_N / 2)) / Math.max(1, Math.ceil(CURL_N / 2) - 1), ph = side * (70 + 55 * tt) * Math.PI / 180;
+      out.push(add(add(c, u, Math.cos(ph) * .92 * R), pp, Math.sin(ph) * 1.0 * R))}
+  }
+  return out;
+}
+const BRAID = {strands: null}, BRAID_LEN = [.3, .3], BRAID_SEG = 7, BRAID_COLS = ['#ff2fa8', '#8b3dff', '#0c0c0e'];
+function braidAnchors(p, g){
+  const {u, f, c, R} = headFrame(p, g);
+  if (f){return [add(add(c, u, .44 * R), f, .3 * R), add(add(c, u, .44 * R), f, .14 * R)]}
+  const pp = rot(u, -90);
+  return [add(add(c, u, .42 * R), pp, .66 * R), add(add(c, u, .42 * R), pp, -.66 * R)];
+}
+function drawBraids(c, toScr, S, K, pts, which){
+  for (const k of which){
+    const P = pts[k]; if (!P) continue;
+    for (let i = 0; i < P.length - 1; i++){
+      const a = toScr(P[i]), b = toScr(P[i + 1]), ang = Math.atan2(b[1] - a[1], b[0] - a[0]), len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      for (const [fr, sg, j] of [[.3, 1, 0], [.75, -1, 1]]){
+        const x = a[0] + (b[0] - a[0]) * fr, y = a[1] + (b[1] - a[1]) * fr, w = (.014 - .003 * i / P.length) * S;
+        c.fillStyle = BRAID_COLS[(i * 2 + j + k) % 3]; c.strokeStyle = 'rgba(0,0,0,.55)'; c.lineWidth = Math.max(1, .004 * S);
+        c.beginPath(); c.ellipse(x, y, Math.max(2, len * .36), Math.max(1.2, w * .6), ang + sg * .42, 0, 7); c.fill(); c.stroke();
+      }
+    }
+    const e = toScr(P[P.length - 1]), e0 = toScr(P[P.length - 2]), ang = Math.atan2(e[1] - e0[1], e[0] - e0[0]);
+    c.fillStyle = '#050506'; c.strokeStyle = K.hairrim; c.lineWidth = Math.max(1, .004 * S); c.beginPath(); c.ellipse(e0[0] + (e[0] - e0[0]) * .55, e0[1] + (e[1] - e0[1]) * .55, .0075 * S, .014 * S, ang, 0, 7); c.fill(); c.stroke();
+    c.strokeStyle = 'rgba(0,0,0,.55)';
+    for (const [dx, dy, j] of [[0, 0, 0], [-.007, .008, 1], [.007, .008, 2]]){c.fillStyle = BRAID_COLS[(j + k) % 3];const q = [e[0] + dx * S * Math.cos(ang) - dy * S * Math.sin(ang), e[1] + dx * S * Math.sin(ang) + dy * S * Math.cos(ang)];
+      c.beginPath(); c.arc(q[0], q[1], .008 * S, 0, 7); c.fill(); c.stroke()}
+  }
+}
+function simReset(sim, anc, lens, seg){
+  sim.strands = anc.map((a, k) => {const L = lens[k] / seg, pts = [];
+    for (let i = 0; i <= seg; i++){const q = [a[0], Math.max(.006, a[1] - i * L)]; pts.push({x: q[0], y: q[1], px: q[0], py: q[1]})}
+    return {pts, L}});
+  for (let i = 0; i < 90; i++) simStep(sim, anc, 1 / 60);
+}
+function hairReset(anc){simReset(HAIR, anc, HAIR_LEN, HAIR_SEG)}
+function hairStep(anc, dt){simStep(HAIR, anc, dt)}
+function simStep(sim, anc, dt){
+  for (let k = 0; k < sim.strands.length; k++){
+    const s = sim.strands[k], P = s.pts;
+    P[0].x = P[0].px = anc[k][0]; P[0].y = P[0].py = anc[k][1];
+    for (let i = 1; i < P.length; i++){
+      const q = P[i], vx = (q.x - q.px) * .985, vy = (q.y - q.py) * .985;
+      q.px = q.x; q.py = q.y; q.x += vx; q.y += vy - 9.8 * dt * dt;
+    }
+    for (let it = 0; it < 8; it++){
+      for (let i = 1; i < P.length; i++){
+        const a = P[i - 1], q = P[i], dx = q.x - a.x, dy = q.y - a.y, d = Math.hypot(dx, dy) || 1e-6, e = (d - s.L) / d;
+        if (i === 1){q.x -= dx * e; q.y -= dy * e}
+        else {a.x += dx * e * .5; a.y += dy * e * .5; q.x -= dx * e * .5; q.y -= dy * e * .5}
+      }
+      for (let i = 1; i < P.length; i++){const q = P[i]; if (q.y < .006){q.y = .006; q.px = q.x + (q.px - q.x) * .5}}
+    }
+  }
+}
+const COLOR_LOCS = {2: [[255, 47, 168], [139, 61, 255]], 5: [[139, 61, 255], [255, 47, 168]]};
+function drawStrands(c, toScr, S, col, pts, rim){
+  c.lineCap = 'round'; c.lineJoin = 'round';
+  for (const pass of [0, 1]){
+    pts.forEach((P, k) => {
+      const grad = COLOR_LOCS[k];
+      for (let i = 1; i < P.length; i++){
+        const a = toScr(P[i - 1]), b = toScr(P[i]), t = i / P.length;
+        if (pass && grad){const m = j => Math.round(grad[0][j] + (grad[1][j] - grad[0][j]) * t); c.strokeStyle = `rgb(${m(0)},${m(1)},${m(2)})`}
+        else c.strokeStyle = pass ? col : rim;
+        c.lineWidth = Math.max(1.5, (.021 - .008 * t) * S) + (pass ? 0 : Math.max(1.5, .007 * S));
+        c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke();
+      }
+    });
+  }
+}
+function drawHair(c, p, g, T, S, col, rimCol){
+  const {u, f, b, c: hc, R} = headFrame(p, g), lw = Math.max(1, .006 * S);
+  const curls = [];
+  const at = (ph, d) => {const r = ph * Math.PI / 180; return add(hc, [u[0] * Math.cos(r) + b[0] * Math.sin(r), u[1] * Math.cos(r) + b[1] * Math.sin(r)], d * R)};
+  let cap;
+  if (b){
+    cap = [add(add(hc, b, .34 * R), u, .22 * R), .8 * R];
+    for (let ph = -18; ph <= 200; ph += 15) curls.push([at(ph, 1.02), .3 * R]);
+    for (const ph of [-58, -42, -27]) curls.push([at(ph, .9), .22 * R]);
+  } else {
+    const pp = rot(u, -90);
+    cap = [add(hc, u, .7 * R), .56 * R];
+    for (let ph = -122; ph <= 122; ph += 13){if (Math.abs(ph) < 30) continue; const r = ph * Math.PI / 180;
+      curls.push([add(add(hc, u, Math.cos(r) * 1.02 * R), pp, Math.sin(r) * 1.04 * R), .28 * R]);}
+    for (let x = -.5; x <= .51; x += .2) curls.push([add(add(hc, u, .4 * R), pp, x * R), .19 * R]);
+  }
+  c.fillStyle = col; c.strokeStyle = rimCol; c.lineWidth = lw;
+  const sc = T(cap[0]); c.beginPath(); c.arc(sc[0], sc[1], cap[1] * S, 0, 7); c.fill();
+  for (const [q, r] of curls){const s = T(q); c.beginPath(); c.arc(s[0], s[1], r * S, 0, 7); c.fill(); c.stroke()}
+}
+function drawFace(c, p, g, T, S, K, stage){
+  const {u, f, c: hc, R} = headFrame(p, g), at = (x, y) => T(add(add(hc, f || rot(u, -90), x * R), u, y * R));
+  const line = (pts, col, w) => {c.strokeStyle = col; c.lineWidth = Math.max(.8, w * R * S); c.lineCap = 'round'; c.lineJoin = 'round';
+    c.beginPath(); c.moveTo(...pts[0]); if (pts.length === 3) c.quadraticCurveTo(...pts[1], ...pts[2]); else for (const q of pts.slice(1)) c.lineTo(...q); c.stroke()};
+  const eye = (x, y, w, hgt, flip) => {
+    // big dark almond eyes, slightly slanted, glossy
+    const a = at(x - w / 2 * flip, y - hgt * .25), b = at(x + w / 2 * flip, y + hgt * .3), tp = at(x - w * .05 * flip, y + hgt * 1.25), bt = at(x + w * .05 * flip, y - hgt * 1.05);
+    c.fillStyle = '#0d0b10'; c.beginPath(); c.moveTo(...a); c.quadraticCurveTo(...tp, ...b); c.quadraticCurveTo(...bt, ...a); c.fill();
+    c.strokeStyle = K.hair; c.lineWidth = Math.max(1, .05 * R * S); c.beginPath(); c.moveTo(...a); c.quadraticCurveTo(...tp, ...b); c.stroke();
+    const h1 = at(x + w * .12 * flip, y + hgt * .38), h2 = at(x - w * .14 * flip, y - hgt * .25);
+    c.fillStyle = 'rgba(255,255,255,.92)'; c.beginPath(); c.arc(h1[0], h1[1], Math.max(1.2, hgt * .26 * R * S), 0, 7); c.fill();
+    c.fillStyle = 'rgba(255,255,255,.5)'; c.beginPath(); c.arc(h2[0], h2[1], Math.max(.8, hgt * .12 * R * S), 0, 7); c.fill();
+    for (const [dx, dy] of [[0, .02], [.05, -.01], [.09, -.05]]) line([at(x + flip * (w / 2 - .03 + dx * .5), y + hgt * .45 + dy * .4), at(x + flip * (w / 2 + .05 + dx * .8), y + hgt * .85 + dy)], K.hair, .03);
+  };
+  const lips = (cx0, cy0, w, hh) => {
+    // big, round, glossy lips: fuller lower lip, softer upper lip with a cupid's bow
+    const E = (x, y, rx, ry) => {const p0 = at(x, y), ang = Math.atan2(-u[1], u[0]) - Math.PI / 2; c.beginPath(); c.ellipse(p0[0], p0[1], rx * R * S, ry * R * S, ang, 0, 7); c.fill()};
+    c.fillStyle = K.lip;
+    E(cx0, cy0 - hh * .28, w * .5, hh * .42);
+    E(cx0 - w * .2, cy0 + hh * .2, w * .3, hh * .3); E(cx0 + w * .2, cy0 + hh * .2, w * .3, hh * .3);
+    line([at(cx0 - w * .44, cy0 + hh * .02), at(cx0, cy0 - hh * .06), at(cx0 + w * .44, cy0 + hh * .02)], '#3a3a40', .03);
+    c.fillStyle = 'rgba(255,255,255,.3)'; E(cx0 + w * .24, cy0 - hh * .3, w * .07, hh * .045); E(cx0 - w * .12, cy0 + hh * .3, w * .06, hh * .035);
+  };
+  if (!f){
+    const pp = rot(u, -90);
+    eye(-.34, -.14, .5, .21, -1); eye(.34, -.14, .5, .21, 1);
+    line([at(-.6, .16), at(-.38, .23), at(-.16, .17)], K.hair, .04); line([at(.16, .17), at(.38, .23), at(.6, .16)], K.hair, .04);
+    line([at(.0, -.24), at(.04, -.34), at(-.03, -.37)], K.joint, .03);
+    lips(0, -.63, .66, .36);
+  } else {
+    // nose and chin on the profile
+    c.fillStyle = K.skin; c.beginPath(); c.moveTo(...at(.88, .05)); c.quadraticCurveTo(...at(1.16, -.2), ...at(1.0, -.3)); c.lineTo(...at(.8, -.3)); c.closePath(); c.fill();
+    c.beginPath(); c.moveTo(...at(.75, -.55)); c.quadraticCurveTo(...at(.95, -.62), ...at(.78, -.86)); c.lineTo(...at(.5, -.8)); c.closePath(); c.fill();
+    eye(.58, -.04, .38, .19, 1);
+    line([at(.42, .18), at(.62, .24), at(.82, .18)], K.hair, .04);
+    c.fillStyle = K.lip;
+    for (const [x, y, rx, ry] of [[.9, -.5, .15, .1], [.88, -.66, .17, .12]]){const p0 = at(x, y), ang = Math.atan2(-u[1], u[0]) - Math.PI / 2;
+      c.beginPath(); c.ellipse(p0[0], p0[1], rx * R * S, ry * R * S, ang, 0, 7); c.fill()}
+    c.fillStyle = 'rgba(255,255,255,.35)'; {const p0 = at(.96, -.47); c.beginPath(); c.arc(p0[0], p0[1], .03 * R * S, 0, 7); c.fill()}
+    // ear
+    const ec = at(-.02, -.06), ang = Math.atan2(-u[1], u[0]) + Math.PI / 2;
+    c.fillStyle = K.skin; c.strokeStyle = K.joint; c.lineWidth = Math.max(.8, .03 * R * S);
+    c.beginPath(); c.ellipse(ec[0], ec[1], .15 * R * S, .25 * R * S, ang, 0, 7); c.fill(); c.stroke();
+    line([at(.0, .05), at(.07, -.06), at(.0, -.17)], K.joint, .03);
+  }
+}
+function earsFront(c, p, g, T, S, K){
+  const {u, c: hc, R} = headFrame(p, g), pp = rot(u, -90), ang = Math.atan2(-u[1], u[0]) + Math.PI / 2;
+  for (const sgn of [-1, 1]){const e = T(add(add(hc, pp, sgn * .98 * R), u, -.08 * R));
+    c.fillStyle = K.skin; c.strokeStyle = K.joint; c.lineWidth = Math.max(.8, .03 * R * S);
+    c.beginPath(); c.ellipse(e[0], e[1], .14 * R * S, .24 * R * S, ang, 0, 7); c.fill(); c.stroke()}
+}
+function drawCurls(c, toScr, S, K, curls){
+  c.fillStyle = K.hair; c.strokeStyle = K.hairrim; c.lineWidth = Math.max(1, .006 * S);
+  for (const P of curls) for (let i = 1; i < P.length; i++){const q = toScr(P[i]), r = (.034 - .004 * i / P.length) * S;
+    c.beginPath(); c.arc(q[0], q[1], r, 0, 7); c.fill(); c.stroke()}
+}
+function drawFig(c, p, g, X, Y, S, K, strands, toScr, curls, braids){
+  const T = q => [X + q[0] * S, Y - q[1] * S], front = g.front, lw = .016 * S;
+  const foot = s => front ? (() => {const [, , , toe, heel] = g['leg' + s].map(T); return [[heel, toe, .034 * S, .028 * S]]})() : [];
+  const arm = s => {const [sh, e, w] = g['arm' + s].map(T); return [[sh, e, .047 * S, .037 * S], [e, w, .036 * S, .026 * S]]};
+  const unit = (a, b) => {const dx = b[0] - a[0], dy = b[1] - a[1], m = Math.hypot(dx, dy) || 1; return [dx / m, dy / m]};
+  const hand = (s, col, out) => {
+    const [, , w, hd] = g['arm' + s], d = unit(w, hd), sg = front ? (s === '1' ? -1 : 1) : p.face;
+    const nn = rot(d, 90 * sg), pc = add(w, d, .03), sc = T(pc), ang = Math.atan2(-d[1], d[0]);
+    const caps = [[T(add(w, d, .05)), T(add(w, d, .092)), .015 * S, .011 * S], [T(add(add(w, d, .022), nn, .018)), T(add(add(w, d, .058), nn, .034)), .01 * S, .008 * S]];
+    if (out){c.beginPath(); c.ellipse(sc[0], sc[1], .036 * S, .025 * S, ang, 0, 7); for (const k of caps) capPath(c, ...k); c.strokeStyle = out; c.lineWidth = lw; c.stroke()}
+    c.fillStyle = col; c.beginPath(); c.ellipse(sc[0], sc[1], .036 * S, .025 * S, ang, 0, 7); c.fill();
+    c.beginPath(); for (const k of caps) capPath(c, ...k); c.fill();
+  };
+  const footSide = (s, col, out) => {
+    if (front) return;
+    const [, k, a, toe] = g['leg' + s], f = unit(a, toe);
+    let nn = rot(f, 90); const toK = [k[0] - a[0], k[1] - a[1]]; if (nn[0] * toK[0] + nn[1] * toK[1] < 0) nn = [-nn[0], -nn[1]];
+    const P = (x, y) => T(add(add(a, f, x), nn, y));
+    const pts = [P(-.062, -.012), P(-.05, -.036), P(.02, -.04), P(.108, -.036), P(.15, -.02), P(.152, -.004), P(.13, .012), P(.06, .03), P(.02, .045), P(-.035, .04), P(-.066, .012)];
+    c.beginPath();
+    const m = (i) => {const a0 = pts[i % pts.length], a1 = pts[(i + 1) % pts.length]; return [(a0[0] + a1[0]) / 2, (a0[1] + a1[1]) / 2]};
+    c.moveTo(...m(0)); for (let i = 1; i <= pts.length; i++){const q = pts[i % pts.length], e = m(i); c.quadraticCurveTo(q[0], q[1], e[0], e[1])} c.closePath();
+    if (out){c.strokeStyle = out; c.lineWidth = lw; c.stroke()}
+    c.fillStyle = col; c.fill();
+  };
+  const joints = (s, col) => {
+    const [sh, e, w] = g['arm' + s], [hp, k, a] = g['leg' + s];
+    c.strokeStyle = col; c.lineWidth = Math.max(1, .0065 * S);
+    for (const [q, r] of [[e, .033], [w, .024], [k, .046], [a, .03]]){const sc = T(q); c.beginPath(); c.arc(sc[0], sc[1], r * S, 0, 7); c.stroke()}
+    const ks = T(k); c.beginPath(); c.arc(ks[0], ks[1], .02 * S, 0, 7); c.stroke();
+  };
+  const sp = g.spine, n = sp.length - 1;
+  const spAt = u => {const x = Math.max(0, Math.min(n - 1e-6, u * n)), i = Math.floor(x), f = x - i, a0 = sp[i], a1 = sp[i + 1];
+    const q = [a0[0] + (a1[0] - a0[0]) * f, a0[1] + (a1[1] - a0[1]) * f], tx = a1[0] - a0[0], ty = a1[1] - a0[1], m = Math.hypot(tx, ty) || 1;
+    return [q, [-ty / m, tx / m]]};
+  const band = (u0, u1, grow = 1) => {
+    const L = [], R = [], steps = Math.max(2, Math.ceil((u1 - u0) * 16));
+    for (let i = 0; i <= steps; i++){const u = u0 + (u1 - u0) * i / steps, [q, nn] = spAt(u), r = torsoR(u, front) * grow;
+      L.push(T([q[0] + nn[0] * r, q[1] + nn[1] * r])); R.push(T([q[0] - nn[0] * r, q[1] - nn[1] * r]))}
+    c.beginPath(); c.moveTo(...L[0]); for (const q of L.slice(1)) c.lineTo(...q); for (const q of R.reverse()) c.lineTo(...q); c.closePath();
+  };
+  const endCap = (u, r, along = 1) => {const [q, nn] = spAt(u), P = T(q), ang = Math.atan2(-nn[1], nn[0]);
+    c.moveTo(P[0] + Math.cos(ang) * r * S, P[1] + Math.sin(ang) * r * S); c.ellipse(P[0], P[1], r * S, r * along * S, ang, 0, 7)};
+  const rimFill = col => {c.strokeStyle = K.rim; c.lineWidth = Math.max(1, .008 * S); c.stroke(); c.fillStyle = col; c.fill()};
+  const TOP1 = front ? .86 : .88;
+  const straps = (top1 = TOP1) => {
+    c.strokeStyle = K.cloth; c.lineCap = 'round'; c.lineWidth = Math.max(1.5, .014 * S);
+    const [qt, nt] = spAt(top1), [qs, ns] = spAt(1);
+    if (front){for (const sgn of [1, -1]){const p0 = T([qt[0] + nt[0] * .075 * sgn, qt[1] + nt[1] * .075 * sgn]), p1 = T([qs[0] + ns[0] * .095 * sgn + dv(p.t)[0] * .02, qs[1] + ns[1] * .095 * sgn + dv(p.t)[1] * .02]);
+      c.beginPath(); c.moveTo(...p0); c.lineTo(...p1); c.stroke()}}
+    else {const p0 = T(qt), p1 = T(qs); c.beginPath(); c.moveTo(...p0); c.lineTo(...p1); c.stroke()}
+  };
+  const body = (skinCol = K.skin) => {
+    // skin torso
+    band(0, 1); endCap(1, torsoR(1, front), front ? .42 : .6); endCap(0, torsoR(0, front) * (front ? .82 : 1)); c.fillStyle = skinCol; c.fill();
+    // shorts: pelvis + hips
+    band(0, .3, 1.03); endCap(0, torsoR(0, front) * (front ? .82 : 1.03)); rimFill(K.cloth);
+    // strappy crop top
+    const top0 = front ? .54 : .52, top1 = front ? .86 : .88;
+    band(top0, top1, 1.04); rimFill(K.cloth);
+    straps(top1);
+    shapes(c, [[T(add(g.C, dv(p.t), -.02)), T(g.neck), .029 * S, .026 * S]], K.skin);
+    if (front) earsFront(c, p, g, T, S, K);
+    const hh = T(g.head); c.fillStyle = K.skin; c.beginPath(); c.arc(hh[0], hh[1], HEAD_R * S, 0, 7); c.fill();
+    drawHair(c, p, g, T, S, K.hair, K.hairrim);
+    drawFace(c, p, g, T, S, K);
+  };
+  const legSkin = s => {const [hp, k, a] = g['leg' + s].map(T); return [[hp, k, .078 * S, .056 * S], [k, a, .054 * S, .033 * S]]};
+  const shorts = s => {const [hp, k] = g['leg' + s]; const m = add(hp, [k[0] - hp[0], k[1] - hp[1]], .36);
+    return [[T(hp), T(m), .081 * S, .074 * S]]};
+  const shoulderPatch = () => {
+    const td = dv(p.t), perp = dv(p.t - 90);
+    for (const [s, sg] of [['1', 1], ['2', -1]]){
+      const sh = g['arm' + s][0], e = g['arm' + s][1], ad = unit(sh, e);
+      const A = add(add(g.C, perp, sg * .035), td, .05), B = add(add(sh, td, .042), perp, sg * .005), Cc = add(add(sh, perp, sg * .042), ad, .02), Dd = add(sh, ad, .05), E2 = add(add(g.C, perp, sg * .04), td, -.06);
+      const P = [A, B, Cc, Dd, E2].map(T);
+      c.fillStyle = K.skin; c.beginPath(); c.moveTo(...P[0]); c.quadraticCurveTo(...T(add(add(g.C, perp, sg * .1), td, .05)), ...P[1]);
+      c.quadraticCurveTo(...T(add(add(sh, td, .04), perp, sg * .045)), ...P[2]); c.lineTo(...P[3]); c.lineTo(...P[4]); c.closePath(); c.fill();
+    }
+  };
+  if (strands && !front) drawStrands(c, toScr, S, K.hair, strands, K.hairrim);
+  if (curls && !front) drawCurls(c, toScr, S, K, curls);
+  if (braids && !front) drawBraids(c, toScr, S, K, braids, [1]);
+  if (front){
+    if (strands) drawStrands(c, toScr, S, K.hair, strands, K.hairrim);
+    if (curls) drawCurls(c, toScr, S, K, curls);
+    for (const s of ['2', '1']){shapes(c, legSkin(s).concat(foot(s)), K.skin, K.outline, lw); shapes(c, shorts(s), K.cloth); joints(s, K.joint)}
+    body();
+    for (const s of ['2', '1']){shapes(c, arm(s), K.skin, K.outline, lw); hand(s, K.skin, K.outline)}
+    shoulderPatch(); straps();
+    for (const s of ['2', '1']) joints(s, K.joint);
+    if (braids) drawBraids(c, toScr, S, K, braids, [0, 1]);
+  } else {
+    shapes(c, legSkin('2').concat(arm('2')), K.skin2); footSide('2', K.skin2); hand('2', K.skin2); shapes(c, shorts('2'), K.cloth2);
+    body();
+    shapes(c, legSkin('1'), K.skin, K.outline, lw); footSide('1', K.skin, K.outline); shapes(c, shorts('1'), K.cloth, K.rim, Math.max(1, .008 * S));
+    shapes(c, arm('1'), K.skin, K.outline, lw); hand('1', K.skin, K.outline);
+    {const s0 = T(g.arm1[0]); c.fillStyle = K.skin; c.beginPath(); c.arc(s0[0], s0[1], .045 * S, 0, 7); c.fill()}
+    joints('1', K.joint);
+    if (braids) drawBraids(c, toScr, S, K, braids, [0]);
+  }
+}
+
+// ---------------- timeline ----------------
+const POSE = {};
+for (const k in D.poses) POSE[k] = full(D.poses[k]);
+const SEGS = D.segments, TOTAL = D.total, PARTS = [];
+SEGS.forEach((s, si) => s.parts.forEach((p, pi) => {
+  const poses = p.poses.map(n => POSE[n]);
+  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+  for (const q of poses){const bb = bbox(geom(q)); x0 = Math.min(x0, bb[0]); x1 = Math.max(x1, bb[2]); y0 = Math.min(y0, bb[1]); y1 = Math.max(y1, bb[3])}
+  PARTS.push({start: s.start + p.t0, kind: p.kind, poses, names: p.poses, period: p.period, tr: p.tr, cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, seg: si});
+}));
+PARTS.forEach((p, i) => p.end = i + 1 < PARTS.length ? PARTS[i + 1].start : TOTAL);
+function raw(p, tau){
+  if (p.kind === 'hold' || p.poses.length < 2) return p.poses[0];
+  const n = p.poses.length, ph = Math.max(0, tau) / p.period * n, i = Math.floor(ph);
+  return interp(p.poses[i % n], p.poses[(i + 1) % n], ease(ph - i));
+}
+const findIdx = (arr, T, key) => {let lo = 0, hi = arr.length - 1; while (lo < hi){const m = (lo + hi + 1) >> 1; if (arr[m][key] <= T) lo = m; else hi = m - 1} return lo};
+function poseAt(T){
+  const i = findIdx(PARTS, T, 'start'), p = PARTS[i], tau = T - p.start, r = raw(p, tau);
+  if (i > 0 && tau < p.tr){
+    const q = PARTS[i - 1], pe = raw(q, q.end - q.start), u = ease(Math.min(1, tau / p.tr));
+    if (pe.view === r.view && pe.top === r.top && pe.face === r.face) return {pose: interp(pe, r, u), cx: q.cx + (p.cx - q.cx) * u, cy: q.cy + (p.cy - q.cy) * u, alpha: 1};
+    return u < .5 ? {pose: pe, cx: q.cx, cy: q.cy, alpha: 1 - 2 * u} : {pose: r, cx: p.cx, cy: p.cy, alpha: 2 * u - 1};
+  }
+  return {pose: r, cx: p.cx, cy: p.cy, alpha: 1};
+}
+
+// ---------------- breath ----------------
+const BRE = [];
+SEGS.forEach(s => s.cues.forEach(c => {
+  const tx = D.texts[c.id].toLowerCase(), at = s.start + c.t;
+  const iIn = tx.search(/inhale|breathe in/), iOut = tx.search(/exhale|breathe out|breath out/);
+  if (iIn >= 0 && (iOut < 0 || iIn < iOut)){BRE.push({t: at, v: 1}); if (iOut > 0) BRE.push({t: at + 2.4, v: 0})}
+  else if (iOut >= 0){BRE.push({t: at, v: 0}); if (iIn > iOut) BRE.push({t: at + 2.4, v: 1})}
+}));
+BRE.sort((a, b) => a.t - b.t);
+function breathAt(T){
+  let lo = 0, hi = BRE.length - 1, i = -1;
+  while (lo <= hi){const m = (lo + hi) >> 1; if (BRE[m].t <= T){i = m; lo = m + 1} else hi = m - 1}
+  const sine = .5 + .5 * Math.sin(T * 2 * Math.PI / 5.5);
+  if (i < 0 || T - BRE[i].t > 7) return sine;
+  const e = BRE[i], prev = i > 0 && e.t - BRE[i - 1].t < 7 ? BRE[i - 1].v : 1 - e.v;
+  return e.v + (prev - e.v) * Math.exp(-(T - e.t) / .8);
+}
+
+// ---------------- drawing ----------------
+const cv = $('cv'), cx2 = cv.getContext('2d');
+let W = 0, H = 0, DPR = 1, COL = {};
+const probe = document.createElement('i'); probe.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden'; document.body.appendChild(probe);
+function readColors(){for (const k of ['stage', 'floor', 'mat', 'fig', 'fig2', 'cloth', 'cloth2', 'hair', 'hairrim', 'rim', 'joint', 'lip']){probe.style.color = 'var(--' + k + ')'; COL[k] = getComputedStyle(probe).color}}
+function resize(){DPR = Math.min(2, window.devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR)}
+const ro = new ResizeObserver(() => {resize(); frame(true)}); ro.observe(cv);
+const CAM = {z: 1, fx: 0, fy: 0, px: 0, py: 0, init: false};
+function render(T){
+  const c = cx2; c.setTransform(DPR, 0, 0, DPR, 0, 0);
+  c.fillStyle = COL.stage || '#17171a'; c.fillRect(0, 0, W, H);
+  const camZ = CAM.z, kz = Math.min(1, (camZ - 1) / .5);
+  const applyCam = () => {const tx = (1 - camZ) * CAM.fx + kz * (W / 2 - CAM.fx) + CAM.px, ty = (1 - camZ) * CAM.fy + kz * (H * .46 - CAM.fy) + CAM.py;
+    c.setTransform(DPR * camZ, 0, 0, DPR * camZ, DPR * tx, DPR * ty)};
+  const narrow = W < 560, padB = narrow ? 84 : 100, padT = 56;
+  const S = Math.min((H - padB - padT) / 2.55, W / 2.7), floorY = H - padB;
+  let {pose, cx, cy, alpha} = poseAt(T);
+  BREATH = breathAt(T);
+
+  const g = geom(pose), bb = bbox(g);
+  const X = W / 2 - cx * S;
+  const Y = pose.top ? (padT + floorY) / 2 + cy * S : floorY + bb[1] * S - pose.lift * S;
+  {const bcx = X + (bb[0] + bb[2]) / 2 * S, bcy = Y - (bb[1] + bb[3]) / 2 * S, hs = [X + g.head[0] * S, Y - g.head[1] * S];
+   const wH = Math.max(0, Math.min(1, (CAM.z - 1.6) / 1.4)), tx = bcx + (hs[0] - bcx) * wH, ty = bcy + (hs[1] - bcy) * wH;
+   if (!CAM.init){CAM.fx = tx; CAM.fy = ty; CAM.init = true} else {CAM.fx += (tx - CAM.fx) * .12; CAM.fy += (ty - CAM.fy) * .12}}
+  if (camZ > 1.001 || CAM.px || CAM.py) applyCam();
+  if (pose.top){
+    const mw = 2.15 * S, mh = .78 * S;
+    c.fillStyle = COL.mat; c.beginPath(); c.roundRect(W / 2 - mw / 2, (padT + floorY) / 2 - mh / 2, mw, mh, 10); c.fill();
+  } else {
+    c.fillStyle = COL.floor; c.fillRect(-W * 4, floorY, W * 9, 2);
+    const mw = Math.min(W * .84, 2.6 * S); c.fillStyle = COL.mat; c.beginPath(); c.roundRect(W / 2 - mw / 2, floorY - 3, mw, 9, 4); c.fill();
+    c.globalAlpha = .18 * alpha * Math.max(0, 1 - pose.lift * 2); c.fillStyle = '#000';
+    c.beginPath(); c.ellipse(X + (bb[0] + bb[2]) / 2 * S, floorY + 1, Math.max(10, (bb[2] - bb[0]) / 2 * S * .85), 6, 0, 0, 7); c.fill(); c.globalAlpha = 1;
+  }
+  // rastas: simulated in stage metres (x from centre, y above floor)
+  const ox = (X - W / 2) / S, oy = (floorY - Y) / S;
+  const anc = hairAnchors(pose, g).map(q => [q[0] + ox, q[1] + oy]);
+  const toScr = q => [W / 2 + q.x * S, floorY - q.y * S];
+  let strands = null, curls = null, braids = null;
+  if (pose.top){
+    {const hf = headFrame(pose, g);
+     braids = braidAnchors(pose, g).map((a0, k) => {const a = [a0[0] + ox, a0[1] + oy], d = rot(hf.u, k ? 160 : -160), P = [];
+       for (let i = 0; i <= BRAID_SEG; i++) P.push({x: a[0] + d[0] * BRAID_LEN[k] / BRAID_SEG * i, y: a[1] + d[1] * BRAID_LEN[k] / BRAID_SEG * i}); return P}); BRAID.strands = null}
+    const hf = headFrame(pose, g);
+    curls = curlAnchors(pose, g).map((a0, k) => {const a = [a0[0] + ox, a0[1] + oy], d = rot(hf.u, (k / (CURL_N - 1) - .5) * 150), P = [];
+      for (let i = 0; i <= CURL_SEG; i++) P.push({x: a[0] + d[0] * .045 * i, y: a[1] + d[1] * .045 * i}); return P});
+    CURL.strands = null;
+    const {u} = headFrame(pose, g);
+    strands = anc.map((a, k) => {const ang = (k / (HAIR_N - 1) - .5) * 44, d = rot(u, ang), L = HAIR_LEN[k], P = [];
+      for (let i = 0; i <= HAIR_SEG; i++){const t = i / HAIR_SEG, w = Math.sin(t * 5 + k) * .02 * t;
+        P.push({x: a[0] + d[0] * L * t - d[1] * w, y: a[1] + d[1] * L * t + d[0] * w})}
+      return P});
+    HAIR.strands = null;
+  } else {
+    const key = pose.view + pose.face, wall = performance.now() / 1000;
+    const canc = curlAnchors(pose, g).map(q => [q[0] + ox, q[1] + oy]);
+    const banc = braidAnchors(pose, g).map(q => [q[0] + ox, q[1] + oy]);
+    if (!HAIR.strands || !CURL.strands || !BRAID.strands || HAIR.key !== key || Math.abs(T - HAIR.lastT) > 1.5){hairReset(anc); simReset(CURL, canc, CURL_LEN, CURL_SEG); simReset(BRAID, banc, BRAID_LEN, BRAID_SEG)}
+    else {const dt = Math.min(1 / 20, Math.max(1 / 240, wall - HAIR.lastWall)); for (const k of [0, 1]){hairStep(anc, dt / 2); simStep(CURL, canc, dt / 2); simStep(BRAID, banc, dt / 2)}}
+    HAIR.key = key; HAIR.lastT = T; HAIR.lastWall = wall;
+    strands = HAIR.strands.map(s => s.pts); curls = CURL.strands.map(s => s.pts); braids = BRAID.strands.map(s => s.pts);
+  }
+  const K = {lip: COL.lip, joint: COL.joint, skin: COL.fig, skin2: COL.fig2, cloth: COL.cloth, cloth2: COL.cloth2, hair: COL.hair, hairrim: COL.hairrim, rim: COL.rim, outline: COL.stage};
+  c.globalAlpha = alpha; drawFig(c, pose, g, X, Y, S, K, strands, toScr, curls, braids); c.globalAlpha = 1;
+}
+
+// ---------------- language ----------------
+const I18N = {
+  en: {of: ' of ', next: 'Next', finish: 'Finish', start: 'Start', restart: 'Start from the beginning', resume: 'Resume at ', voice: 'Voice',
+       off: 'Off (captions only)', loading: 'Loading voice…', keys: 'Space: play/pause · ← →: previous/next move',
+       fail: 'The voice could not load. Captions still show every cue.', devTr: 'Device voice · Turkish',
+       noTr: 'No Turkish voice found on this device. Captions still show every cue.', jump: 'Jump to ',
+       sub: 'Warm-up · Yoga cardio · Legs · Arms · Core · Cool-down', play: 'Play', pause: 'Pause'},
+  tr: {of: ' / ', next: 'Sıradaki', finish: 'Bitiş', start: 'Başla', restart: 'Baştan başla', resume: 'Kaldığın yerden: ', voice: 'Ses',
+       off: 'Kapalı (sadece altyazı)', loading: 'Ses yükleniyor…', keys: 'Boşluk: oynat/durdur · ← →: önceki/sonraki hareket',
+       fail: 'Ses yüklenemedi. Altyazılar her adımı göstermeye devam ediyor.', devTr: 'Cihaz sesi · Türkçe',
+       noTr: 'Bu cihazda Türkçe ses bulunamadı. Altyazılar her adımı gösteriyor.', jump: 'Git: ',
+       sub: 'Isınma · Yoga kardiyo · Bacak · Kol · Karın · Soğuma', play: 'Oynat', pause: 'Durdur'}
+};
+let lang = store.get('lang', 'en');
+const L = k => I18N[lang][k];
+const tx = (o, k) => lang === 'tr' && o[k + '_tr'] ? o[k + '_tr'] : o[k];
+const cueText = id => lang === 'tr' && D.texts_tr ? D.texts_tr[id] : D.texts[id];
+
+// ---------------- UI ----------------
+const fmt = s => {s = Math.max(0, Math.ceil(s - 1e-6)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0')};
+const secOf = si => D.sections.findIndex(x => si >= x.first && si < x.first + x.count);
+D.sections.forEach((x, i) => x.count = (i + 1 < D.sections.length ? D.sections[i + 1].first : SEGS.length) - x.first);
+const bar = $('bar');
+let secEls = [];
+function buildBar(){
+  bar.innerHTML = D.sections.map((x, i) => `<button class="sec" data-i="${i}" style="flex-grow:${Math.max(x.dur, 90)}" aria-label="${L('jump')}${tx(x, 'name')}"><i><s></s></i><span>${tx(x, 'name')}</span></button>`).join('');
+  secEls = [...bar.children];
+  secEls.forEach(b => b.addEventListener('click', () => seek(D.sections[+b.dataset.i].start)));
+  lastSecUpd = -1;
+}
+let curSeg = -1;
+function updSeg(si){
+  curSeg = si; const s = SEGS[si], k = secOf(si), sec = D.sections[k];
+  $('kick').textContent = tx(sec, 'name') + ' · ' + (si - sec.first + 1) + L('of') + sec.count;
+  $('secLbl').textContent = tx(sec, 'name'); $('secCount').textContent = '· ' + (si - sec.first + 1) + '/' + sec.count;
+  $('name').textContent = tx(s, 'name'); $('tip').textContent = tx(s, 'tip');
+  $('next').textContent = si + 1 < SEGS.length ? tx(SEGS[si + 1], 'short') : L('finish');
+  secEls.forEach((b, i) => b.classList.toggle('on', i === k));
+}
+function updCap(T, s){
+  let cue = null;
+  for (const c of s.cues) if (s.start + c.t <= T) cue = c;
+  const txt = cue && T - (s.start + cue.t) < Math.max(5, (cueDur(cue.id) || cueText(cue.id).length / 14) + 2.5) ? cueText(cue.id) : '';
+  const el = $('cap'); if (el.textContent !== txt) el.textContent = txt;
+}
+let lastSecUpd = -1;
+function ui(T){
+  const si = findIdx(SEGS, T, 'start'), s = SEGS[si];
+  if (si !== curSeg) updSeg(si);
+  const rem = s.start + s.dur - T;
+  const t1 = fmt(rem); if ($('timer').textContent !== t1) $('timer').textContent = t1;
+  $('segFill').style.width = Math.min(100, (T - s.start) / s.dur * 100) + '%';
+  const sec = Math.floor(T);
+  if (sec !== lastSecUpd){lastSecUpd = sec;
+    $('clock').textContent = fmt(T) + ' / ' + fmt(TOTAL);
+    D.sections.forEach((x, i) => secEls[i].firstChild.firstChild.style.width = Math.max(0, Math.min(1, (T - x.start) / x.dur)) * 100 + '%');
+  }
+  updCap(T, s);
+  const pt = PARTS[findIdx(PARTS, T, 'start')], sks = [...new Set(pt.names.map(n => D.sk && D.sk[n]).filter(Boolean))];
+  const skt = pt.names.length === 2 && sks.length === 2 ? sks.join(' / ') : (sks[0] || '');
+  if ($('sk').textContent !== skt) $('sk').textContent = skt;
+}
+
+// ---------------- clock & audio ----------------
+let playing = false, T = 0, anchorT = 0, anchorWall = 0, AC = null, master = null;
+const voiceCache = {}; let voice = store.get('voice', VOICES.length ? VOICES[0].id : 'off'), buf = null, offs = null;
+let beeps = store.get('beeps', true);
+const live = new Set(); const done = new Set();
+const now = () => AC ? AC.currentTime : performance.now() / 1000;
+const cueDur = id => offs && offs[id] ? offs[id][1] : 0;
+function ensureAC(){
+  if (AC) return;
+  try {AC = new (window.AudioContext || window.webkitAudioContext)(); master = AC.createGain(); master.gain.value = 1; master.connect(AC.destination)} catch(e){AC = null}
+}
+let devVoice = null;
+const synth = window.speechSynthesis;
+function pickDev(){
+  try {
+    const vs = synth.getVoices().filter(v => /^tr/i.test(v.lang));
+    const score = v => (/premium|enhanced|neural|natural/i.test(v.name) ? 4 : 0) + (/google/i.test(v.name) ? 2 : 0) + (/yelda/i.test(v.name) ? 1 : 0) + (v.localService ? 0 : 1);
+    vs.sort((a, b) => score(b) - score(a));
+    return vs[0] || null;
+  } catch(e){return null}
+}
+try {synth?.addEventListener?.('voiceschanged', () => {if (voice === 'dev-tr') devVoice = pickDev()})} catch(e){}
+async function loadVoice(id){
+  voice = id; store.set('voice', id); stopAudio();
+  $('note').textContent = L('keys');
+  if (id === 'dev-tr'){buf = null; offs = null; devVoice = pickDev(); if (!devVoice) $('note').textContent = L('noTr'); return}
+  if (id === 'off' || !AC){buf = null; offs = null; return}
+  const v = VOICES.find(x => x.id === id); if (!v){buf = null; offs = null; return}
+  $('note').textContent = L('loading');
+  try {
+    if (!voiceCache[id]){const r = await fetch(v.file); const ab = await r.arrayBuffer(); voiceCache[id] = await new Promise((ok, no) => AC.decodeAudioData(ab, ok, no))}
+    if (voice !== id) return;
+    buf = voiceCache[id]; offs = v.offs; $('note').textContent = L('keys');
+  } catch(e){buf = null; offs = null; $('note').textContent = L('fail')}
+}
+function speakDev(text){
+  if (!synth || !devVoice) return;
+  try {const u = new SpeechSynthesisUtterance(text); u.voice = devVoice; u.lang = devVoice.lang; u.rate = .95; u.pitch = 1; synth.speak(u)} catch(e){}
+}
+function stopAudio(){for (const n of live){try {n.stop()} catch(e){}} live.clear(); done.clear(); try {synth?.cancel()} catch(e){}}
+function tick(){
+  const w = Math.max(0, now() - anchorWall);
+  T = Math.min(TOTAL, anchorT + w);
+  if (T >= TOTAL) pause();
+}
+function schedule(){
+  if (!playing) return;
+  const si = findIdx(SEGS, T, 'start');
+  if (voice === 'dev-tr' && devVoice){
+    SEGS[si].cues.forEach((c, ci) => {const at = SEGS[si].start + c.t, key = 'd' + si + '.' + ci;
+      if (at <= T && at > T - .8 && !done.has(key)){done.add(key); if (!(c.opt && synth.speaking)) speakDev(D.texts_tr ? D.texts_tr[c.id] : D.texts[c.id])}});
+  }
+  if (!AC) return;
+  const horizon = T + 1.2;
+  for (let j = si; j < Math.min(SEGS.length, si + 2); j++){
+    const s = SEGS[j];
+    if (buf && offs) s.cues.forEach((c, ci) => {
+      const at = s.start + c.t, key = 'c' + j + '.' + ci;
+      if (at >= T - .05 && at < horizon && !done.has(key) && offs[c.id]){
+        done.add(key);
+        const src = AC.createBufferSource(); src.buffer = buf; src.connect(master);
+        const when = anchorWall + (at - anchorT);
+        src.start(Math.max(AC.currentTime, when), offs[c.id][0], offs[c.id][1]);
+        live.add(src); src.onended = () => live.delete(src);
+      }
+    });
+    if (beeps && s.beeps) for (const k of [3, 2, 1]){
+      const at = s.start + s.dur - k, key = 'b' + j + '.' + k;
+      if (at >= T - .05 && at < horizon && !done.has(key)){done.add(key); beep(anchorWall + (at - anchorT), k === 1 ? 880 : 660)}
+    }
+  }
+}
+function beep(when, f){
+  const o = AC.createOscillator(), g = AC.createGain(); o.type = 'sine'; o.frequency.value = f;
+  o.connect(g); g.connect(master); const t0 = Math.max(AC.currentTime, when);
+  g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(.16, t0 + .012); g.gain.exponentialRampToValueAtTime(.001, t0 + .22);
+  o.start(t0); o.stop(t0 + .25); live.add(o); o.onended = () => live.delete(o);
+}
+let wake = null;
+async function play(){
+  ensureAC(); if (AC && AC.state === 'suspended') try {await AC.resume()} catch(e){}
+  if (AC && !buf && voice !== 'off') loadVoice(voice);
+  if (T >= TOTAL - .5) T = 0;
+  playing = true; anchorT = T; anchorWall = now(); done.clear();
+  $('play').setAttribute('aria-label', L('pause')); $('playIc').innerHTML = '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>';
+  $('start').hidden = true;
+  try {wake = await navigator.wakeLock?.request('screen')} catch(e){}
+}
+function pause(){
+  playing = false; stopAudio();
+  $('play').setAttribute('aria-label', L('play')); $('playIc').innerHTML = '<path d="M7 4v16l13-8z"/>';
+  try {wake?.release(); wake = null} catch(e){}
+  store.set('T', T);
+}
+function seek(t){
+  T = Math.max(0, Math.min(TOTAL - .01, t)); stopAudio();
+  if (playing){anchorT = T; anchorWall = now()}
+  store.set('T', T); frame(true);
+}
+$('play').addEventListener('click', () => playing ? pause() : play());
+$('goBtn').addEventListener('click', () => {seek(0); play()});
+$('resumeBtn').addEventListener('click', () => play());
+$('prev').addEventListener('click', () => {const si = findIdx(SEGS, T, 'start'); seek(T - SEGS[si].start > 3 || si === 0 ? SEGS[si].start : SEGS[si - 1].start)});
+$('nextBtn').addEventListener('click', () => {const si = findIdx(SEGS, T, 'start'); if (si + 1 < SEGS.length) seek(SEGS[si + 1].start)});
+addEventListener('keydown', e => {
+  if (e.target.tagName === 'SELECT') return;
+  if (e.code === 'Space'){e.preventDefault(); playing ? pause() : play()}
+  else if (e.code === 'ArrowRight') $('nextBtn').click();
+  else if (e.code === 'ArrowLeft') $('prev').click();
+});
+const vs = $('voice');
+function fillVoices(){
+  vs.innerHTML = VOICES.map(v => `<option value="${v.id}">${v.label}</option>`).join('') +
+    `<option value="dev-tr">${L('devTr')}</option><option value="off">${L('off')}</option>`;
+  if (![...vs.options].some(o => o.value === voice)) voice = VOICES.length ? VOICES[0].id : 'off';
+  vs.value = voice;
+}
+vs.addEventListener('change', () => {ensureAC(); loadVoice(vs.value)});
+function applyLang(){
+  document.documentElement.lang = lang;
+  $('lang').textContent = lang === 'tr' ? 'EN' : 'TR';
+  $('voiceLbl').textContent = L('voice'); $('startSub').textContent = L('sub');
+  $('goBtn').textContent = $('resumeBtn').hidden ? L('start') : L('restart');
+  if (!$('resumeBtn').hidden) $('resumeBtn').textContent = L('resume') + fmt(T) + ' · ' + tx(SEGS[findIdx(SEGS, T, 'start')], 'name');
+  $('note').textContent = L('keys');
+  $('play').setAttribute('aria-label', playing ? L('pause') : L('play'));
+  $('next').previousSibling.textContent = L('next');
+  fillVoices(); buildBar(); buildSw(); curSeg = -1; frame(true);
+}
+$('lang').addEventListener('click', () => {
+  lang = lang === 'tr' ? 'en' : 'tr'; store.set('lang', lang);
+  const was = voice;
+  if (lang === 'tr' && was !== 'off') {store.set('lastEn', was === 'dev-tr' ? store.get('lastEn', VOICES[0]?.id) : was); voice = 'dev-tr'}
+  if (lang === 'en' && was === 'dev-tr') voice = store.get('lastEn', VOICES[0]?.id || 'off');
+  applyLang();
+  if (voice !== was){ensureAC(); loadVoice(voice)}
+});
+const bb = $('beep'); bb.setAttribute('aria-pressed', String(beeps));
+bb.addEventListener('click', () => {beeps = !beeps; store.set('beeps', beeps); bb.setAttribute('aria-pressed', String(beeps))});
+const SW = [['Lilac', 'Lila', '#b79cff'], ['Acid', 'Asit', '#c8ff2e'], ['Coral', 'Mercan', '#ff7a59'],
+  ['Sky', 'Gök', '#5cc8ff'], ['Pink', 'Pembe', '#ff6fb5'], ['Mono', 'Mono', 'mono']];
+let acc = store.get('acc', '#b79cff');
+function setAcc(v){
+  acc = v; store.set('acc', v);
+  const root = document.documentElement.style;
+  if (v === 'mono') root.setProperty('--acc', 'light-dark(#5c5c62,#f4f4f5)'); else root.setProperty('--acc', v);
+  [...$('sws').querySelectorAll('.sw')].forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
+  requestAnimationFrame(() => {readColors(); frame(true)});
+}
+function buildSw(){
+  const lbl = lang === 'tr' ? 'Renk' : 'Colour';
+  $('sws').innerHTML = `<span>${lbl}</span>` + SW.map(([en, trn, v]) => `<button class="sw" data-v="${v}" aria-label="${lang === 'tr' ? trn : en}" title="${lang === 'tr' ? trn : en}" aria-pressed="${v === acc}" style="background:${v === 'mono' ? 'linear-gradient(135deg,#f4f4f5 50%,#121214 50%)' : v}"></button>`).join('');
+  $('sws').querySelectorAll('.sw').forEach(b => b.addEventListener('click', () => setAcc(b.dataset.v)));
+}
+let mode = store.get('theme', 'dark');
+function applyTheme(m){
+  mode = m; const r = document.documentElement;
+  r.dataset.mode = m; r.style.colorScheme = m;
+  requestAnimationFrame(() => {readColors(); frame(true)});
+}
+$('theme').addEventListener('click', () => {const m = mode === 'dark' ? 'light' : 'dark'; store.set('theme', m); applyTheme(m)});
+new MutationObserver(() => {if (document.documentElement.style.colorScheme !== mode) document.documentElement.style.colorScheme = mode; readColors(); frame(true)}).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme', 'style', 'class']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => {readColors(); frame(true)});
+
+// ---------------- zoom ----------------
+const ZMAX = 5;
+function setZoom(z){CAM.z = Math.max(1, Math.min(ZMAX, z)); if (CAM.z <= 1.001){CAM.z = 1; CAM.px = 0; CAM.py = 0} frame(true)}
+$('zIn').addEventListener('click', () => setZoom(CAM.z * 1.35));
+$('zOut').addEventListener('click', () => setZoom(CAM.z / 1.35));
+cv.addEventListener('wheel', e => {e.preventDefault(); setZoom(CAM.z * Math.exp(-e.deltaY * .0016))}, {passive: false});
+cv.addEventListener('dblclick', () => setZoom(CAM.z > 1.2 ? 1 : 2.6));
+const ptrs = new Map(); let pinch0 = null, drag0 = null;
+cv.addEventListener('pointerdown', e => {cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+  if (ptrs.size === 2){const [a, b] = [...ptrs.values()]; pinch0 = {d: Math.hypot(a[0] - b[0], a[1] - b[1]), z: CAM.z}; drag0 = null}
+  else if (ptrs.size === 1) drag0 = {x: e.clientX, y: e.clientY, px: CAM.px, py: CAM.py}});
+cv.addEventListener('pointermove', e => {if (!ptrs.has(e.pointerId)) return; ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+  if (pinch0 && ptrs.size === 2){const [a, b] = [...ptrs.values()]; setZoom(pinch0.z * Math.hypot(a[0] - b[0], a[1] - b[1]) / pinch0.d)}
+  else if (drag0 && CAM.z > 1){CAM.px = drag0.px + (e.clientX - drag0.x); CAM.py = drag0.py + (e.clientY - drag0.y); frame(true)}});
+const ptrEnd = e => {ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch0 = null; if (!ptrs.size) drag0 = null};
+cv.addEventListener('pointerup', ptrEnd); cv.addEventListener('pointercancel', ptrEnd);
+
+function frame(force){
+  if (playing) tick();
+  render(T); ui(T);
+  if (playing) schedule();
+}
+function loop(){frame(); requestAnimationFrame(loop)}
+setInterval(() => {if (playing) store.set('T', T)}, 5000);
+document.addEventListener('visibilitychange', () => {if (document.hidden && playing) store.set('T', T)});
+
+function boot(data){
+  applyTheme(mode);
+  setAcc(acc);
+  readColors(); resize();
+  const t = (data && data.T) ?? store.get('T', 0);
+  if (t > 20 && t < TOTAL - 20){T = t; $('resumeBtn').hidden = false}
+  applyLang();
+  if (voice === 'dev-tr') devVoice = pickDev();
+  requestAnimationFrame(loop);
+}
+window.claude?.hot?.snapshot?.(() => ({T}));
+window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
