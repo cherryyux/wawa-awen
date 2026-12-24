@@ -368,3 +368,5 @@ CUE_MAP.update({
     "Shake it out. Two rounds of a cardio circuit are next. Forty seconds each.": "Silkele. Sırada iki tur kardiyo devresi var. Her biri kırk saniye.",
     "Sit down, lean back, and lift your feet. Knees bent, shins parallel to the floor. Arms reach forward.": "Otur, geriye yaslan ve ayaklarını kaldır. Dizler bükülü, kaval kemikleri yere paralel. Kollar öne uzansın.",
 })
+TIPS.update({"Mat, water, and about sixty-five minutes.": "Mat, su ve yaklaşık 65 dakika.",
+             "Mat, water, and about fifty minutes.": "Mat, su ve yaklaşık 50 dakika."})

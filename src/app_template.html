@@ -63,7 +63,7 @@ button,select{font:inherit;color:inherit}
 <div class="app">
 <section class="stage" id="stage">
 <canvas id="cv" aria-label="Animated figure showing the current move" role="img"></canvas>
-<div class="top"><span><b id="secLbl">Welcome</b> <span id="secCount"></span></span><span id="clock">0:00 / 0:00</span></div>
+<div class="top"><span><b id="secLbl">Welcome</b> <span id="secCount"></span></span><span><span id="clock">0:00 / 0:00</span> <span id="kcal" class="kcal"></span></span></div>
 <div class="bar" id="bar"></div>
 <div class="zoom" id="zoomBox"><button class="zb" id="zIn" aria-label="Zoom in">+</button><button class="zb" id="zOut" aria-label="Zoom out">−</button></div>
 <div class="start" id="start"><div>
@@ -72,6 +72,7 @@ button,select{font:inherit;color:inherit}
 <h1>Full Body Flow</h1>
 <p id="startSub">Warm-up · Yoga cardio · Legs · Arms · Core · Cool-down</p>
 <div class="lvls" id="lvls" role="group" aria-label="Level"></div>
+<p class="kn" id="kcalNote"></p>
 <button class="go" id="goBtn">Start</button>
 <button class="ghost" id="resumeBtn" hidden>Resume</button>
 </div></div>
@@ -93,13 +94,16 @@ button,select{font:inherit;color:inherit}
 .ic{width:48px;height:48px;border-radius:50%;border:0;background:var(--soft);display:grid;place-items:center;cursor:pointer;color:var(--ink)}
 .ic:hover{background:var(--line)}
 .ic.big{width:68px;height:68px;background:var(--accs);color:var(--onacc)}
-.ic:focus-visible,.opt select:focus-visible,.sw:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.ic:focus-visible,.opt select:focus-visible,.opt input:focus-visible,.sw:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .ic svg{width:22px;height:22px}.ic.big svg{width:28px;height:28px}
 .opts{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .opt{flex:1 1 160px;display:flex;align-items:center;gap:8px;background:var(--soft);border-radius:12px;padding:0 12px;min-height:44px}
 .opt label{font-size:13px;color:var(--muted)}
 .opt select{flex:1;background:transparent;border:0;color:var(--ink);font-size:16px;min-height:44px;cursor:pointer}
 .opt select option{color:#111;background:#fff}
+.opt.kg{flex:0 1 150px}.opt input{width:3.2em;flex:1;background:transparent;border:0;color:var(--ink);font-size:16px;min-height:44px;font-variant-numeric:tabular-nums}
+.opt.kg span{font-size:13px;color:var(--muted)}
+.kcal{margin-left:8px}.start .kn{font-size:13px;margin:-12px 0 22px}
 .ic.sm{width:44px;height:44px;border-radius:12px}
 .ic[aria-pressed=false]{opacity:.5}
 .sws{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;align-items:center}
@@ -108,6 +112,17 @@ button,select{font:inherit;color:inherit}
 .sw::before{content:"";position:absolute;inset:-9px}
 .sw[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
 .note{font-size:12px;color:var(--muted);margin-top:10px}
+@media (max-width:600px), (max-height:560px){
+  .start>div{padding:36px 12px 10px}.kn2{display:none}
+  .start .mark{width:44px;height:44px;margin-bottom:6px}.start .brand{font-size:13px;margin-bottom:8px}
+  .start h1{font-size:30px;margin-bottom:12px}#startSub{display:none}
+  .lvls{gap:6px;margin:0 0 12px;flex-wrap:nowrap}
+  .lvls button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 10px;font-size:13px}
+  .lvls button small{margin:0;font-size:11px;white-space:nowrap}
+  .lvls button{padding:8px 8px}
+  .start .kn{font-size:12px;margin:0 0 14px}
+  .go{padding:12px 30px;min-height:44px}
+}
 @media (max-width:900px){
 .app{grid-template-columns:1fr;grid-template-rows:56vh auto;height:auto}
 .stage{height:56vh;min-height:340px}
@@ -133,6 +148,7 @@ button,select{font:inherit;color:inherit}
 </div>
 <div class="opts">
 <div class="opt"><label for="voice" id="voiceLbl">Voice</label><select id="voice"></select></div>
+<div class="opt kg"><label for="kg" id="kgLbl">Weight</label><input id="kg" type="number" min="30" max="200" step="1" inputmode="numeric"><span aria-hidden="true">kg</span></div>
 <button class="ic sm" id="lang" aria-label="Language: Türkçe / English" title="Türkçe / English" style="font:600 14px/1 Inter,sans-serif">TR</button>
 <button class="ic sm" id="beep" aria-pressed="true" aria-label="Countdown beeps" title="Countdown beeps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg></button>
 <button class="ic sm" id="theme" aria-label="Switch light or dark mode" title="Light / dark"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 1.5a10.5 10.5 0 0 0 0 21a5.25 5.25 0 0 0 0-10.5a5.25 5.25 0 0 1 0-10.5z" fill="currentColor"/><circle cx="12" cy="6.75" r="1.6" fill="currentColor"/><circle cx="12" cy="17.25" r="1.6" fill="var(--soft)"/></svg></button>
@@ -154,6 +170,15 @@ let level = store.get('level', 2);
 if (!D.levels.some(l => l.id === level)) level = 2;
 {const LV = D.levels.find(l => l.id === level); D.segments = LV.segments; D.sections = LV.sections; D.total = LV.total}
 const TKEY = 'T' + level;   // each level remembers where you stopped
+// ---- calories: MET × 3.5 × kg / 200 per minute, METs from the Compendium of Physical Activities ----
+let kg = store.get('kg', 60);
+const metSec = segs => segs.reduce((a, s) => a + s.met * s.dur, 0);
+const kcalOf = metSeconds => metSeconds * 3.5 * kg / 200 / 60;
+const CUM = []; D.segments.reduce((a, s) => (CUM.push(a), a + s.met * s.dur), 0);
+function kcalAt(T){
+  let i = 0; while (i + 1 < D.segments.length && D.segments[i + 1].start <= T) i++;
+  const s = D.segments[i]; return kcalOf(CUM[i] + s.met * Math.max(0, Math.min(s.dur, T - s.start)));
+}
 
 // ---------------- figure engine ----------------
 const LEN = {torso:.5, neck:.1, ua:.29, fa:.25, hand:.085, th:.43, sh:.41}, HEAD_R = .105;
@@ -649,12 +674,14 @@ const I18N = {
        off: 'Off (captions only)', loading: 'Loading voice…', keys: 'Space: play/pause · ← →: previous/next move',
        fail: 'The voice could not load. Captions still show every cue.', devTr: 'Device voice · Turkish',
        noTr: 'No Turkish voice found on this device. Captions still show every cue.', jump: 'Jump to ',
-       sub: 'Warm-up · Yoga cardio · Legs · Arms · Core · Cool-down', play: 'Play', pause: 'Pause', level: 'Level', min: 'min'},
+       sub: 'Warm-up · Yoga cardio · Legs · Arms · Core · Cool-down', play: 'Play', pause: 'Pause', level: 'Level', min: 'min', weight: 'Weight',
+       kcalNote: w => [`Calories are estimates for ${w} kg.`, 'Set your weight next to the voice.'], kcalT: 'Estimated calories burned'},
   tr: {of: ' / ', next: 'Sıradaki', finish: 'Bitiş', start: 'Başla', restart: 'Baştan başla', resume: 'Kaldığın yerden: ', voice: 'Ses',
        off: 'Kapalı (sadece altyazı)', loading: 'Ses yükleniyor…', keys: 'Boşluk: oynat/durdur · ← →: önceki/sonraki hareket',
        fail: 'Ses yüklenemedi. Altyazılar her adımı göstermeye devam ediyor.', devTr: 'Cihaz sesi · Türkçe',
        noTr: 'Bu cihazda Türkçe ses bulunamadı. Altyazılar her adımı gösteriyor.', jump: 'Git: ',
-       sub: 'Isınma · Yoga kardiyo · Bacak · Kol · Karın · Soğuma', play: 'Oynat', pause: 'Durdur', level: 'Seviye', min: 'dk'}
+       sub: 'Isınma · Yoga kardiyo · Bacak · Kol · Karın · Soğuma', play: 'Oynat', pause: 'Durdur', level: 'Seviye', min: 'dk', weight: 'Kilo',
+       kcalNote: w => [`Kaloriler ${w} kg'a göre tahmini.`, 'Kilonu ses ayarının yanından değiştirebilirsin.'], kcalT: 'Tahmini yakılan kalori'}
 };
 let lang = store.get('lang', 'en');
 const L = k => I18N[lang][k];
@@ -698,6 +725,7 @@ function ui(T){
   const sec = Math.floor(T);
   if (sec !== lastSecUpd){lastSecUpd = sec;
     $('clock').textContent = fmt(T) + ' / ' + fmt(TOTAL);
+    $('kcal').textContent = Math.round(kcalAt(T)) + ' / ' + Math.round(kcalOf(metSec(D.segments))) + ' kcal';
     D.sections.forEach((x, i) => secEls[i].firstChild.firstChild.style.width = Math.max(0, Math.min(1, (T - x.start) / x.dur)) * 100 + '%');
   }
   updCap(T, s);
@@ -807,6 +835,10 @@ function seek(t){
 }
 $('play').addEventListener('click', () => playing ? pause() : play());
 $('goBtn').addEventListener('click', () => {seek(0); play()});
+$('kg').addEventListener('change', () => {
+  const v = Math.round(+$('kg').value); if (!(v >= 30 && v <= 200)){$('kg').value = kg; return}
+  kg = v; store.set('kg', kg); buildLevels(); lastSecUpd = -1; frame(true);
+});
 $('resumeBtn').addEventListener('click', () => play());
 $('prev').addEventListener('click', () => {const si = findIdx(SEGS, T, 'start'); seek(T - SEGS[si].start > 3 || si === 0 ? SEGS[si].start : SEGS[si - 1].start)});
 $('nextBtn').addEventListener('click', () => {const si = findIdx(SEGS, T, 'start'); if (si + 1 < SEGS.length) seek(SEGS[si + 1].start)});
@@ -828,6 +860,7 @@ function applyLang(){
   document.documentElement.lang = lang;
   $('lang').textContent = lang === 'tr' ? 'EN' : 'TR';
   $('voiceLbl').textContent = L('voice'); $('startSub').textContent = L('sub');
+  $('kgLbl').textContent = L('weight'); $('kcal').title = L('kcalT'); $('kg').value = kg;
   $('goBtn').textContent = $('resumeBtn').hidden ? L('start') : L('restart');
   if (!$('resumeBtn').hidden) $('resumeBtn').textContent = L('resume') + fmt(T) + ' · ' + tx(SEGS[findIdx(SEGS, T, 'start')], 'name');
   $('note').textContent = L('keys');
@@ -837,7 +870,8 @@ function applyLang(){
 }
 function buildLevels(){
   const box = $('lvls'); box.setAttribute('aria-label', L('level'));
-  box.innerHTML = D.levels.map(l => `<button type="button" data-id="${l.id}" aria-pressed="${l.id === level}">${tx(l, 'name')}<small>${Math.round(l.total / 60)} ${L('min')}</small></button>`).join('');
+  box.innerHTML = D.levels.map(l => `<button type="button" data-id="${l.id}" aria-pressed="${l.id === level}">${tx(l, 'name')}<small>${Math.round(l.total / 60)} ${L('min')} · ~${Math.round(kcalOf(metSec(l.segments)))} kcal</small></button>`).join('');
+  const [k1, k2] = L('kcalNote')(kg); $('kcalNote').textContent = k1 + ' '; const sp = document.createElement('span'); sp.className = 'kn2'; sp.textContent = k2; $('kcalNote').append(sp);
   box.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
     const id = +b.dataset.id; if (id === level) return;
     store.set(TKEY, T); store.set('level', id); location.reload();   // a new timeline: simplest to start fresh

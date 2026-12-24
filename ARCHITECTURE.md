@@ -36,8 +36,10 @@ Full Body Flow comes in three levels. `session.make(level)` builds one: `V(advan
 | Level | Length | What changes |
 |---|---|---|
 | 3 Advanced (İleri) | ~79 min | the original series |
-| 2 Intermediate (Orta) | ~61 min | sun salutations ×3, circuit ×2, shorter sets; knees down to lower, cobra instead of up dog, knees-down hover in the arm section |
-| 1 Beginner (Başlangıç) | ~45 min | slow sun A ×2, sun A/B ×2 at a slower pace (4 s a breath), circuit ×1 at 30 s with slower tempos, knee plank throughout the vinyasa, core ×1 with bent-knee boat, knee forearm plank and knee side plank, shorter cool-down |
+| 2 Intermediate (Orta) | ~66 min | slow sun A ×2, sun A/B ×3, circuit ×2 at 40 s, core holds shorter; knees down to lower, cobra instead of up dog, knees-down hover in the arm section |
+| 1 Beginner (Başlangıç) | ~56 min | warm-up moves 45 s, slow sun A ×2, sun A/B ×2 at a slower pace (4 s a breath), circuit ×1 at 30 s with slower tempos, knee plank throughout the vinyasa, core ×1 with bent-knee boat, knee forearm plank and knee side plank |
+
+Legs, arms and cool-down keep the Advanced durations in every level (only the easier poses change).
 
 `session.build_all()` returns all levels plus the cue texts, poses and Sanskrit names they share, so one voice sprite serves every level. The app keeps the chosen level in `localStorage` (`ffb.level`) and a separate resume point per level (`ffb.T1/T2/T3`); picking another level on the start screen reloads the page on that timeline.
 
@@ -65,4 +67,5 @@ Run from `src/`: `python3 tts_gen.py texts_en.json` (needs `kokoro-onnx` and the
 - **Audio:** WebAudio schedules sprite slices about 1.2 s ahead; countdown beeps in the last 3 s; "device Turkish" uses `speechSynthesis`.
 - **Logo:** the sitelen pona glyphs *wawa* (a figure with raised arms) stacked on *awen* (legs planted), which together read as a person in Urdhva Hastasana. Lime `#a3e635` on `#0c0c0e`.
 - **Start screen:** the logo mark and "wawa awen" above the series title, then the level buttons (name + minutes).
+- **Calories:** each segment carries a MET value (`session.MET`, from the 2024 Adult Compendium of Physical Activities: hatha yoga 2.3, Surya Namaskar 3.5, power yoga 4.0, mild stretching 2.3, Pilates 2.8, calisthenics 2.8/3.8, circuit training 3.5/5.0/6.0, lying quietly 1.3). The app estimates kcal = MET × 3.5 × kg / 200 per minute, with the weight set next to the voice (`ffb.kg`, default 60). The level buttons show each level's total; the top bar shows burned so far / total.
 - **UI:** TR/EN, voice picker, beeps toggle, yin-yang dark/light button (`data-mode`), accent swatches (Lime default, Lilac, Coral, Sky, Pink, Mono; a saved colour that no longer exists falls back to Lime); position and settings saved in `localStorage`.

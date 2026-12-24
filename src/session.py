@@ -133,7 +133,7 @@ def make(level):
     seg('Welcome', 16, [hold(0, 'seat', 0.1)],
         [(0.6, 'Welcome to your full body flow. A warm-up, yoga cardio, legs, arms, core, and a long cool-down. '
                'Grab your mat and some water, and let\'s begin.')],
-        tip=V('Mat, water, and about eighty minutes.', 'Mat, water, and about an hour.', 'Mat, water, and about forty-five minutes.'),
+        tip=V('Mat, water, and about eighty minutes.', 'Mat, water, and about sixty-five minutes.', 'Mat, water, and about fifty minutes.'),
         beeps=False)
 
     # ================= WARM-UP =================
@@ -236,7 +236,7 @@ def make(level):
     def leg_side(m, first):
         sfx = '_m' if m else ''
         side = 'side one' if first else 'side two'
-        d = V(50, 40, 35)
+        d = 50
         seg('Kneeling side kicks', d,
             [hold(0, 'kneel_side' + sfx, 2.2), loop(5, ['kneel_side' + sfx, 'kneel_kick' + sfx], 3.2, 1.3)],
             [(0.3, ('Come up to your knees and extend one leg out to the side. Arms open.' if first else
@@ -244,36 +244,36 @@ def make(level):
              (6, 'Place one hand down and kick the straight leg up. Then come back to centre.'),
              (cue2(32, d), 'Point your toes. Keep your core strong.')],
             tip='Hand down, kick the straight leg up, back to centre.', short='Side kicks, ' + side)
-        d = V(40, 30, 25)
+        d = 40
         seg('Hold and pulse', d,
             [hold(0, 'kneel_hold' + sfx, 1.4), loop(10, ['kneel_hold' + sfx, 'kneel_hold_hi' + sfx], 0.8, 0.6)],
             [(0.3, 'Kick it up and hold it there. Hand to your waist. Don\'t let the leg drop.'),
              (10, 'Now pulse it up. Small and controlled.')],
             tip='Leg stays up. Tiny pulses.')
-        d = V(45, 35, 30)
+        d = 45
         seg('Inner thigh lifts', d,
             [hold(0, 'lie_inner' + sfx, 2.6), loop(5, ['lie_inner' + sfx, 'lie_inner_up' + sfx], 3.2, 1.0)],
             [(0.3, 'Lie down on your side, head resting on your bottom arm. Bend the top knee and place that foot in front.'),
              (6.6, 'Lift the bottom leg, and lower. It is not about height. Feel the inner thigh.')],
             tip='Bottom leg lifts. Height doesn\'t matter.')
-        d = V(30, 25, 20)
+        d = 30
         seg('Inner thigh pulses', d,
             [hold(0, 'lie_inner_up' + sfx, 1.0), loop(6, ['lie_inner_up' + sfx, 'lie_inner_hi' + sfx], 0.8, 0.5)],
             [(0.3, 'Hold the leg up. Breathe.'), (6, 'Now tiny pulses.')],
             tip='Hold, then tiny pulses.')
-        d = V(45, 35, 30)
+        d = 45
         seg('Dancer kicks', d,
             [hold(0, 'lie_base' + sfx, 1.6), loop(4, ['lie_base' + sfx, 'lie_kick' + sfx], 3.4, 1.0)],
             [(0.3, 'Extend the top leg long. Kick it up high, then lower it slowly, with control.'),
              (cue2(25, d), 'Like a ballet dancer. Long, pointed leg.')],
             tip='Kick up, lower slowly with control.')
-        d = V(50, 40, 30)
+        d = 50
         seg('Kick and tap', d,
             [hold(0, 'lie2_base' + sfx, 1.6), loop(4, ['lie2_base' + sfx, 'lie2_kick' + sfx, 'lie2_tap' + sfx], 4.8, 0.9)],
             [(0.3, 'Head rests on your bottom arm. Kick the top leg up, stop, then lift the bottom leg to tap the feet together.'),
              (cue2(30, d), 'Inner and outer thighs. Keep breathing.')],
             tip='Kick, stop, lift the bottom leg to tap.')
-        d = V(50, 40, 30)
+        d = 50
         seg('Glute taps', d,
             [hold(0, 'lie_glute_dn' + sfx, 1.6), loop(4, ['lie_glute_dn' + sfx, 'lie_glute_up' + sfx], 3.0, 0.9)],
             [(0.3, 'Bend the bottom knee and bring the top leg forward. Top arm reaches up. Tap your toes down, and lift.'),
@@ -286,7 +286,7 @@ def make(level):
 
     # ================= ARMS =================
     section('Arms')
-    d = V(40, 35, 30)
+    d = 40
     seg('Triceps push-ups', d, [hold(0, 'kp_up', 2.4), loop(4, ['kp_up', 'kp_down'], 3.4, 1.2)],
         [(0.3, 'Come into a knee plank. Elbows hug in and point back. Lower down, press up.'),
          (cue2(24, d), 'Triceps, not chest. Keep going.')],
@@ -300,10 +300,10 @@ def make(level):
                 'Lower halfway and hover. Elbows over wrists. Hold.')),
          (t2, V('Press back up to plank. Breathe.', 'Press back up to plank. Breathe.', 'Press back up. Breathe.'))],
         tip='Plank, hover halfway, back to plank.')
+    seg('Triceps push-ups', 40, [hold(0, 'kp_up', 1.4), loop(3, ['kp_up', 'kp_down'], 3.4, 1.2)],
+        [(0.3, 'Knees down, another set. Stay in full plank if you feel strong.')],
+        tip='Option: full plank.')
     if LEVEL == 3:
-        seg('Triceps push-ups', 40, [hold(0, 'kp_up', 1.4), loop(3, ['kp_up', 'kp_down'], 3.4, 1.2)],
-            [(0.3, 'Knees down, another set. Stay in full plank if you feel strong.')],
-            tip='Option: full plank.')
         seg('Hover, up dog, child\'s pose', 30,
             [hold(0, 'plank', 1.4), hold(3, 'chaturanga', 1.6), hold(16, 'updog', 1.6), hold(22, 'child', 2.2)],
             [(0.3, 'Tuck the toes, and lower to a hover. Hold.'), (16, 'Release into upward dog.'),
@@ -315,13 +315,13 @@ def make(level):
             [(0.3, V('', 'Knees down, and lower to a hover. Hold.', 'Lower to a hover. Hold.')), (16, 'Release into cobra.'),
              (22, 'And sit back into child\'s pose.')],
             tip='Hover, cobra, rest.', short='Hover to child\'s pose')
-    d = V(45, 40, 30)
+    d = 45
     seg('Front, side, up, side', d,
         [hold(0, 'seat', 2.6), loop(5, ['seat_front', 'seat_out', 'seat_up', 'seat_out'], 6.4, 0.9)],
         [(0.3, 'Come to a comfortable seat. Arms long. Forward, side, up, side.'),
          (cue2(24, d), 'Shoulders down, arms strong. It burns soon. Stay with it.')],
         tip='Straight, strong arms. Shoulders down.')
-    d = V(30, 25, 20)
+    d = 30
     seg('Squeeze and reach', d, [loop(0, ['seat_squeeze', 'seat_front'], 3.4, 0.9)],
         [(0.3, 'Bend the elbows, squeeze your shoulder blades together, then reach forward.')],
         tip='Squeeze the shoulder blades, reach.')
@@ -331,28 +331,28 @@ def make(level):
     seg('Elbows in and open', d, [loop(0, ['seat_cactus', 'seat_elbows_in'], 3.2, 0.8)],
         [(0.3, 'Bring the elbows together in front of your face, then open wide.')],
         tip='Elbows stay at shoulder height.')
-    d = V(50, 40, 30)
+    d = 50
     seg('Elbow pulses', d,
         [loop(0, ['seat_cactus', 'seat_cactus_hi'], 0.6, 0.6), loop(d / 2, ['seat_elbows_in', 'seat_elbows_in_hi'], 0.6, 0.8)],
         [(0.3, 'Elbows wide, and pulse them up. Tiny lifts.'), (d / 2, 'Now elbows together, and keep pulsing up.')],
         tip='Tiny lifts. Shoulders away from ears.')
-    d = V(40, 30, 30)
+    d = 40
     seg('Arm circles', d, [loop(0, ['seat_out_hi', 'seat_out', 'seat_out_lo', 'seat_out'], 0.9, 0.9)],
         [(0.3, 'Arms out to the sides. Small circles forward.'), (d / 2, 'And reverse.')],
         tip='Small circles. Neck long.')
-    seg('Pulse back', V(20, 20, 15), [loop(0, ['seat_out', 'seat_out_lo'], 0.7, 0.6)],
+    seg('Pulse back', 20, [loop(0, ['seat_out', 'seat_out_lo'], 0.7, 0.6)],
         [(0.3, 'Open the palms and pulse the arms back. Squeeze the shoulder blades.')],
         tip='Arms stay at shoulder height.')
-    d = V(20, 15, 15)
+    d = 20
     seg('Hold', d, [hold(0, 'seat_out', 0.6)],
         [(0.3, 'Palms down. Just hold. Don\'t let the arms drop.'), (d - 3, 'And release.')],
         tip='Don\'t let the arms drop.')
-    d = V(45, 35, 30)
+    d = 45
     seg('Reverse table dips', d, [hold(0, 'revtable', 2.4), loop(5, ['revtable', 'revtable_dip'], 3.4, 1.2)],
         [(0.3, 'Feet flat, hands behind you, fingers toward your feet. Lift your hips. Bend the elbows, and press back up.'),
          (cue2(28, d), 'Hips stay high. Last few.')],
         tip='Hips high. Bend and straighten the elbows.')
-    seg('Reverse table hold', V(15, 15, 10), [hold(0, 'revtable_open', 1.4)],
+    seg('Reverse table hold', 15, [hold(0, 'revtable_open', 1.4)],
         [(0.3, 'Lift the hips high and let your head drop back. Breathe.')], tip='Open the chest. Breathe.')
 
     # ================= CORE =================
@@ -399,20 +399,20 @@ def make(level):
 
     # ================= COOL-DOWN =================
     section('Cool-down')
-    seg('Stand and breathe', V(60, 60, 45), [hold(0, 'mountain', 3.0), loop(6, ['arms_up', 'mountain'], 10, 4.0)],
+    seg('Stand and breathe', 60, [hold(0, 'mountain', 3.0), loop(6, ['arms_up', 'mountain'], 10, 4.0)],
         [(0.4, 'Come up to standing, and slow everything down.'),
          (6, 'Inhale, arms up. Exhale, arms down by your sides.')], tip='Let the heart rate come down.', beeps=False)
-    seg('Standing forward fold', V(60, 60, 45), [hold(0, 'fold', 3.0)],
+    seg('Standing forward fold', 60, [hold(0, 'fold', 3.0)],
         [(0.4, 'Fold forward. Bend the knees as much as you like, and let your head hang heavy.')],
         tip='Soft knees. Heavy head.', beeps=False)
-    d = V(60, 60, 50)
+    d = 60
     seg('Cross-body stretch', d, [hold(0, 'crossbody', 3.0), hold(d / 2, 'crossbody_l', 2.0)],
         [(0.4, 'Roll up slowly. Bring one arm across your chest and hug it in.'), (d / 2, 'Switch arms.')],
         tip='Shoulder down, hug the arm in.', beeps=False)
     seg('Triceps stretch', d, [hold(0, 'triceps', 2.0), hold(d / 2, 'triceps_l', 2.0)],
         [(0.4, 'Reach one arm up, bend the elbow, and drop the hand behind your head. Gently press the elbow.'),
          (d / 2, 'Other side.')], tip='Gentle pressure on the elbow.', beeps=False)
-    d, tf = V(70, 70, 60), V(35, 35, 30)
+    d, tf = 70, 35
     seg('Pigeon, side one', d, [hold(0, 'downdog', 3.0), hold(8, 'pigeon', 2.5), hold(tf, 'pigeon_fold', 3.0)],
         [(0.4, 'Come down to all fours, and lift into downward dog.'),
          (8, 'Bring one knee forward behind your wrist, and lay the back leg long. Keep the front foot flexed.'),
@@ -420,20 +420,20 @@ def make(level):
     seg('Pigeon, side two', d, [hold(0, 'downdog_m', 2.0), hold(8, 'pigeon_m', 2.5), hold(tf, 'pigeon_fold_m', 3.0)],
         [(0.4, 'Back to downward dog.'), (8, 'Other side. Bring the other knee forward.'),
          (tf, 'Fold forward, and breathe.')], tip='Front foot flexed. Breathe.', beeps=False)
-    seg('Seated forward fold', V(60, 60, 45), [hold(0, 'seatfold', 3.0)],
+    seg('Seated forward fold', 60, [hold(0, 'seatfold', 3.0)],
         [(0.4, 'Come to sit with your legs long. Inhale, lengthen your spine. Exhale, fold forward over your legs.')],
         tip='Lead with the chest, not the head.', beeps=False)
-    d = V(120, 120, 90)
+    d = 120
     seg('Supine twist', d, [hold(0, 'twist', 2.0), hold(d / 2, 'twist_l', 3.0)],
         [(0.4, 'Lie on your back. Hug your knees in, then let them fall to one side. Arms open wide.'),
          (d / 2, 'Bring the knees through centre, and over to the other side.')],
         tip='Both shoulders heavy on the mat.', beeps=False)
-    seg('Knees to chest', V(40, 40, 30), [hold(0, 'kneeschest', 2.0)],
+    seg('Knees to chest', 40, [hold(0, 'kneeschest', 2.0)],
         [(0.4, 'Hug both knees into your chest. Rock gently side to side.')], tip='Massage the lower back.', beeps=False)
-    d = V(300, 240, 180)
+    d = 300
     seg('Savasana', d, [hold(0, 'savasana', 3.0)],
         [(0.4, 'Release your legs long, and let your arms rest by your sides. Close your eyes. Let your whole body be heavy.'),
-         (V(120, 100, 80), 'Just breathe.'),
+         (120, 'Just breathe.'),
          (d - 25, 'Slowly start to deepen your breath. Wiggle your fingers and toes.')],
         tip='Rest. Nothing to do.', beeps=False)
     seg('Close', 22, [hold(0, 'seat', 3.0)],
@@ -442,6 +442,32 @@ def make(level):
 
 
 # ---------- assemble ----------
+# MET values from the 2024 Adult Compendium of Physical Activities (pacompendium.com), used for the calorie estimate
+MET = dict(rest=1.3,          # lying quietly: savasana, the closing seat
+           hatha=2.3,         # 02150 Yoga, Hatha: warm-up, welcome, transitions
+           stretch=2.3,       # 02101 Stretching, mild: cool-down
+           pilates=2.8,       # 02105 Pilates, general: leg series, seated arm series
+           light=2.8,         # 02024 Calisthenics, light (plank, crunches)
+           moderate=3.8,      # 02022 Calisthenics, moderate (push-ups, lunges)
+           surya=3.5,         # 02180 Yoga, Surya Namaskar
+           power=4.0,         # 02160 Yoga, Power
+           circ_light=3.5, circ_mod=5.0, circ_bw=6.0)   # 02034 / 02035 / 02032 circuit training
+CIRCUIT = {'Chair pulses', 'Mountain climbers', 'Lunge knee drive, side one', 'Lunge knee drive, side two', 'Chair to rise'}
+STRENGTH = {'Triceps push-ups', 'Plank and low hover', 'Reverse table dips', 'Reverse table hold',
+            "Hover, up dog, child's pose", "Hover, cobra, child's pose"}
+
+def met_for(s, sec, level):
+    n = s['name']
+    if n in ('Savasana', 'Close'): return MET['rest']
+    if n.startswith('Slow sun'): return MET['surya']
+    if n.startswith('Sun salutation'): return MET['power'] if level > 1 else MET['surya']
+    if n in CIRCUIT: return {3: MET['circ_bw'], 2: MET['circ_mod'], 1: MET['circ_light']}[level]
+    if sec == 'Cool-down': return MET['stretch']
+    if sec == 'Legs': return MET['pilates']
+    if sec == 'Arms': return MET['moderate'] if n in STRENGTH and not (level == 1 and n == 'Plank and low hover') else MET['pilates']
+    if sec == 'Core': return MET['moderate'] if level > 1 else MET['light']
+    return MET['hatha']
+
 def build_level(level):
     """one level as data: sections, segments (cue texts not yet replaced by ids), total seconds"""
     import coach
@@ -457,6 +483,7 @@ def build_level(level):
         for c in s['cues']:
             if c['text'].startswith('And '):
                 c['text'] = c['text'][4].upper() + c['text'][5:]
+        s['met'] = met_for(s, s['section_name'], level)
         s.pop('section_name', None)
     t = 0.0
     for s in SEGS:
