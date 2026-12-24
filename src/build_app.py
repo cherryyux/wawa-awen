@@ -49,8 +49,15 @@ for vid, label in VOICES:
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', f'app/voices/{vid}.wav', '-ac', '1', '-c:a', 'libmp3lame',
                     '-b:a', '64k', f'app/voices/{vid}.mp3'], check=True)
     os.remove(f'app/voices/{vid}.wav')
-    voices.append(dict(id=vid, label=label, file=f'voices/{vid}.mp3', offs=offs))
-    print(vid, 'audio', round(t), 's', os.path.getsize(f'app/voices/{vid}.mp3') // 1024, 'KB')
+    # the file name carries a hash of its content, so the page can only ever load the sprite its offsets were made for
+    # (an old cached or forgotten mp3 would otherwise play the wrong sentences)
+    import hashlib, glob
+    hsh = hashlib.md5(open(f'app/voices/{vid}.mp3', 'rb').read()).hexdigest()[:8]
+    for old in glob.glob(f'app/voices/{vid}.*.mp3'):
+        os.remove(old)
+    os.replace(f'app/voices/{vid}.mp3', f'app/voices/{vid}.{hsh}.mp3')
+    voices.append(dict(id=vid, label=label, file=f'voices/{vid}.{hsh}.mp3', offs=offs))
+    print(vid, 'audio', round(t), 's', os.path.getsize(f'app/voices/{vid}.{hsh}.mp3') // 1024, 'KB', hsh)
 
 # prune optional cues that would overlap, using the longest clip across voices (each level on its own timeline)
 if voices:
