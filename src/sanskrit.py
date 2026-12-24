@@ -13,7 +13,7 @@ POSE_SK = {
  'revtable_dip': 'Ardha Purvottanasana', 'pigeon': 'Eka Pada Rajakapotasana', 'pigeon_m': 'Eka Pada Rajakapotasana',
  'pigeon_fold': 'Eka Pada Rajakapotasana', 'pigeon_fold_m': 'Eka Pada Rajakapotasana', 'seatfold': 'Paschimottanasana',
  'twist': 'Supta Matsyendrasana', 'twist_l': 'Supta Matsyendrasana', 'kneeschest': 'Apanasana', 'savasana': 'Savasana',
- 'seat': 'Sukhasana', 'seat_tilt_r': 'Sukhasana', 'seat_tilt_l': 'Sukhasana', 'seat_shrug': 'Sukhasana', 'seat_sh_up': 'Sukhasana', 'seat_sh_fwd': 'Sukhasana', 'seat_sh_back': 'Sukhasana', 'seat_wr_up': 'Sukhasana', 'seat_wr_out': 'Sukhasana', 'seat_wr_down': 'Sukhasana', 'seat_wr_in': 'Sukhasana', 'staff': 'Dandasana', 'staff_mid': 'Dandasana', 'staff_point': 'Dandasana', 'w1_prep': 'Virabhadrasana I', 'w1_prep_l': 'Virabhadrasana I',
+ 'cobra': 'Bhujangasana', 'fplank_knee': 'Makara Adho Mukha Svanasana', 'sideplank_knee': 'Vasisthasana', 'sideplank_knee_l': 'Vasisthasana', 'boat_knees': 'Navasana', 'seat': 'Sukhasana', 'seat_tilt_r': 'Sukhasana', 'seat_tilt_l': 'Sukhasana', 'seat_shrug': 'Sukhasana', 'seat_sh_up': 'Sukhasana', 'seat_sh_fwd': 'Sukhasana', 'seat_sh_back': 'Sukhasana', 'seat_wr_up': 'Sukhasana', 'seat_wr_out': 'Sukhasana', 'seat_wr_down': 'Sukhasana', 'seat_wr_in': 'Sukhasana', 'staff': 'Dandasana', 'staff_mid': 'Dandasana', 'staff_point': 'Dandasana', 'w1_prep': 'Virabhadrasana I', 'w1_prep_l': 'Virabhadrasana I',
  'sidebend_l': 'Indudalasana', 'sidebend_r': 'Indudalasana', 'rise_toes': 'Utkatasana',
 }
 # voice cue rewrites (old English -> English with Sanskrit), with Turkish captions
@@ -28,6 +28,7 @@ CUE = {
  "Inhale, sweep your arms up overhead.": ("Inhale, sweep your arms up. Urdhva Hastasana.", "Nefes al, kollarını yukarı süpür. Urdhva Hastasana."),
  "Round two. Inhale, sweep your arms up overhead.": ("Round two. Inhale, arms up. Urdhva Hastasana.", "İkinci tur. Nefes al, kollar yukarı. Urdhva Hastasana."),
  "Round three. Inhale, sweep your arms up overhead.": ("Round three. Inhale, arms up. Urdhva Hastasana.", "Üçüncü tur. Nefes al, kollar yukarı. Urdhva Hastasana."),
+ "Last round. Inhale, sweep your arms up overhead.": ("Last round. Inhale, arms up. Urdhva Hastasana.", "Son tur. Nefes al, kollar yukarı. Urdhva Hastasana."),
  "Exhale, fold forward. Soft knees.": ("Exhale, fold forward. Uttanasana.", "Nefes ver, öne eğil. Uttanasana."),
  "Inhale, halfway lift. Long, flat back.": ("Inhale, halfway lift. Ardha Uttanasana.", "Nefes al, yarıya kalk. Ardha Uttanasana."),
  "Exhale, step back to plank. Shoulders over wrists.": ("Exhale, step back to plank. Phalakasana.", "Nefes ver, geri adım, plank. Phalakasana."),

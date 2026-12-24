@@ -30,6 +30,17 @@ A pose is a dict of absolute segment angles in degrees (counter-clockwise from +
 Helpers: `mirror()` flips a pose to the other side, `swap_sides()`, `swap_legs()`, `mod()` copies a pose with changes.
 Side-lying poses share `LIE` (torso flat on the floor, head resting on the bottom arm reaching overhead).
 
+## Levels
+Full Body Flow comes in three levels. `session.make(level)` builds one: `V(advanced, intermediate, beginner)` picks a number or text per level, `ease()` swaps the vinyasa for easier poses, `cue2()` moves a late cue earlier when a shorter segment ends sooner.
+
+| Level | Length | What changes |
+|---|---|---|
+| 3 Advanced (İleri) | ~79 min | the original series |
+| 2 Intermediate (Orta) | ~61 min | sun salutations ×3, circuit ×2, shorter sets; knees down to lower, cobra instead of up dog, knees-down hover in the arm section |
+| 1 Beginner (Başlangıç) | ~45 min | slow sun A ×2, sun A/B ×2 at a slower pace (4 s a breath), circuit ×1 at 30 s with slower tempos, knee plank throughout the vinyasa, core ×1 with bent-knee boat, knee forearm plank and knee side plank, shorter cool-down |
+
+`session.build_all()` returns all levels plus the cue texts, poses and Sanskrit names they share, so one voice sprite serves every level. The app keeps the chosen level in `localStorage` (`ffb.level`) and a separate resume point per level (`ffb.T1/T2/T3`); picking another level on the start screen reloads the page on that timeline.
+
 ## Session (`session.py`)
 `seg(name, duration, parts, cues, tip=…)` builds one exercise. Parts are `hold(t, pose)`, `loop(t, [poses], period)` or `flow([...])` (sun salutations, one pose per breath).
 Sun salutations follow Maya's own breath pattern: one inhale in down dog, exhale step forward, inhale half lift, exhale fold. In Sun B each warrior side is: inhale foot between the hands, exhale ground the back heel, inhale rise to warrior one, exhale + inhale stay, exhale to plank. Cues are `(time, text)`. `build()` applies the Sanskrit rewrites, runs `coach.enrich()` and returns JSON: sections, segments, unique cue texts and the Sanskrit name map.
@@ -38,10 +49,10 @@ Sun salutations follow Maya's own breath pattern: one inhale in down dog, exhale
 Per-segment spec `C[name]`: `rep` cues spoken on each loop transition (`rep_parts` gives one loop of a segment its own, e.g. shoulders rolling forward, then back) ("Exhale, lift." / "Inhale, lower."), `breath` lists for holds, `tips`. Fast reps are combined into one cue per out-and-back. Optional cues may be shifted or dropped by the build if they would overlap; rep cues never move.
 
 ## Build (`build_app.py`)
-1. Checks `texts_en.json` matches the session (if not, regenerate voices with `tts_gen.py`).
+1. Builds every level (`build_all`) and checks `texts_en.json` matches their cues (if not, regenerate voices with `tts_gen.py`).
 2. Adds the Turkish fields via `tr.tr_text()`.
 3. Per voice: trims each clip, joins them into one MP3 sprite (64 kbps mono) and records offsets.
-4. Drops optional cues that would overlap using the real clip lengths, and consecutive duplicates.
+4. Drops optional cues that would overlap using the real clip lengths, and consecutive duplicates, on each level's own timeline.
 5. Writes `app/index.html` and `app/voices/*.mp3`. `python3 make_icons.py` writes the icons and manifest into `app/`. Copy them to the repo root to update the site.
 
 Run from `src/`: `python3 tts_gen.py texts_en.json` (needs `kokoro-onnx` and the Kokoro model files; the path is set at the top of the file), then `python3 build_app.py`.
@@ -53,5 +64,5 @@ Run from `src/`: `python3 tts_gen.py texts_en.json` (needs `kokoro-onnx` and the
 - **Camera:** zoom 1–5× follows the body and moves toward the head as you zoom in.
 - **Audio:** WebAudio schedules sprite slices about 1.2 s ahead; countdown beeps in the last 3 s; "device Turkish" uses `speechSynthesis`.
 - **Logo:** the sitelen pona glyphs *wawa* (a figure with raised arms) stacked on *awen* (legs planted), which together read as a person in Urdhva Hastasana. Lime `#a3e635` on `#0c0c0e`.
-- **Start screen:** the logo mark and "wawa awen" above the series title.
+- **Start screen:** the logo mark and "wawa awen" above the series title, then the level buttons (name + minutes).
 - **UI:** TR/EN, voice picker, beeps toggle, yin-yang dark/light button (`data-mode`), accent swatches (Lime default, Lilac, Coral, Sky, Pink, Mono; a saved colour that no longer exists falls back to Lime); position and settings saved in `localStorage`.

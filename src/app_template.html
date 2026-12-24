@@ -51,8 +51,14 @@ button,select{font:inherit;color:inherit}
 .start .mark{display:block;width:72px;height:72px;margin:0 auto 12px;color:var(--accs)}
 .start .brand{font:600 15px/1 "Inter Tight",Inter,sans-serif;letter-spacing:.32em;color:var(--accs);margin:0 0 14px}
 .start p{margin:0 0 22px;color:var(--muted)}
+.lvls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:-6px 0 22px}
+.lvls button{font:600 14px/1 Inter,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:11px 16px;min-height:44px;cursor:pointer}
+.lvls button small{font-weight:500;color:var(--muted);margin-left:6px}
+.lvls button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.lvls button[aria-pressed=true] small{color:var(--onacc);opacity:.75}
 .go{background:var(--accs);color:var(--onacc);border:0;border-radius:999px;padding:14px 34px;font:600 18px/1 "Inter Tight",Inter,sans-serif;cursor:pointer;min-height:48px}
 .ghost{display:block;margin:12px auto 0;background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;min-height:44px}
+.ghost[hidden]{display:none}
 </style>
 <div class="app">
 <section class="stage" id="stage">
@@ -65,6 +71,7 @@ button,select{font:inherit;color:inherit}
 <p class="brand">wawa awen</p>
 <h1>Full Body Flow</h1>
 <p id="startSub">Warm-up · Yoga cardio · Legs · Arms · Core · Cool-down</p>
+<div class="lvls" id="lvls" role="group" aria-label="Level"></div>
 <button class="go" id="goBtn">Start</button>
 <button class="ghost" id="resumeBtn" hidden>Resume</button>
 </div></div>
@@ -142,6 +149,11 @@ const VOICES = /*VOICES*/[];
 const $ = id => document.getElementById(id);
 const store = {get(k, d){try{const v = localStorage.getItem('ffb.' + k); return v === null ? d : JSON.parse(v)}catch(e){return d}},
   set(k, v){try{localStorage.setItem('ffb.' + k, JSON.stringify(v))}catch(e){}}};
+// ---- level: Beginner / Intermediate / Advanced share poses and voice; each has its own timeline ----
+let level = store.get('level', 2);
+if (!D.levels.some(l => l.id === level)) level = 2;
+{const LV = D.levels.find(l => l.id === level); D.segments = LV.segments; D.sections = LV.sections; D.total = LV.total}
+const TKEY = 'T' + level;   // each level remembers where you stopped
 
 // ---------------- figure engine ----------------
 const LEN = {torso:.5, neck:.1, ua:.29, fa:.25, hand:.085, th:.43, sh:.41}, HEAD_R = .105;
@@ -637,12 +649,12 @@ const I18N = {
        off: 'Off (captions only)', loading: 'Loading voice…', keys: 'Space: play/pause · ← →: previous/next move',
        fail: 'The voice could not load. Captions still show every cue.', devTr: 'Device voice · Turkish',
        noTr: 'No Turkish voice found on this device. Captions still show every cue.', jump: 'Jump to ',
-       sub: 'Warm-up · Yoga cardio · Legs · Arms · Core · Cool-down', play: 'Play', pause: 'Pause'},
+       sub: 'Warm-up · Yoga cardio · Legs · Arms · Core · Cool-down', play: 'Play', pause: 'Pause', level: 'Level', min: 'min'},
   tr: {of: ' / ', next: 'Sıradaki', finish: 'Bitiş', start: 'Başla', restart: 'Baştan başla', resume: 'Kaldığın yerden: ', voice: 'Ses',
        off: 'Kapalı (sadece altyazı)', loading: 'Ses yükleniyor…', keys: 'Boşluk: oynat/durdur · ← →: önceki/sonraki hareket',
        fail: 'Ses yüklenemedi. Altyazılar her adımı göstermeye devam ediyor.', devTr: 'Cihaz sesi · Türkçe',
        noTr: 'Bu cihazda Türkçe ses bulunamadı. Altyazılar her adımı gösteriyor.', jump: 'Git: ',
-       sub: 'Isınma · Yoga kardiyo · Bacak · Kol · Karın · Soğuma', play: 'Oynat', pause: 'Durdur'}
+       sub: 'Isınma · Yoga kardiyo · Bacak · Kol · Karın · Soğuma', play: 'Oynat', pause: 'Durdur', level: 'Seviye', min: 'dk'}
 };
 let lang = store.get('lang', 'en');
 const L = k => I18N[lang][k];
@@ -786,12 +798,12 @@ function pause(){
   playing = false; stopAudio();
   $('play').setAttribute('aria-label', L('play')); $('playIc').innerHTML = '<path d="M7 4v16l13-8z"/>';
   try {wake?.release(); wake = null} catch(e){}
-  store.set('T', T);
+  store.set(TKEY, T);
 }
 function seek(t){
   T = Math.max(0, Math.min(TOTAL - .01, t)); stopAudio();
   if (playing){anchorT = T; anchorWall = now()}
-  store.set('T', T); frame(true);
+  store.set(TKEY, T); frame(true);
 }
 $('play').addEventListener('click', () => playing ? pause() : play());
 $('goBtn').addEventListener('click', () => {seek(0); play()});
@@ -821,7 +833,15 @@ function applyLang(){
   $('note').textContent = L('keys');
   $('play').setAttribute('aria-label', playing ? L('pause') : L('play'));
   $('next').previousSibling.textContent = L('next');
-  fillVoices(); buildBar(); buildSw(); curSeg = -1; frame(true);
+  fillVoices(); buildBar(); buildSw(); buildLevels(); curSeg = -1; frame(true);
+}
+function buildLevels(){
+  const box = $('lvls'); box.setAttribute('aria-label', L('level'));
+  box.innerHTML = D.levels.map(l => `<button type="button" data-id="${l.id}" aria-pressed="${l.id === level}">${tx(l, 'name')}<small>${Math.round(l.total / 60)} ${L('min')}</small></button>`).join('');
+  box.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+    const id = +b.dataset.id; if (id === level) return;
+    store.set(TKEY, T); store.set('level', id); location.reload();   // a new timeline: simplest to start fresh
+  }));
 }
 $('lang').addEventListener('click', () => {
   lang = lang === 'tr' ? 'en' : 'tr'; store.set('lang', lang);
@@ -882,20 +902,20 @@ function frame(force){
   if (playing) schedule();
 }
 function loop(){frame(); requestAnimationFrame(loop)}
-setInterval(() => {if (playing) store.set('T', T)}, 5000);
-document.addEventListener('visibilitychange', () => {if (document.hidden && playing) store.set('T', T)});
+setInterval(() => {if (playing) store.set(TKEY, T)}, 5000);
+document.addEventListener('visibilitychange', () => {if (document.hidden && playing) store.set(TKEY, T)});
 
 function boot(data){
   applyTheme(mode);
   setAcc(acc);
   readColors(); resize();
-  const t = (data && data.T) ?? store.get('T', 0);
+  const t = (data && data.level === level && data.T != null) ? data.T : store.get(TKEY, 0);
   if (t > 20 && t < TOTAL - 20){T = t; $('resumeBtn').hidden = false}
   applyLang();
   if (voice === 'dev-tr') devVoice = pickDev();
   requestAnimationFrame(loop);
 }
-window.claude?.hot?.snapshot?.(() => ({T}));
+window.claude?.hot?.snapshot?.(() => ({T, level}));
 window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
 }
 </script>

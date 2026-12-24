@@ -6,7 +6,7 @@
 
 ## Series 1: Full Body Flow
 
-An 80-minute follow-along session that combines yoga and workout: warm-up, yoga cardio, legs, arms, core and cool-down. An animated avatar demonstrates each move, and a calm British voice guides you through every breath, pose name (Sanskrit in the yoga parts) and action.
+Three levels: Beginner (~45 min), Intermediate (~60 min) and Advanced (~80 min). A follow-along session that combines yoga and workout: warm-up, yoga cardio, legs, arms, core and cool-down. An animated avatar demonstrates each move, and a calm British voice guides you through every breath, pose name (Sanskrit in the yoga parts) and action.
 
 **Open it:** https://cherryyux.github.io/wawa-awen/ (works in a phone or desktop browser)
 
@@ -19,6 +19,6 @@ An 80-minute follow-along session that combines yoga and workout: warm-up, yoga 
 
 ---
 
-**TR:** *wawa awen* toki pona'da "kalıcı güç" demek. İlk seri Full Body Flow: yoga ve antrenmanı birleştiren 80 dakikalık, takip ederek yapılan bir set: ısınma, yoga kardiyo, bacak, kol, karın ve soğuma. Her hareketi bir avatar gösteriyor. Sakin bir İngiliz aksanlı ses de her nefesi, pozun adını (yoga bölümlerinde Sanskritçesini) ve ne yapacağını söylüyor. Telefonda ya da bilgisayarda tarayıcıda açılıyor.
+**TR:** *wawa awen* toki pona'da "kalıcı güç" demek. İlk seri Full Body Flow, üç seviyeli: Başlangıç (~45 dk), Orta (~60 dk), İleri (~80 dk). Yoga ve antrenmanı birleştiren, takip ederek yapılan bir set: ısınma, yoga kardiyo, bacak, kol, karın ve soğuma. Her hareketi bir avatar gösteriyor. Sakin bir İngiliz aksanlı ses de her nefesi, pozun adını (yoga bölümlerinde Sanskritçesini) ve ne yapacağını söylüyor. Telefonda ya da bilgisayarda tarayıcıda açılıyor.
 
 How it's built: see [ARCHITECTURE.md](ARCHITECTURE.md).

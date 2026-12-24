@@ -97,8 +97,14 @@ S['kp_up'] = P(t=36, h=38, ua1=-90, fa1=-90, hd1=0, ua2=-91, fa2=-91, hd2=0,
                th1=216, sh1=178, ft1=160, th2=217, sh2=179, ft2=161)
 S['kp_down'] = P(t=16, h=18, ua1=200, fa1=-86, hd1=0, ua2=200, fa2=-87, hd2=0,
                  th1=196, sh1=178, ft1=160, th2=197, sh2=179, ft2=161)
+# easier variants for the lower levels
+S['cobra'] = P(t=28, h=42, spine=-0.04, ua1=-150, fa1=-23, hd1=0, ua2=-151, fa2=-24, hd2=0,
+               th1=182, sh1=181, ft1=180, th2=182, sh2=181, ft2=180)
+S['fplank_knee'] = P(t=12, h=14, ua1=-90, fa1=0, hd1=0, ua2=-91, fa2=-1, hd2=0,
+                     th1=206, sh1=178, ft1=160, th2=207, sh2=179, ft2=161)
 S['boat'] = P(t=118, h=105, ua1=4, fa1=4, ua2=6, fa2=6,
               th1=44, sh1=44, ft1=44, th2=45, sh2=45, ft2=45)
+S['boat_knees'] = mod(S['boat'], th1=52, sh1=2, ft1=10, th2=53, sh2=3, ft2=11)
 S['fplank'] = P(t=12, h=14, ua1=-90, fa1=0, hd1=0, ua2=-91, fa2=-1, hd2=0,
                 th1=192, sh1=192, ft1=-64, th2=192, sh2=192, ft2=-64)
 S['dolphin'] = P(t=-55, h=-70, ua1=-90, fa1=0, hd1=0, ua2=-91, fa2=-1, hd2=0,
@@ -201,6 +207,9 @@ S['lie_glute_up'] = mod(S['lie_glute_dn'], th1=4, sh1=4, ft1=4)
 S['sideplank'] = dict(F, t=24, h=28, ua1=-90, fa1=-90, hd1=0, ua2=90, fa2=90,
                       th1=204, sh1=204, ft1=114, th2=204, sh2=204, ft2=114)
 S['sideplank_l'] = mirror(S['sideplank'])
+S['sideplank_knee'] = dict(F, t=29, h=32, ua1=-90, fa1=-90, hd1=0, ua2=90, fa2=90,
+                           th1=225, sh1=185, ft1=180, th2=225, sh2=185, ft2=180, Ls=dict(sh1=0.35, sh2=0.35, ft1=0.5, ft2=0.5))
+S['sideplank_knee_l'] = mirror(S['sideplank_knee'])
 
 # top view (lying, seen from above)
 TOP = dict(F, top=True, t=180, h=180)
