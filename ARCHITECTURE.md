@@ -4,7 +4,7 @@
 
 ```
 index.html            built app (HTML + CSS + JS + session data inlined)
-voices/*.mp3          one audio sprite per voice; offsets are inside index.html
+voices/*.<hash>.mp3   one audio sprite per voice; offsets are inside index.html. The file name carries a hash of its content, so a page can only load the sprite its offsets were built for
 icon.svg              favicon (browser tab)
 icon-192/512.png      home-screen icons (maskable), listed in manifest.json
 apple-touch-icon.png  iPhone home-screen icon
@@ -55,7 +55,7 @@ Per-segment spec `C[name]`: `rep` cues spoken on each loop transition (`rep_part
 2. Adds the Turkish fields via `tr.tr_text()`.
 3. Per voice: trims each clip, joins them into one MP3 sprite (64 kbps mono) and records offsets.
 4. Drops optional cues that would overlap using the real clip lengths, and consecutive duplicates, on each level's own timeline.
-5. Writes `app/index.html` and `app/voices/*.mp3`. `python3 make_icons.py` writes the icons and manifest into `app/`. Copy them to the repo root to update the site.
+5. Writes `app/index.html` and `app/voices/<voice>.<hash>.mp3` (old sprites are deleted). Always upload index.html together with the voice files; `tests/check_sprites.py` checks every sentence slice against its own recording. `python3 make_icons.py` writes the icons and manifest into `app/`. Copy them to the repo root to update the site.
 
 Run from `src/`: `python3 tts_gen.py texts_en.json` (needs `kokoro-onnx` and the Kokoro model files; the path is set at the top of the file), then `python3 build_app.py`.
 
