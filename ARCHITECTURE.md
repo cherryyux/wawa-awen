@@ -30,6 +30,9 @@ A pose is a dict of absolute segment angles in degrees (counter-clockwise from +
 Helpers: `mirror()` flips a pose to the other side, `swap_sides()`, `swap_legs()`, `mod()` copies a pose with changes.
 Side-lying poses share `LIE` (torso flat on the floor, head resting on the bottom arm reaching overhead).
 
+## Warm-up: qi gong loosening
+The warm-up starts standing with qi gong loosening, the same in every level: shaking (dǒu dòng), tapping the arms, lower back and legs (pāi dǎ), swinging the arms round the waist (shuǎi shǒu), joint circles from neck to ankles, then Malasana. Cat–cow, bird dog, down dog, roll up, side bends, slow sun A and low lunge follow. The panel shows the pinyin names where the yoga parts show Sanskrit; the voice does not say the Chinese names.
+
 ## Levels
 Full Body Flow comes in three levels. `session.make(level)` builds one: `V(advanced, intermediate, beginner)` picks a number or text per level, `ease()` swaps the vinyasa for easier poses, `cue2()` moves a late cue earlier when a shorter segment ends sooner.
 

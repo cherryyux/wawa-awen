@@ -130,30 +130,47 @@ def make(level):
     LEVEL = level
     SECTIONS.clear(); SEGS.clear()
     section('Warm-up')
-    seg('Welcome', 16, [hold(0, 'seat', 0.1)],
-        [(0.6, 'Welcome to your full body flow. A warm-up, yoga cardio, legs, arms, core, and a long cool-down. '
-               'Grab your mat and some water, and let\'s begin.')],
-        tip=V('Mat, water, and about eighty minutes.', 'Mat, water, and about sixty-five minutes.', 'Mat, water, and about fifty minutes.'),
+    seg('Welcome', 16, [hold(0, 'stand_front', 0.1)],
+        [(0.6, 'Welcome to your full body flow. We start standing, and loosen up the whole body. '
+               'Then yoga cardio, legs, arms, core, and a long cool-down. Grab your mat and some water.')],
+        tip=V('Mat, water, and about eighty minutes.', 'Mat, water, and about seventy minutes.', 'Mat, water, and about an hour.'),
         beeps=False)
 
     # ================= WARM-UP =================
-    seg('Breathe and roll the shoulders', 75,
-        [hold(0, 'seat', 1.0), loop(12, ['seat_sh_fwd', 'seat_sh_up'], 6, 1.0), loop(30, ['seat_sh_back', 'seat_sh_up'], 6, 1.0),
-         loop(48, ['seat', 'seat_tilt_r', 'seat', 'seat_tilt_l'], 12)],
-        [(0.4, 'Come to a comfortable seat. Close your eyes and take a few slow, deep breaths.'),
-         (12, 'Roll your shoulders forward. Up, forward and down.'),
-         (30, 'Now roll them back. Up, back and down, away from your ears.'),
-         (48, 'Now gently tilt your head. Right ear toward the right shoulder. Then the left.')],
-        tip='Slow breaths. Shoulders down, neck soft.')
-    WR = ['seat_wr_up', 'seat_wr_out', 'seat_wr_down', 'seat_wr_in']
-    seg('Wrists and ankles', 60,
-        [hold(0, 'seat_wr_up', 1.2), loop(3, WR, 3.2, 0.6), loop(16, WR[::-1], 3.2, 0.6),
-         hold(30, 'staff', 1.6), loop(33, ['staff', 'staff_mid', 'staff_point', 'staff_mid'], 4.0, 0.8)],
-        [(0.4, 'Reach your arms forward and circle your wrists, slowly.'),
-         (16, 'Now the other direction.'),
-         (30, 'Stretch your legs out in front, Dandasana. Circle your ankles, slowly.'),
-         (46, 'Other direction. Then point and flex your feet.')],
-        tip='Slow circles, both directions.')
+    # qi gong loosening, standing, the same in every level; ends in Malasana
+    seg('Shaking', 60, [hold(0, 'qg_soft', 1.2), loop(2, ['qg_soft', 'qg_bounce'], 0.5, 0.2)],
+        [(0.4, 'Stand with your feet hip-width apart, knees soft. Start to bounce gently, and let the whole body shake.'),
+         (20, 'Let the arms and shoulders go loose. Shake out the hands.'),
+         (40, 'Breathe out through the mouth. Let it all go.')],
+        tip='Knees soft. Let everything jiggle.', beeps=False)
+    seg('Tapping', 75,
+        [loop(0, ['qg_tap_a', 'qg_tap_a2'], 0.5, 0.4), loop(15, ['qg_tap_b', 'qg_tap_b2'], 0.5, 0.6),
+         loop(30, ['qg_hips', 'qg_hips2'], 0.5, 0.6), hold(45, 'halflift', 1.8), loop(48, ['halflift', 'fold'], 3.0, 1.0),
+         hold(66, 'stand_front', 4.0)],
+        [(0.4, 'Now tap the body awake. Loose fists or open palms. Tap down the outside of one arm, and up the inside.'),
+         (15, 'Other arm.'), (30, 'Tap your lower back, around the kidneys.'),
+         (45, 'Fold forward, and tap down the outside of the legs, and up the inside.'),
+         (66, 'Slowly roll up to standing.')],
+        tip='Arms, lower back, legs.', beeps=False)
+    seg('Swinging arms', 60, [hold(0, 'stand_front', 1.0), loop(2, ['qg_swing_r', 'qg_swing_l'], 2.4, 1.0)],
+        [(0.4, 'Let the arms swing. Turn from the waist, side to side, and let the arms wrap around you.'),
+         (30, 'Let the head and eyes follow. Breathe easy.')],
+        tip='Turn from the waist. Arms loose.', beeps=False)
+    QW = ['qg_wr_up', 'qg_wr_out', 'qg_wr_down', 'qg_wr_in']
+    seg('Joint circles', 100,
+        [loop(0, ['stand_front', 'qg_neck_r', 'stand_front', 'qg_neck_l'], 7, 1.2), loop(16, ['stand_front', 'qg_sh_up'], 3, 0.9),
+         loop(32, QW, 3.2, 0.6), loop(48, ['qg_hipc', 'qg_hip_r', 'qg_hipc', 'qg_hip_l'], 4, 1.0),
+         loop(64, ['qg_knees', 'qg_knees2'], 3, 1.2), loop(80, ['qg_ankle', 'qg_ankle2', 'qg_ankle', 'qg_ankle3'], 3.2, 1.0),
+         loop(90, ['qg_ankle_l', 'qg_ankle2_l', 'qg_ankle_l', 'qg_ankle3_l'], 3.2, 1.2)],
+        [(0.4, 'Now circle the joints, top to bottom. Start with the neck. Slow half circles, ear to shoulder.'),
+         (16, 'Shoulders. Roll them up, back and down.'), (32, 'Wrists. Arms forward, and circle the hands.'),
+         (48, 'Hands on your hips. Big hip circles.'), (64, 'Hands on your knees. Circle the knees.'),
+         (80, 'Lift one foot, and circle the ankle.'), (90, 'Other foot.')],
+        tip='Neck, shoulders, wrists, hips, knees, ankles.', beeps=False)
+    seg('Malasana', 45, [hold(0, 'malasana', 3.0)],
+        [(0.4, 'Feet wide, toes out. Sink down into a deep squat, Malasana. Palms together, elbows press into the knees.'),
+         (25, 'Long spine. Breathe into the hips.')],
+        tip='Heels down if you can. Long spine.')
     seg('Cat–cow', V(60, 60, 45), [hold(0, 'table', 1.6), loop(4, ['cow', 'cat'], 8, 1.6)],
         [(0.4, 'Come onto all fours. Wrists under shoulders, knees under hips.')],
         tip='Inhale: belly down, gaze up. Exhale: round the back.')
@@ -166,12 +183,9 @@ def make(level):
          (6, 'Pedal out your feet. Bend one knee, then the other.'),
          (36, 'Let your head hang. Breathe into the backs of your legs.')],
         tip='Bend one knee, then the other.')
-    seg('Arm circles', V(60, 60, 45),
-        [hold(0, 'stand_front', 2.5), loop(8, ['stand_out_hi', 'stand_out', 'stand_out_lo', 'stand_out'], 1.6, 1.0)],
-        [(0.4, 'Walk your hands back to your feet, and slowly roll up to standing.'),
-         (8, 'Open your arms out to the sides, and make big, slow circles.'),
-         (34, 'And reverse the circles.')],
-        tip='Big, slow circles. Then reverse.')
+    seg('Roll up', 12, [hold(0, 'fold', 1.6), hold(5, 'mountain', 3.0)],
+        [(0.4, 'Walk your hands back to your feet, and slowly roll up to standing.')],
+        tip='Slowly, one vertebra at a time.', beeps=False)
     seg('Side bends', V(60, 60, 45),
         [hold(0, 'stand_up', 1.2), loop(4.2, ['stand_up', 'sidebend_l', 'stand_up', 'sidebend_r'], 10, 1.0)],
         [(0.4, 'Reach both arms up. Exhale, and bend to one side.')],

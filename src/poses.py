@@ -104,6 +104,19 @@ S['fplank_knee'] = P(t=12, h=14, ua1=-90, fa1=0, hd1=0, ua2=-91, fa2=-1, hd2=0,
                      th1=206, sh1=178, ft1=160, th2=207, sh2=179, ft2=161)
 S['boat'] = P(t=118, h=105, ua1=4, fa1=4, ua2=6, fa2=6,
               th1=44, sh1=44, ft1=44, th2=45, sh2=45, ft2=45)
+# side view, hands on knees: knees bend and straighten (knee circles)
+S['qg_knees'] = P(t=58, h=45, ua1=-78, fa1=-92, ua2=-80, fa2=-94, th1=-62, sh1=-104, ft1=0, th2=-64, sh2=-106, ft2=-2)
+S['qg_knees2'] = P(t=64, h=52, ua1=-82, fa1=-88, ua2=-84, fa2=-90, th1=-76, sh1=-96, ft1=0, th2=-78, sh2=-98, ft2=-2)
+# standing on one leg, the other foot lifted: ankle circles
+S['qg_ankle'] = P(t=90, h=90, ua1=-60, fa1=-110, ua2=-62, fa2=-112, th1=-35, sh1=-98, ft1=-30, th2=-90, sh2=-90, ft2=0)
+S['qg_ankle2'] = mod(S['qg_ankle'], ft1=5)
+S['qg_ankle3'] = mod(S['qg_ankle'], ft1=-70)
+S['qg_ankle_l'] = swap_legs(S['qg_ankle'])
+S['qg_ankle2_l'] = swap_legs(S['qg_ankle2'])
+S['qg_ankle3_l'] = swap_legs(S['qg_ankle3'])
+# Malasana: deep squat, heels down, palms together, elbows inside the knees
+S['malasana'] = P(t=80, h=84, ua1=-47, fa1=150, hd1=100, ua2=-49, fa2=148, hd2=100,
+                  th1=20, sh1=-105, ft1=0, th2=18, sh2=-107, ft2=-2, Ls=dict(fa1=0.65, fa2=0.65))
 S['boat_knees'] = mod(S['boat'], th1=52, sh1=2, ft1=10, th2=53, sh2=3, ft2=11)
 S['fplank'] = P(t=12, h=14, ua1=-90, fa1=0, hd1=0, ua2=-91, fa2=-1, hd2=0,
                 th1=192, sh1=192, ft1=-64, th2=192, sh2=192, ft2=-64)
@@ -170,6 +183,28 @@ S['stand_out'] = stand(ua1=0, fa1=0, ua2=180, fa2=180)
 S['stand_out_hi'] = stand(ua1=6, fa1=6, ua2=174, fa2=174)
 S['stand_out_lo'] = stand(ua1=-6, fa1=-6, ua2=186, fa2=186)
 S['sidebend_l'] = stand(t=100, h=106, ua1=118, fa1=140, ua2=126, fa2=152)
+# ---- qi gong loosening (warm-up): shake, tap, swing the arms, circle the joints, then Malasana ----
+S['qg_soft'] = stand(ua1=-80, fa1=-82, ua2=-100, fa2=-98, Ls=dict(th1=0.95, th2=0.95))
+S['qg_bounce'] = stand(ua1=-72, fa1=-66, ua2=-108, fa2=-114, Ls=dict(th1=0.88, sh1=0.97, th2=0.88, sh2=0.97))
+S['qg_tap_a'] = stand(ua1=-45, fa1=-45, ua2=-30, fa2=13)            # one hand taps the other arm
+S['qg_tap_a2'] = stand(ua1=-45, fa1=-45, ua2=-22, fa2=28)
+S['qg_tap_b'] = mirror(S['qg_tap_a'])
+S['qg_tap_b2'] = mirror(S['qg_tap_a2'])
+S['qg_hips'] = stand(ua1=-55, fa1=-125, ua2=-125, fa2=-55)          # hands on the hips / lower back
+S['qg_hips2'] = stand(ua1=-50, fa1=-118, ua2=-130, fa2=-62)
+S['qg_swing_r'] = stand(t=92, h=94, ua1=-18, fa1=-8, ua2=-35, fa2=-12)  # arms swing round the waist
+S['qg_swing_l'] = mirror(S['qg_swing_r'])
+S['qg_neck_r'] = mod(S['stand_front'], h=72)
+S['qg_neck_l'] = mod(S['stand_front'], h=108)
+S['qg_sh_up'] = mod(S['stand_front'], shrug=0.06, ua1=-78, ua2=-102)
+_QW = dict(ua1=-25, fa1=-25, ua2=205, fa2=205, Ls=dict(ua1=0.32, fa1=0.32, ua2=0.32, fa2=0.32, hd1=1.0, hd2=1.0))
+S['qg_wr_up'] = stand(hd1=80, hd2=100, **_QW)
+S['qg_wr_out'] = stand(hd1=-5, hd2=185, **_QW)
+S['qg_wr_down'] = stand(hd1=-80, hd2=260, **_QW)
+S['qg_wr_in'] = stand(hd1=175, hd2=5, **_QW)
+S['qg_hipc'] = dict(S['qg_hips'])   # same pose, used for hip circles (no tapping name)
+S['qg_hip_r'] = stand(t=97, h=94, ua1=-55, fa1=-125, ua2=-125, fa2=-55, th1=-84, th2=-89)
+S['qg_hip_l'] = mirror(S['qg_hip_r'])
 S['sidebend_r'] = mirror(S['sidebend_l'])
 S['crossbody'] = stand(ua1=184, fa1=184, ua2=-75, fa2=40, Ls=dict(ua2=0.9, fa2=0.8))
 S['crossbody_l'] = mirror(S['crossbody'])

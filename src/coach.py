@@ -3,6 +3,7 @@
 # rep: text for the move toward pose index i of the loop (None = silent)
 # tips: form tips, breath: breath reminders for holds / fast loops
 C = {
+ 'Malasana': dict(breath=['Inhale, lengthen your spine.', 'Exhale, sink a little deeper.']),
  'Wrists and ankles': dict(breath=['Inhale, slow circles.', 'Exhale, soften.']),
  'Breathe and roll the shoulders': dict(rep_parts={1: ['Exhale, roll forward and down.', 'Inhale, shoulders up.'], 2: ['Exhale, roll back and down.', 'Inhale, shoulders up.']}, breath=['Breathe in, slowly.', 'And breathe out.', 'Inhale, sit tall.', 'Exhale, soften your shoulders.']),
  'Cat–cow': dict(rep=['Inhale, cow. Belly drops, chest opens.', 'Exhale, round into cat. Chin to chest.'],

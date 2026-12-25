@@ -370,3 +370,45 @@ CUE_MAP.update({
 })
 TIPS.update({"Mat, water, and about sixty-five minutes.": "Mat, su ve yaklaşık 65 dakika.",
              "Mat, water, and about fifty minutes.": "Mat, su ve yaklaşık 50 dakika."})
+# ---- qi gong warm-up ----
+NAMES.update({"Shaking": "Silkeleme", "Tapping": "Vurarak uyandırma", "Swinging arms": "Kol sallama",
+              "Joint circles": "Eklem çevirme", "Malasana": "Malasana", "Roll up": "Yukarı kalkış"})
+TIPS.update({
+    "Knees soft. Let everything jiggle.": "Dizler yumuşak. Her yer sallansın.",
+    "Arms, lower back, legs.": "Kollar, bel, bacaklar.",
+    "Turn from the waist. Arms loose.": "Belden dön. Kollar gevşek.",
+    "Neck, shoulders, wrists, hips, knees, ankles.": "Boyun, omuzlar, el bilekleri, kalça, dizler, ayak bilekleri.",
+    "Heels down if you can. Long spine.": "Yapabilirsen topuklar yerde. Omurga uzun.",
+    "Slowly, one vertebra at a time.": "Yavaşça, omur omur.",
+    "Mat, water, and about seventy minutes.": "Mat, su ve yaklaşık 70 dakika.",
+})
+CUE_MAP.update({
+    "Welcome to your full body flow. We start standing, and loosen up the whole body. Then yoga cardio, legs, arms, core, and a long cool-down. Grab your mat and some water.":
+        "Full body flow'a hoş geldin. Ayakta başlayıp bütün vücudu gevşeteceğiz. Sonra yoga kardiyo, bacak, kol, karın ve uzun bir soğuma. Matını ve suyunu al.",
+    "Stand with your feet hip-width apart, knees soft. Start to bounce gently, and let the whole body shake.":
+        "Ayaklar kalça genişliğinde, dizler yumuşak dur. Hafifçe sekmeye başla, bütün vücudun sallansın.",
+    "Let the arms and shoulders go loose. Shake out the hands.": "Kollar ve omuzlar gevşesin. Ellerini silkele.",
+    "Breathe out through the mouth. Let it all go.": "Ağızdan nefes ver. Her şeyi bırak.",
+    "Now tap the body awake. Loose fists or open palms. Tap down the outside of one arm, and up the inside.":
+        "Şimdi vücuda vurarak uyandır. Gevşek yumruk ya da açık avuç. Bir kolun dışından aşağı, içinden yukarı vur.",
+    "Other arm.": "Diğer kol.",
+    "Tap your lower back, around the kidneys.": "Beline, böbreklerin çevresine vur.",
+    "Fold forward, and tap down the outside of the legs, and up the inside.": "Öne katlan, bacakların dışından aşağı, içinden yukarı vur.",
+    "Slowly roll up to standing.": "Yavaşça omur omur kalk.",
+    "Let the arms swing. Turn from the waist, side to side, and let the arms wrap around you.":
+        "Kollar sallansın. Belden sağa sola dön, kollar vücuduna dolansın.",
+    "Let the head and eyes follow. Breathe easy.": "Baş ve gözler de takip etsin. Rahat nefes al.",
+    "Now circle the joints, top to bottom. Start with the neck. Slow half circles, ear to shoulder.":
+        "Şimdi eklemleri yukarıdan aşağı çevir. Boyunla başla. Kulaktan omuza yavaş yarım daireler.",
+    "Shoulders. Roll them up, back and down.": "Omuzlar. Yukarı, geri ve aşağı çevir.",
+    "Wrists. Arms forward, and circle the hands.": "El bilekleri. Kollar öne, elleri çevir.",
+    "Hands on your hips. Big hip circles.": "Eller kalçada. Büyük kalça daireleri.",
+    "Hands on your knees. Circle the knees.": "Eller dizlerde. Dizleri çevir.",
+    "Lift one foot, and circle the ankle.": "Bir ayağını kaldır, ayak bileğini çevir.",
+    "Other foot.": "Diğer ayak.",
+    "Feet wide, toes out. Sink down into a deep squat, Malasana. Palms together, elbows press into the knees.":
+        "Ayaklar geniş, parmak uçları dışa. Derin çömelmeye in, Malasana. Avuçlar birleşik, dirsekler dizlerin içine bastırsın.",
+    "Long spine. Breathe into the hips.": "Omurga uzun. Kalçalarına nefes al.",
+    "Inhale, lengthen your spine.": "Nefes al, omurganı uzat.",
+    "Exhale, sink a little deeper.": "Nefes ver, biraz daha derine in.",
+})
