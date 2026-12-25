@@ -412,3 +412,9 @@ CUE_MAP.update({
     "Inhale, lengthen your spine.": "Nefes al, omurganı uzat.",
     "Exhale, sink a little deeper.": "Nefes ver, biraz daha derine in.",
 })
+import tr_pigeon as _tp
+SECTIONS.update(_tp.SECTIONS); NAMES.update(_tp.NAMES); TIPS.update(_tp.TIPS)
+for _k, _v in _tp.CUES.items():
+    CUE_MAP.setdefault(_k, _v)
+import tr_qigong as _tq
+SECTIONS.update(_tq.SECTIONS); NAMES.update(_tq.NAMES); TIPS.update(_tq.TIPS); CUE_MAP.update(_tq.CUES)

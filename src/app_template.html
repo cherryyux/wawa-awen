@@ -52,6 +52,11 @@ button,select{font:inherit;color:inherit}
 .start .brand{font:600 15px/1 "Inter Tight",Inter,sans-serif;letter-spacing:.32em;color:var(--accs);margin:0 0 14px}
 .start p{margin:0 0 22px;color:var(--muted)}
 .lvls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:-6px 0 22px}
+.series{display:flex;gap:4px;justify-content:center;margin:2px auto 10px;padding:4px;border:1px solid var(--line);border-radius:999px;width:max-content;max-width:100%}
+.series button{font:600 13px/1 Inter,sans-serif;color:var(--muted);background:none;border:0;border-radius:999px;padding:10px 14px;min-height:40px;cursor:pointer;white-space:nowrap}
+.series button[aria-selected=true]{background:var(--panel);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.series button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.go[disabled]{opacity:.75;cursor:progress}
 .lvls button{font:600 14px/1 Inter,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:11px 16px;min-height:44px;cursor:pointer}
 .lvls button small{font-weight:500;color:var(--muted);margin-left:6px}
 .lvls button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
@@ -69,7 +74,8 @@ button,select{font:inherit;color:inherit}
 <div class="start" id="start"><div>
 <svg class="mark" viewBox="-20 0 140 140" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 8L31 40M80 8L69 40"/><ellipse cx="50" cy="45" rx="13" ry="17"/><path d="M14 128H30L50 72L70 128H86"/></svg>
 <p class="brand">wawa awen</p>
-<h1>Full Body Flow</h1>
+<div class="series" id="series" role="tablist" aria-label="Series"></div>
+<h1 id="serName">Full Body Flow</h1>
 <p id="startSub">Warm-up · Yoga cardio · Legs · Arms · Core · Cool-down</p>
 <div class="lvls" id="lvls" role="group" aria-label="Level"></div>
 <p class="kn" id="kcalNote"></p>
@@ -168,7 +174,11 @@ const store = {get(k, d){try{const v = localStorage.getItem('ffb.' + k); return 
 // ---- level: Beginner / Intermediate / Advanced share poses and voice; each has its own timeline ----
 let level = store.get('level', 2);
 if (!D.levels.some(l => l.id === level)) level = 2;
-{const LV = D.levels.find(l => l.id === level); D.segments = LV.segments; D.sections = LV.sections; D.total = LV.total}
+const LV = D.levels.find(l => l.id === level); D.segments = LV.segments; D.sections = LV.sections; D.total = LV.total;
+// ---- series: Full Body Flow, King Pigeon… each plays its own voice sprite ----
+const SER = D.series.find(s => s.id === LV.series);
+store.set('lv_' + SER.id, level);
+for (const v of VOICES){const sp = v.sprites[SER.id]; v.file = sp.file; v.offs = sp.offs}
 const TKEY = 'T' + level;   // each level remembers where you stopped
 // ---- calories: MET × 3.5 × kg / 200 per minute, METs from the Compendium of Physical Activities ----
 let kg = store.get('kg', 60);
@@ -674,13 +684,13 @@ const I18N = {
        off: 'Off (captions only)', loading: 'Loading voice…', keys: 'Space: play/pause · ← →: previous/next move',
        fail: 'The voice could not load. Captions still show every cue.', devTr: 'Device voice · Turkish',
        noTr: 'No Turkish voice found on this device. Captions still show every cue.', jump: 'Jump to ',
-       sub: 'Warm-up · Yoga cardio · Legs · Arms · Core · Cool-down', play: 'Play', pause: 'Pause', level: 'Level', min: 'min', weight: 'Weight',
+       sub: 'Warm-up · Yoga cardio · Legs · Arms · Core · Cool-down', play: 'Play', pause: 'Pause', level: 'Level', series: 'Series', min: 'min', weight: 'Weight',
        kcalNote: w => [`Calories are estimates for ${w} kg.`, 'Set your weight next to the voice.'], kcalT: 'Estimated calories burned'},
   tr: {of: ' / ', next: 'Sıradaki', finish: 'Bitiş', start: 'Başla', restart: 'Baştan başla', resume: 'Kaldığın yerden: ', voice: 'Ses',
        off: 'Kapalı (sadece altyazı)', loading: 'Ses yükleniyor…', keys: 'Boşluk: oynat/durdur · ← →: önceki/sonraki hareket',
        fail: 'Ses yüklenemedi. Altyazılar her adımı göstermeye devam ediyor.', devTr: 'Cihaz sesi · Türkçe',
        noTr: 'Bu cihazda Türkçe ses bulunamadı. Altyazılar her adımı gösteriyor.', jump: 'Git: ',
-       sub: 'Isınma · Yoga kardiyo · Bacak · Kol · Karın · Soğuma', play: 'Oynat', pause: 'Durdur', level: 'Seviye', min: 'dk', weight: 'Kilo',
+       sub: 'Isınma · Yoga kardiyo · Bacak · Kol · Karın · Soğuma', play: 'Oynat', pause: 'Durdur', level: 'Seviye', series: 'Seri', min: 'dk', weight: 'Kilo',
        kcalNote: w => [`Kaloriler ${w} kg'a göre tahmini.`, 'Kilonu ses ayarının yanından değiştirebilirsin.'], kcalT: 'Tahmini yakılan kalori'}
 };
 let lang = store.get('lang', 'en');
@@ -756,6 +766,30 @@ function pickDev(){
   } catch(e){return null}
 }
 try {synth?.addEventListener?.('voiceschanged', () => {if (voice === 'dev-tr') devVoice = pickDev()})} catch(e){}
+// the sprite starts downloading as soon as the page opens (a fetch needs no tap); decoding waits for the audio context
+const pre = {};
+function prefetch(id){
+  const v = VOICES.find(x => x.id === id); if (!v) return null;
+  if (pre[v.file]) return pre[v.file];
+  const o = pre[v.file] = {p: 0, done: false};
+  o.ab = (async () => {
+    const r = await fetch(v.file); if (!r.ok) throw new Error(r.status);
+    const n = +r.headers.get('content-length') || 0;
+    if (!r.body || !n){const b = await r.arrayBuffer(); o.p = 1; return b}
+    const rd = r.body.getReader(), parts = []; let got = 0;
+    for (;;){const {done, value} = await rd.read(); if (done) break; parts.push(value); got += value.length; o.p = Math.min(.99, got / n); showLoad()}
+    const out = new Uint8Array(got); let k = 0; for (const c of parts){out.set(c, k); k += c.length}
+    o.p = 1; return out.buffer;
+  })();
+  o.ab.then(() => {o.done = true; showLoad()}, () => {o.done = true; showLoad()});
+  return o;
+}
+let waiting = false;
+function showLoad(){
+  const o = VOICES.length && pre[VOICES.find(x => x.id === voice)?.file];
+  if (waiting && o) {$('goBtn').textContent = L('loading') + ' ' + Math.round(o.p * 100) + '%'}
+  if (o && !o.done && voice !== 'off' && voice !== 'dev-tr') $('note').textContent = L('loading') + ' ' + Math.round(o.p * 100) + '%';
+}
 async function loadVoice(id){
   voice = id; store.set('voice', id); stopAudio();
   $('note').textContent = L('keys');
@@ -764,7 +798,7 @@ async function loadVoice(id){
   const v = VOICES.find(x => x.id === id); if (!v){buf = null; offs = null; return}
   $('note').textContent = L('loading');
   try {
-    if (!voiceCache[id]){const r = await fetch(v.file); const ab = await r.arrayBuffer(); voiceCache[id] = await new Promise((ok, no) => AC.decodeAudioData(ab, ok, no))}
+    if (!voiceCache[id]){const ab = await prefetch(id).ab; voiceCache[id] = await new Promise((ok, no) => AC.decodeAudioData(ab.slice(0), ok, no))}
     if (voice !== id) return;
     buf = voiceCache[id]; offs = v.offs; $('note').textContent = L('keys');
   } catch(e){buf = null; offs = null; $('note').textContent = L('fail')}
@@ -782,6 +816,7 @@ function tick(){
 function schedule(){
   if (!playing) return;
   const si = findIdx(SEGS, T, 'start');
+  if (voice === 'dev-tr' && !devVoice && synth) devVoice = pickDev();
   if (voice === 'dev-tr' && devVoice){
     SEGS[si].cues.forEach((c, ci) => {const at = SEGS[si].start + c.t, key = 'd' + si + '.' + ci;
       if (at <= T && at > T - .8 && !done.has(key)){done.add(key); if (!(c.opt && synth.speaking)) speakDev(D.texts_tr ? D.texts_tr[c.id] : D.texts[c.id])}});
@@ -815,7 +850,14 @@ function beep(when, f){
 let wake = null;
 async function play(){
   ensureAC(); if (AC && AC.state === 'suspended') try {await AC.resume()} catch(e){}
-  if (AC && !buf && voice !== 'off') loadVoice(voice);
+  if (AC && !buf && voice !== 'off'){
+    if (voice !== 'dev-tr' && !$('start').hidden){
+      // first start: wait for the voice so the opening cues are not lost (captions show meanwhile if it fails)
+      waiting = true; $('goBtn').disabled = $('resumeBtn').disabled = true; showLoad();
+      await loadVoice(voice);
+      waiting = false; $('goBtn').disabled = $('resumeBtn').disabled = false; $('goBtn').textContent = $('resumeBtn').hidden ? L('start') : L('restart');
+    } else loadVoice(voice);
+  }
   if (T >= TOTAL - .5) T = 0;
   playing = true; anchorT = T; anchorWall = now(); done.clear();
   $('play').setAttribute('aria-label', L('pause')); $('playIc').innerHTML = '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>';
@@ -859,7 +901,8 @@ vs.addEventListener('change', () => {ensureAC(); loadVoice(vs.value)});
 function applyLang(){
   document.documentElement.lang = lang;
   $('lang').textContent = lang === 'tr' ? 'EN' : 'TR';
-  $('voiceLbl').textContent = L('voice'); $('startSub').textContent = L('sub');
+  $('voiceLbl').textContent = L('voice'); $('startSub').textContent = tx(SER, 'sub'); $('serName').textContent = tx(SER, 'name');
+  document.title = 'wawa awen · ' + tx(SER, 'name');
   $('kgLbl').textContent = L('weight'); $('kcal').title = L('kcalT'); $('kg').value = kg;
   $('goBtn').textContent = $('resumeBtn').hidden ? L('start') : L('restart');
   if (!$('resumeBtn').hidden) $('resumeBtn').textContent = L('resume') + fmt(T) + ' · ' + tx(SEGS[findIdx(SEGS, T, 'start')], 'name');
@@ -869,8 +912,14 @@ function applyLang(){
   fillVoices(); buildBar(); buildSw(); buildLevels(); curSeg = -1; frame(true);
 }
 function buildLevels(){
+  const sb = $('series'); sb.setAttribute('aria-label', L('series'));
+  sb.innerHTML = D.series.map(s => `<button type="button" role="tab" data-s="${s.id}" aria-selected="${s.id === SER.id}">${tx(s, 'name')}</button>`).join('');
+  sb.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+    const s = D.series.find(x => x.id === b.dataset.s); if (s.id === SER.id) return;
+    store.set(TKEY, T); store.set('level', store.get('lv_' + s.id, s.default)); location.reload();
+  }));
   const box = $('lvls'); box.setAttribute('aria-label', L('level'));
-  box.innerHTML = D.levels.map(l => `<button type="button" data-id="${l.id}" aria-pressed="${l.id === level}">${tx(l, 'name')}<small>${Math.round(l.total / 60)} ${L('min')} · ~${Math.round(kcalOf(metSec(l.segments)))} kcal</small></button>`).join('');
+  box.innerHTML = D.levels.filter(l => l.series === SER.id).map(l => `<button type="button" data-id="${l.id}" aria-pressed="${l.id === level}">${tx(l, 'name')}<small>${Math.round(l.total / 60)} ${L('min')} · ~${Math.round(kcalOf(metSec(l.segments)))} kcal</small></button>`).join('');
   const [k1, k2] = L('kcalNote')(kg); $('kcalNote').textContent = k1 + ' '; const sp = document.createElement('span'); sp.className = 'kn2'; sp.textContent = k2; $('kcalNote').append(sp);
   box.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
     const id = +b.dataset.id; if (id === level) return;
@@ -947,8 +996,10 @@ function boot(data){
   if (t > 20 && t < TOTAL - 20){T = t; $('resumeBtn').hidden = false}
   applyLang();
   if (voice === 'dev-tr') devVoice = pickDev();
+  else if (voice !== 'off') prefetch(voice);
   requestAnimationFrame(loop);
 }
+window.__wawa = {seek: t => {seek(t); frame(true)}};   // for the screenshot tests
 window.claude?.hot?.snapshot?.(() => ({T, level}));
 window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
 }

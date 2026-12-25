@@ -12,15 +12,18 @@ def env(x):
     n = len(x) // 240; return np.array([np.sqrt(np.mean(x[i*240:(i+1)*240]**2)) for i in range(n)])
 ok = True
 for v in voices:
-    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', base + v['file'], '-ac', '1', '-ar', '24000', '/tmp/sprite.wav'], check=True)
-    sp, sr = sf.read('/tmp/sprite.wav'); bad = []
+  for ser, spr in v['sprites'].items():
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', base + spr['file'], '-ac', '1', '-ar', '24000', '/tmp/sprite.wav'], check=True)
+    sp, sr = sf.read('/tmp/sprite.wav'); bad = []; n_ok = 0
     for i, t in enumerate(texts):
-        off, dur = v['offs'][i]
+        if not spr['offs'][i]: continue
+        off, dur = spr['offs'][i]
         seg = sp[int(off * sr):int((off + dur) * sr)]
         x, _ = sf.read(f"clips/{v['id']}/{hashlib.md5(t.encode()).hexdigest()[:12]}.wav", dtype='float32')
         nz = np.where(np.abs(x) > 0.004)[0]
         if len(nz): x = x[max(0, nz[0] - int(0.03 * sr)): nz[-1] + int(0.08 * sr)]
         a, b = env(seg), env(x); n = min(len(a), len(b))
         if n < 5 or np.corrcoef(a[:n], b[:n])[0, 1] < .9: bad.append(t[:40])
-    print(v['id'], 'clips', len(texts), 'mismatched', len(bad), bad[:3]); ok &= not bad
+        else: n_ok += 1
+    print(v['id'], ser, 'clips', n_ok + len(bad), 'mismatched', len(bad), bad[:3]); ok &= not bad
 sys.exit(0 if ok else 1)

@@ -93,3 +93,23 @@ FAST_TR = {
  'Inhale, Virabhadrasana One.': 'Nefes al, Virabhadrasana Bir.',
  'Round three. Inhale, Utkatasana.': 'Üçüncü tur. Nefes al, Utkatasana.', 'Last round. Inhale, Utkatasana.': 'Son tur. Nefes al, Utkatasana.',
 }
+
+# King Pigeon series
+_SK2 = {'bharadvaja': 'Bharadvajasana', 'bigtoe': 'Utthita Hasta Padangusthasana', 'butterfly': 'Baddha Konasana',
+        'camel': 'Ustrasana', 'crescent': 'Ashta Chandrasana', 'goddess': 'Utkata Konasana', 'halfmoon': 'Ardha Chandrasana',
+        'happybaby': 'Ananda Balasana', 'kingpigeon': 'Eka Pada Raja Kapotasana', 'kingpigeon_full': 'Eka Pada Raja Kapotasana',
+        'kneeltall': 'Vajrasana', 'lunge_hands': 'Virabhadrasana I', 'matsyendra': 'Ardha Matsyendrasana',
+        'prasarita': 'Prasarita Padottanasana', 'revhalfmoon': 'Parivrtta Ardha Chandrasana', 'revwarrior': 'Viparita Parsvakonasana',
+        'seat_heart': 'Sukhasana', 'sideangle': 'Utthita Parsvakonasana', 'stand_wide': 'Tadasana', 'standpigeon': 'Eka Pada Utkatasana',
+        'supta_butterfly': 'Supta Baddha Konasana', 'tree': 'Vrksasana', 'triangle': 'Utthita Trikonasana', 'vajrasana': 'Vajrasana',
+        'warrior2': 'Virabhadrasana II', 'warrior3': 'Virabhadrasana III'}
+for _k, _v in _SK2.items():
+    POSE_SK.setdefault(_k, _v)
+    for _s in ('_l', '_m'):
+        POSE_SK.setdefault(_k + _s, _v)
+
+# qi gong warm-up after the teacher's video: Paida (pāi dǎ) is named; the loosening moves are not
+for _k in list(__import__('poses').POSES):
+    if _k.startswith('pd_'):
+        POSE_SK.setdefault(_k, 'Pāi dǎ')
+POSE_SK.setdefault('malasana_floor', 'Malasana')

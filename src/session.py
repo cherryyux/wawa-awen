@@ -124,81 +124,116 @@ def ease(steps):
     m = {3: {}, 2: _MID, 1: _BEG}[LEVEL]
     return [m[st[1]] if st[1] in m else st for st in steps]
 
+def warmup():
+    """qi gong loosening and Paida, standing; the same in every level"""
+    seg('Standing breath', 40, [hold(0, 'qg_stand', 1.6)],
+        [(0.4, 'Stand with your feet shoulder-width apart. Your body is long, but relaxed.'),
+         (7, 'Breathe in and out through the nose.'),
+         (12, 'Let the breath move from your centre, the lower belly. Follow your body and your breath with your mind.')],
+        tip='Feet shoulder-width. Long but relaxed.', beeps=False)
+    R = ['qg_roll_r', 'qg_roll_f', 'qg_roll_l', 'qg_roll_b']
+    seg('Rolling the feet', 64, [loop(0, ['qg_roll_r', 'qg_stand', 'qg_roll_l', 'qg_stand'], 4, 1.2),
+                                 loop(24, R, 4, 1.0), loop(44, R[::-1], 4, 1.0)],
+        [(0.4, 'Shift your weight to the sides, rolling over the ankles.'),
+         (24, 'Now in circles. Roll around the edges of the feet.'), (44, 'And the other way.')],
+        tip='Roll around the edges of the feet.', beeps=False)
+    seg('Twist and tap', 66, [hold(0, 'qg_stand', 1.0), loop(2, ['qg_twist_r', 'qg_twist_l'], 2.4, 0.9)],
+        [(0.4, 'Turn your whole body right and left. Lift the back heel, and pivot on the ball of the foot.'),
+         (9, "Stay upright, and don't slide from side to side. Only rotate."),
+         (18, 'Let the arms swing. The front hand taps under the collarbone, the back hand taps the kidneys.'),
+         (34, 'Body upright, but relaxed. The arms are completely loose.')],
+        tip='Rotate only. Front hand: collarbone. Back hand: kidneys.', beeps=False)
+    seg('Open and hug', 33, [loop(0, ['qg_open', 'qg_hug_a', 'qg_open', 'qg_hug_b'], 2.4, 0.5)],
+        [(0.4, 'Swing the arms open, out to the sides and back. Then close them, as if hugging yourself, and tap behind the shoulders.'),
+         (11, 'Bounce gently in the knees.'), (17, 'Arms free. Change the top arm each time.')],
+        tip='Open wide, hug, tap behind the shoulders.', beeps=False)
+    seg('Shake the arms', 40, [loop(0, ['qg_shk_up', 'qg_shk_mid', 'qg_shk_down', 'qg_shk_mid'], 2.4, 0.5)],
+        [(0.4, 'Keep the same bounce. Now shake out the arms, from top to bottom, and back up again.'),
+         (10, 'Let the breath be natural. Face, head and neck are soft.'), (20, 'The body is relaxed, but upright.')],
+        tip='Shake from top to bottom. Keep bouncing.', beeps=False)
+    SB, SF = ['qg_sh_f', 'qg_sh_u', 'qg_sh_b', 'qg_sh_d'], ['qg_sh_b', 'qg_sh_u', 'qg_sh_f', 'qg_sh_d']
+    seg('Shoulder rolls', 72, [hold(0, 'qg_sh_d', 1.2), loop(1.5, SB, 3.2, 0.7), loop(18, SF, 3.2, 0.7),
+                               loop(36, ['qg_sh_fb', 'qg_sh_ud', 'qg_sh_bf', 'qg_sh_du'], 3.2, 0.7),
+                               loop(54, ['qg_sh_bf', 'qg_sh_ud', 'qg_sh_fb', 'qg_sh_du'], 3.2, 0.7)],
+        [(0.4, 'Roll the shoulders backwards.'), (18, 'Reverse direction.'),
+         (36, 'Right shoulder forward, left shoulder back.'), (54, 'Left forward, right back.')],
+        tip='Back, forward, then one at a time.', beeps=False)
+    seg('Elbow circles', 50, [loop(0, ['qg_ec_dd', 'qg_ec_ii', 'qg_ec_uu', 'qg_ec_oo'], 2.4, 0.5),
+                              loop(14, ['qg_ec_dd', 'qg_ec_oo', 'qg_ec_uu', 'qg_ec_ii'], 2.4, 0.5),
+                              loop(26, ['qg_ec_du', 'qg_ec_oi', 'qg_ec_ud', 'qg_ec_io'], 2.4, 0.5),
+                              loop(38, ['qg_ec_du', 'qg_ec_io', 'qg_ec_ud', 'qg_ec_oi'], 2.4, 0.5)],
+        [(0.4, 'Circle the arms from the elbows.'), (4, 'Shoulders relaxed, elbows relaxed, hands free.'),
+         (14, 'Now the other direction.'), (26, 'Right forward, left back.'), (38, 'Left forward, right back.')],
+        tip='Shoulders, elbows and hands relaxed.', beeps=False)
+    seg('Wrist circles', 27, [hold(0, 'qg_wc0', 1.0), loop(1.2, ['qg_wc0', 'qg_wc1', 'qg_wc2', 'qg_wc3'], 2.0, 0.45)],
+        [(0.4, 'Interlace the fingers, and roll the wrists.'), (5, 'Not too hard, and not too fast. Controlled.'),
+         (11, 'Feel the mobility, but stay within what feels natural.')],
+        tip='Fingers interlaced. Slow and controlled.', beeps=False)
+    seg('Reach and sway', 24, [hold(0, 'qg_reach_fwd', 1.2), hold(4, 'qg_reach_up', 1.6), hold(9, 'qg_head_hold', 1.4),
+                               loop(11, ['qg_sway_r', 'qg_head_hold', 'qg_sway_l', 'qg_head_hold'], 3.2, 0.8)],
+        [(0.4, 'Stretch the arms forward.'), (4, 'Reach up.'),
+         (9, 'Relax. Hold the back of your head, and sway right and left.')],
+        tip='Forward, up, then sway.', beeps=False)
+    seg('Squat', 47, [hold(0, 'malasana', 2.4), hold(28, 'malasana_floor', 1.8), hold(40, 'qg_rise', 2.0), hold(44.5, 'qg_stand', 2.0)],
+        [(0.4, 'Let the arms down, and sit into a deep squat.'),
+         (6, 'Soften the belly and the lower back, and let the hips open fully as you sit.'),
+         (28, 'Hands down to the floor.'), (40, 'With a little help from the hands, come up slowly, with control.')],
+        tip='Belly and lower back soft. Hips open.', beeps=False)
+    section('Paida')
+    seg('Crown of the head', 32, [hold(0, 'pd_crown', 1.4), loop(2, ['pd_crown2', 'pd_crown'], 0.6, 0.25)],
+        [(0.4, 'Now Paida, tapping. We start at the crown of the head.'),
+         (5, 'Tap the very top of the head with the fingertips.'),
+         (11, 'The body is upright, but relaxed. The tip of the tongue rests on the roof of the mouth.')],
+        tip='Fingertips on the crown. Tongue to the palate.', beeps=False)
+    seg('Root of the nose', 37, [hold(0, 'pd_brow', 1.4), loop(2, ['pd_brow2', 'pd_brow'], 0.6, 0.25)],
+        [(0.4, 'Tap the root of the nose, between the eyebrows, with the inner edge of the index finger.')],
+        tip='Between the eyebrows, edge of the index finger.', beeps=False)
+    seg('Below the lip', 35, [hold(0, 'pd_chin', 1.4), loop(2, ['pd_chin2', 'pd_chin'], 0.6, 0.25)],
+        [(0.4, 'Tap the hollow between the lower lip and the chin, toward the roots of the lower teeth. The same way.')],
+        tip='The hollow under the lower lip.', beeps=False)
+    seg('Upper chest', 29, [hold(0, 'pd_chest_a', 1.2), loop(1.5, ['pd_chest_a', 'pd_chest_b'], 0.9, 0.3)],
+        [(0.4, 'The centre of the upper chest, just above the heart. Tap with the inside of the fists, and let out a soft sound.')],
+        tip='Inside of the fists. A soft sound.', beeps=False)
+    IN = ['pd_in0', 'pd_in1', 'pd_in2', 'pd_in3', 'pd_in4', 'pd_in3', 'pd_in2', 'pd_in1']
+    OUT = [x.replace('in', 'out') for x in IN]
+    seg('Inner arms', 48, [hold(0, 'pd_in0', 1.4), loop(2, IN, 4.0, 0.3), hold(24, 'pd_in0_m', 1.4),
+                           loop(26, [x + '_m' for x in IN], 4.0, 0.3)],
+        [(0.4, 'Extend the left arm, palm up. With a cupped hand, tap from the top of the shoulder down to the palm, and back.'),
+         (24, 'Same on the right.')],
+        tip='Palm up. Cupped hand, shoulder to palm and back.', beeps=False)
+    seg('Outer arms', 40, [hold(0, 'pd_out0', 1.4), loop(2, OUT, 4.0, 0.3), hold(20, 'pd_out0_m', 1.4),
+                           loop(22, [x + '_m' for x in OUT], 4.0, 0.3)],
+        [(0.4, 'Left arm again, palm down. Tap along the top and the outside of the arm.'), (20, 'Now the right.')],
+        tip='Palm down. Top and outside of the arm.', beeps=False)
+    LF = ['pd_lf0', 'pd_lf1', 'pd_lf2', 'pd_lf3', 'pd_lf2', 'pd_lf1']
+    LB = ['pd_lb0', 'pd_lb1', 'pd_lb2', 'pd_lb3', 'pd_lb2', 'pd_lb1']
+    seg('Legs, front and inside', 33, [hold(0, 'pd_lf0', 1.4), loop(2, LF, 9.0, 0.7)],
+        [(0.4, 'Start at the groin, or just below the ribs, and tap down the inside line of the legs, and back up.'),
+         (9, 'Use the middle knuckles, like knocking on a door.')],
+        tip='Knuckles, like knocking on a door.', beeps=False)
+    seg('Legs, back and outside', 26, [hold(0, 'pd_lb0', 1.4), loop(2, LB, 9.0, 0.7)],
+        [(0.4, 'Now start at the hips, or the kidneys, the same way. This time down the outside and the back of the legs.')],
+        tip='Hips and kidneys, then the outside and back of the legs.', beeps=False)
+    seg('Squat and rise', 40, [hold(0, 'malasana', 2.4), hold(14, 'malasana_floor', 1.8), hold(31, 'qg_rise', 2.0), hold(36, 'stand_front', 2.4)],
+        [(0.4, 'Sit down into the squat again.'), (14, 'Hands down to the floor. Let the hips and the back soften.'),
+         (31, 'With a little help from the hands, come up slowly, with control.')],
+        tip='Rise slowly, with control.', beeps=False)
+
 def make(level):
     """build the whole Full Body Flow series for one level into SECTIONS / SEGS"""
     global LEVEL
     LEVEL = level
     SECTIONS.clear(); SEGS.clear()
-    section('Warm-up')
+    section('Qi gong')
     seg('Welcome', 16, [hold(0, 'stand_front', 0.1)],
-        [(0.6, 'Welcome to your full body flow. We start standing, and loosen up the whole body. '
+        [(0.6, 'Welcome to your full body flow. We start with a qi gong warm-up and Paida, tapping. '
                'Then yoga cardio, legs, arms, core, and a long cool-down. Grab your mat and some water.')],
         tip=V('Mat, water, and about eighty minutes.', 'Mat, water, and about seventy minutes.', 'Mat, water, and about an hour.'),
         beeps=False)
 
-    # ================= WARM-UP =================
-    # qi gong loosening, standing, the same in every level; ends in Malasana
-    seg('Shaking', 60, [hold(0, 'qg_soft', 1.2), loop(2, ['qg_soft', 'qg_bounce'], 0.5, 0.2)],
-        [(0.4, 'Stand with your feet hip-width apart, knees soft. Start to bounce gently, and let the whole body shake.'),
-         (20, 'Let the arms and shoulders go loose. Shake out the hands.'),
-         (40, 'Breathe out through the mouth. Let it all go.')],
-        tip='Knees soft. Let everything jiggle.', beeps=False)
-    seg('Tapping', 75,
-        [loop(0, ['qg_tap_a', 'qg_tap_a2'], 0.5, 0.4), loop(15, ['qg_tap_b', 'qg_tap_b2'], 0.5, 0.6),
-         loop(30, ['qg_hips', 'qg_hips2'], 0.5, 0.6), hold(45, 'halflift', 1.8), loop(48, ['halflift', 'fold'], 3.0, 1.0),
-         hold(66, 'stand_front', 4.0)],
-        [(0.4, 'Now tap the body awake. Loose fists or open palms. Tap down the outside of one arm, and up the inside.'),
-         (15, 'Other arm.'), (30, 'Tap your lower back, around the kidneys.'),
-         (45, 'Fold forward, and tap down the outside of the legs, and up the inside.'),
-         (66, 'Slowly roll up to standing.')],
-        tip='Arms, lower back, legs.', beeps=False)
-    seg('Swinging arms', 60, [hold(0, 'stand_front', 1.0), loop(2, ['qg_swing_r', 'qg_swing_l'], 2.4, 1.0)],
-        [(0.4, 'Let the arms swing. Turn from the waist, side to side, and let the arms wrap around you.'),
-         (30, 'Let the head and eyes follow. Breathe easy.')],
-        tip='Turn from the waist. Arms loose.', beeps=False)
-    QW = ['qg_wr_up', 'qg_wr_out', 'qg_wr_down', 'qg_wr_in']
-    seg('Joint circles', 100,
-        [loop(0, ['stand_front', 'qg_neck_r', 'stand_front', 'qg_neck_l'], 7, 1.2), loop(16, ['stand_front', 'qg_sh_up'], 3, 0.9),
-         loop(32, QW, 3.2, 0.6), loop(48, ['qg_hipc', 'qg_hip_r', 'qg_hipc', 'qg_hip_l'], 4, 1.0),
-         loop(64, ['qg_knees', 'qg_knees2'], 3, 1.2), loop(80, ['qg_ankle', 'qg_ankle2', 'qg_ankle', 'qg_ankle3'], 3.2, 1.0),
-         loop(90, ['qg_ankle_l', 'qg_ankle2_l', 'qg_ankle_l', 'qg_ankle3_l'], 3.2, 1.2)],
-        [(0.4, 'Now circle the joints, top to bottom. Start with the neck. Slow half circles, ear to shoulder.'),
-         (16, 'Shoulders. Roll them up, back and down.'), (32, 'Wrists. Arms forward, and circle the hands.'),
-         (48, 'Hands on your hips. Big hip circles.'), (64, 'Hands on your knees. Circle the knees.'),
-         (80, 'Lift one foot, and circle the ankle.'), (90, 'Other foot.')],
-        tip='Neck, shoulders, wrists, hips, knees, ankles.', beeps=False)
-    seg('Malasana', 45, [hold(0, 'malasana', 3.0)],
-        [(0.4, 'Feet wide, toes out. Sink down into a deep squat, Malasana. Palms together, elbows press into the knees.'),
-         (25, 'Long spine. Breathe into the hips.')],
-        tip='Heels down if you can. Long spine.')
-    seg('Cat–cow', V(60, 60, 45), [hold(0, 'table', 1.6), loop(4, ['cow', 'cat'], 8, 1.6)],
-        [(0.4, 'Come onto all fours. Wrists under shoulders, knees under hips.')],
-        tip='Inhale: belly down, gaze up. Exhale: round the back.')
-    seg('Bird dog', V(60, 60, 45), [hold(0, 'table', 1.0), loop(3, ['birddog', 'table', 'birddog2', 'table'], 9, 1.2)],
-        [(0.4, 'Reach one arm forward and the opposite leg back. Then switch sides. Slow and steady.')],
-        tip='Opposite arm and leg. Hips stay level.')
-    seg('Down dog, pedal the feet', V(60, 60, 45),
-        [hold(0, 'downdog', 1.8), loop(6, ['downdog', 'downdog_pedal', 'downdog', 'downdog_pedal2'], 4, 1.0)],
-        [(0.4, 'Tuck your toes and lift your hips into downward dog.'),
-         (6, 'Pedal out your feet. Bend one knee, then the other.'),
-         (36, 'Let your head hang. Breathe into the backs of your legs.')],
-        tip='Bend one knee, then the other.')
-    seg('Roll up', 12, [hold(0, 'fold', 1.6), hold(5, 'mountain', 3.0)],
-        [(0.4, 'Walk your hands back to your feet, and slowly roll up to standing.')],
-        tip='Slowly, one vertebra at a time.', beeps=False)
-    seg('Side bends', V(60, 60, 45),
-        [hold(0, 'stand_up', 1.2), loop(4.2, ['stand_up', 'sidebend_l', 'stand_up', 'sidebend_r'], 10, 1.0)],
-        [(0.4, 'Reach both arms up. Exhale, and bend to one side.')],
-        tip='Arms up. Bend side to side with the breath.')
-    n = V(3, 2, 2)
-    p, c, t = flow(ease(SUN_A), n, [5, 5, 4, 5, 4, 4, 5, 5, 5, 5, 4, 5, 5, 5], 1.6, round_names=V(ROUND, rounds_named(n), rounds_named(n)))
-    seg('Slow sun salutation A', round(t), p, c, beeps=False,
-        tip=V('Three slow rounds. One breath per movement.', 'Two slow rounds. One breath per movement.', 'Two slow rounds. One breath per movement.'))
-    d = V(60, 60, 50)
-    seg('Low lunge', d, [hold(0, 'lowlunge', 2.0), hold(d / 2, 'lowlunge_l', 2.4)],
-        [(0.4, 'Step one foot back and lower the knee into a low lunge. Arms up, sink the hips.'),
-         (d / 2, 'Switch sides.')],
-        tip='Front knee over ankle. Arms reach up.')
+    # ================= QI GONG + PAIDA =================
+    # after the teacher's qi gong video (module 1, first 13 minutes): same order, same moves, his words
+    warmup()
 
     # ================= YOGA CARDIO =================
     section('Yoga cardio')
@@ -457,7 +492,8 @@ def make(level):
 
 # ---------- assemble ----------
 # MET values from the 2024 Adult Compendium of Physical Activities (pacompendium.com), used for the calorie estimate
-MET = dict(rest=1.3,          # lying quietly: savasana, the closing seat
+MET = dict(qigong=3.0,        # tai chi, qigong, general (Compendium code 15670)
+           rest=1.3,          # lying quietly: savasana, the closing seat
            hatha=2.3,         # 02150 Yoga, Hatha: warm-up, welcome, transitions
            stretch=2.3,       # 02101 Stretching, mild: cool-down
            pilates=2.8,       # 02105 Pilates, general: leg series, seated arm series
@@ -472,6 +508,7 @@ STRENGTH = {'Triceps push-ups', 'Plank and low hover', 'Reverse table dips', 'Re
 
 def met_for(s, sec, level):
     n = s['name']
+    if sec in ('Qi gong', 'Paida'): return MET['qigong']
     if n in ('Savasana', 'Close'): return MET['rest']
     if n.startswith('Slow sun'): return MET['surya']
     if n.startswith('Sun salutation'): return MET['power'] if level > 1 else MET['surya']
@@ -482,10 +519,27 @@ def met_for(s, sec, level):
     if sec == 'Core': return MET['moderate'] if level > 1 else MET['light']
     return MET['hatha']
 
+PIGEON = 11        # the King Pigeon class: one level, its own series
+SERIES = [dict(id='fbf', name='Full Body Flow', name_tr='Full Body Flow',
+               sub='Qi gong · Paida · Yoga cardio · Legs · Arms · Core · Cool-down',
+               sub_tr='Qi gong · Paida · Yoga kardiyo · Bacak · Kol · Karın · Soğuma', levels=[1, 2, 3], default=2),
+          dict(id='pigeon', name='King Pigeon', name_tr='Kral Güvercin', levels=[PIGEON], default=PIGEON)]
+
+def met_pigeon(s):
+    n = s['name']
+    if n in ('Savasana', 'Closing', 'Easy seat', 'Welcome'): return MET['rest']
+    if n.startswith('Sun salutation'): return MET['surya']
+    return MET['hatha']
+
 def build_level(level):
     """one level as data: sections, segments (cue texts not yet replaced by ids), total seconds"""
     import coach
-    make(level)
+    if level == PIGEON:
+        import pigeon
+        pigeon.make()
+        SERIES[1].update(sub=pigeon.SUB, sub_tr=pigeon.SUB_TR)
+    else:
+        make(level)
     for s in SEGS:
         for c in s['cues']:
             if c['text'] in sanskrit.CUE:
@@ -493,11 +547,11 @@ def build_level(level):
             if c['text'].startswith('And '):
                 c['text'] = c['text'][4].upper() + c['text'][5:]
         s['section_name'] = SECTIONS[s['section']]['name']
-        s['cues'] = sorted(s['cues'] + coach.enrich(s), key=lambda c: c['t'])
+        s['cues'] = sorted(s['cues'] + (coach.enrich(s) if level != PIGEON else []), key=lambda c: c['t'])
         for c in s['cues']:
             if c['text'].startswith('And '):
                 c['text'] = c['text'][4].upper() + c['text'][5:]
-        s['met'] = met_for(s, s['section_name'], level)
+        s['met'] = met_pigeon(s) if level == PIGEON else met_for(s, s['section_name'], level)
         s.pop('section_name', None)
     t = 0.0
     for s in SEGS:
@@ -508,12 +562,13 @@ def build_level(level):
         st = SEGS[sec['segs'][0]]['start']
         en = SEGS[sec['segs'][-1]]['start'] + SEGS[sec['segs'][-1]]['dur']
         secs.append(dict(name=sec['name'], start=st, dur=round(en - st, 3), first=sec['segs'][0]))
-    name, name_tr = [(n, ntr) for l, n, ntr in LEVELS if l == level][0]
-    return dict(id=level, name=name, name_tr=name_tr, total=t, sections=secs, segments=list(SEGS))
+    name, name_tr = [(n, ntr) for l, n, ntr in LEVELS + [(PIGEON, 'All levels', 'Her seviye')] if l == level][0]
+    series = 'pigeon' if level == PIGEON else 'fbf'
+    return dict(id=level, series=series, name=name, name_tr=name_tr, total=t, sections=secs, segments=list(SEGS))
 
 def build_all():
     """all levels; cue texts, poses and Sanskrit names are shared so one voice sprite serves every level"""
-    levels = [build_level(l) for l, _, _ in LEVELS]
+    levels = [build_level(l) for l, _, _ in LEVELS] + [build_level(PIGEON)]
     texts = sorted({c['text'] for lv in levels for s in lv['segments'] for c in s['cues']})
     ids = {x: i for i, x in enumerate(texts)}
     used = set()
@@ -525,10 +580,11 @@ def build_all():
                 used.update(p['poses'])
     poses = {k: X[k] for k in used}
     sk = {k: sanskrit.POSE_SK[k] for k in used if k in sanskrit.POSE_SK}
-    return dict(levels=levels, texts=texts, poses=poses, sk=sk)
+    return dict(series=SERIES, levels=levels, texts=texts, poses=poses, sk=sk)
 
 if __name__ == '__main__':
-    data = build_all()
+    import session      # run through the imported module so the King Pigeon series shares its X, SECTIONS and SEGS
+    data = session.build_all()
     for lv in data['levels']:
         print(f"{lv['name']:13s} {lv['total']:6.0f} s = {lv['total'] / 60:5.1f} min, {len(lv['segments'])} segments")
         for sec in lv['sections']:

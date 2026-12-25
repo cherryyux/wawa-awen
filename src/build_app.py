@@ -27,41 +27,47 @@ if missing:
 VOICES = [('neutral_a', 'Neutral A'), ('neutral_b', 'Neutral B'),
           ('neutral_c', 'Neutral C'), ('emma', 'Emma (female)')]
 os.makedirs('app/voices', exist_ok=True)
+import hashlib, glob
 voices = []
 GAP = 0.12
+# one sprite per series, so a phone only downloads the voice for the class it plays
+SER_TEXTS = {sr['id']: sorted({c['id'] for lv in data['levels'] if lv['series'] == sr['id'] for s in lv['segments'] for c in s['cues']})
+             for sr in data['series']}
 for vid, label in VOICES:
     d = f'clips/{vid}'
-    import hashlib
     files = [f'{d}/' + hashlib.md5(t.encode()).hexdigest()[:12] + '.wav' for t in data['texts']]
-    if not all(os.path.exists(f) for f in files):
+    if not all(os.path.exists(files[i]) for ids in SER_TEXTS.values() for i in ids):
         print('skip', vid); continue
-    parts, offs, t, sr = [], [], 0.0, None
-    for f in files:
-        x, sr = sf.read(f, dtype='float32')
-        # trim leading/trailing near-silence
-        nz = np.where(np.abs(x) > 0.004)[0]
-        if len(nz): x = x[max(0, nz[0] - int(0.03 * sr)): nz[-1] + int(0.08 * sr)]
-        offs.append([round(t, 3), round(len(x) / sr, 3)])
-        parts.append(x); parts.append(np.zeros(int(GAP * sr), dtype='float32'))
-        t += len(x) / sr + GAP
-    audio = np.concatenate(parts)
-    sf.write(f'app/voices/{vid}.wav', audio, sr)
-    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', f'app/voices/{vid}.wav', '-ac', '1', '-c:a', 'libmp3lame',
-                    '-b:a', '64k', f'app/voices/{vid}.mp3'], check=True)
-    os.remove(f'app/voices/{vid}.wav')
-    # the file name carries a hash of its content, so the page can only ever load the sprite its offsets were made for
-    # (an old cached or forgotten mp3 would otherwise play the wrong sentences)
-    import hashlib, glob
-    hsh = hashlib.md5(open(f'app/voices/{vid}.mp3', 'rb').read()).hexdigest()[:8]
-    for old in glob.glob(f'app/voices/{vid}.*.mp3'):
+    for old in glob.glob(f'app/voices/{vid}.*.mp3') + glob.glob(f'app/voices/{vid}-*.mp3'):
         os.remove(old)
-    os.replace(f'app/voices/{vid}.mp3', f'app/voices/{vid}.{hsh}.mp3')
-    voices.append(dict(id=vid, label=label, file=f'voices/{vid}.{hsh}.mp3', offs=offs))
-    print(vid, 'audio', round(t), 's', os.path.getsize(f'app/voices/{vid}.{hsh}.mp3') // 1024, 'KB', hsh)
+    sprites = {}
+    for ser, ids in SER_TEXTS.items():
+        parts, offs, t, sr = [], [None] * len(data['texts']), 0.0, None
+        for i in ids:
+            x, sr = sf.read(files[i], dtype='float32')
+            # trim leading/trailing near-silence
+            nz = np.where(np.abs(x) > 0.004)[0]
+            if len(nz): x = x[max(0, nz[0] - int(0.03 * sr)): nz[-1] + int(0.08 * sr)]
+            offs[i] = [round(t, 3), round(len(x) / sr, 3)]
+            parts.append(x); parts.append(np.zeros(int(GAP * sr), dtype='float32'))
+            t += len(x) / sr + GAP
+        tmp = f'app/voices/{vid}-{ser}'
+        sf.write(tmp + '.wav', np.concatenate(parts), sr)
+        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', tmp + '.wav', '-ac', '1', '-c:a', 'libmp3lame',
+                        '-b:a', '48k', tmp + '.mp3'], check=True)
+        os.remove(tmp + '.wav')
+        # the file name carries a hash of its content, so the page can only ever load the sprite its offsets were made for
+        # (an old cached or forgotten mp3 would otherwise play the wrong sentences)
+        hsh = hashlib.md5(open(tmp + '.mp3', 'rb').read()).hexdigest()[:8]
+        os.replace(tmp + '.mp3', f'{tmp}.{hsh}.mp3')
+        sprites[ser] = dict(file=f'voices/{vid}-{ser}.{hsh}.mp3', offs=offs)
+        print(vid, ser, 'audio', round(t), 's', os.path.getsize(f'{tmp}.{hsh}.mp3') // 1024, 'KB', hsh)
+    voices.append(dict(id=vid, label=label, sprites=sprites))
 
 # prune optional cues that would overlap, using the longest clip across voices (each level on its own timeline)
 if voices:
-    dmax = [max(v['offs'][i][1] for v in voices) for i in range(len(data['texts']))]
+    dmax = [max([sp['offs'][i][1] for v in voices for sp in v['sprites'].values() if sp['offs'][i]] or [0])
+            for i in range(len(data['texts']))]
     for lv in data['levels']:
         dropped = 0
         segs = lv['segments']

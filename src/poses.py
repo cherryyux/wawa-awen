@@ -255,4 +255,168 @@ S['twist'] = dict(TOP, h=170, ua1=90, fa1=90, ua2=-90, fa2=-90,
 S['twist_l'] = dict(TOP, h=190, ua1=90, fa1=90, ua2=-90, fa2=-90,
                     th1=96, sh1=-6, ft1=0, th2=78, sh2=4, ft2=10, Ls=dict(ft1=0.6, ft2=0.6))
 
+# ================= King Pigeon series (Maya's yoga class) =================
+# front view, wide stances (leg 2 is the bent / front leg; mirror() gives the other side)
+S['stand_wide'] = stand(th1=-66, sh1=-66, ft1=-20, th2=-114, sh2=-114, ft2=200, ua1=-55, fa1=-125, ua2=-125, fa2=-55)
+S['warrior2'] = stand(ua1=0, fa1=0, ua2=180, fa2=180, th1=-52, sh1=-52, ft1=-15, th2=-145, sh2=-90, ft2=180)
+S['sideangle'] = stand(t=148, h=140, ua1=132, fa1=138, ua2=-100, fa2=-35, th1=-50, sh1=-50, ft1=-15, th2=-155, sh2=-90, ft2=180)
+S['revwarrior'] = stand(t=66, h=76, spine=-0.03, ua1=-72, fa1=-82, ua2=96, fa2=102, th1=-52, sh1=-52, ft1=-15, th2=-145, sh2=-90, ft2=180)
+S['triangle'] = stand(t=170, h=160, ua1=86, fa1=86, ua2=-96, fa2=-96, th1=-56, sh1=-56, ft1=-15, th2=-124, sh2=-124, ft2=180)
+S['goddess'] = stand(ua1=0, fa1=90, ua2=180, fa2=90, th1=-30, sh1=-90, ft1=-10, th2=-150, sh2=-90, ft2=190)
+S['prasarita'] = P(t=-72, h=-86, spine=0.03, ua1=-118, fa1=-18, hd1=0, ua2=-120, fa2=-20, hd2=0, **LEGS_STAND)   # side view fold, hands on the floor
+S['halfmoon'] = dict(F, t=0, h=12, ua1=-90, fa1=-90, hd1=-90, ua2=90, fa2=90, th1=-90, sh1=-90, ft1=0, th2=180, sh2=180, ft2=90)
+S['revhalfmoon'] = mod(S['halfmoon'], h=-8, ua1=90, fa1=90, hd1=90, ua2=-90, fa2=-90, hd2=-90)
+S['tree'] = stand(ua1=-115, fa1=125, ua2=-65, fa2=55, th1=-90, sh1=-90, ft1=-30, th2=-140, sh2=-5, ft2=80, Ls=dict(ft2=0.6))
+S['butterfly'] = seat(ua1=-72, fa1=-112, ua2=-108, fa2=-68, th1=-22, sh1=194, ft1=180, th2=202, sh2=-14, ft2=0)
+for k in ['warrior2', 'sideangle', 'revwarrior', 'triangle', 'halfmoon', 'revhalfmoon', 'tree']:
+    S[k + '_l'] = mirror(S[k])
+# side view
+S['warrior3'] = P(t=-2, h=2, ua1=-4, fa1=-2, hd1=0, ua2=-3, fa2=-1, hd2=0, th1=-90, sh1=-90, ft1=0, th2=178, sh2=178, ft2=-88)
+S['bigtoe'] = P(t=82, h=86, ua1=-118, fa1=-30, ua2=-28, fa2=-28, hd2=-10, th1=-90, sh1=-90, ft1=0, th2=48, sh2=-22, ft2=40)
+S['standpigeon'] = P(t=60, h=70, ua1=-55, fa1=115, hd1=110, ua2=-57, fa2=113, hd2=110,
+                     th1=-55, sh1=-112, ft1=0, th2=8, sh2=-150, ft2=-10, Ls=dict(sh2=0.55, ft2=0.6, fa1=0.65, fa2=0.65))
+S['kneeltall'] = P(t=90, h=92, ua1=-115, fa1=-160, ua2=-117, fa2=-162, th1=-90, sh1=180, ft1=180, th2=-91, sh2=181, ft2=181)
+S['camel'] = P(t=125, h=170, spine=-0.1, ua1=-125, fa1=-150, ua2=-127, fa2=-152, th1=-78, sh1=180, ft1=180, th2=-79, sh2=181, ft2=181)
+S['vajrasana'] = P(t=90, h=92, ua1=-75, fa1=-15, hd1=0, ua2=-77, fa2=-17, hd2=0, th1=2, sh1=178, ft1=180, th2=3, sh2=179, ft2=181)
+S['bharadvaja'] = P(t=90, h=62, ua1=-60, fa1=-20, hd1=0, ua2=-115, fa2=-110, hd2=-110,
+                    th1=-5, sh1=185, ft1=185, th2=-6, sh2=186, ft2=186, Ls=dict(sh1=0.8, sh2=0.8))
+S['matsyendra'] = P(t=92, h=68, ua1=-125, fa1=-120, ua2=-30, fa2=-80, th1=55, sh1=-95, ft1=0, th2=0, sh2=180, ft2=180,
+                    Ls=dict(sh2=0.9))
+S['kingpigeon'] = mod(S['pigeon'], t=80, h=96, spine=-0.04, ua2=195, fa2=188, hd2=170, sh2=95, ft2=95)
+S['kingpigeon_full'] = mod(S['pigeon'], t=108, h=130, spine=-0.1, ua1=118, fa1=235, ua2=120, fa2=237, sh2=62, ft2=80)
+S['happybaby'] = P(t=0, h=8, ua1=105, fa1=100, ua2=107, fa2=102, th1=40, sh1=90, ft1=0, th2=42, sh2=92, ft2=2, **SUP)
+for k in ['warrior3', 'bigtoe', 'standpigeon', 'kingpigeon', 'kingpigeon_full']:
+    S[k + '_l'] = swap_legs(S[k])
+S['bharadvaja_l'] = dict(S['bharadvaja'], face=-1)
+S['matsyendra_l'] = dict(S['matsyendra'], face=-1)
+# top view (lying, seen from above): reclined butterfly
+S['supta_butterfly'] = dict(TOP, ua1=16, fa1=12, hd1=10, ua2=-16, fa2=-12, hd2=-10,
+                            th1=50, sh1=-60, ft1=-90, th2=-50, sh2=60, ft2=90, Ls=dict(ft1=0.6, ft2=0.6))
+
+# ================= Qi gong warm-up and Paida, after the teacher's video (module 1, first 13 minutes) =================
+import math as _m
+_UA, _FA, _HD = .29, .25, .085
+def _ik(sh, tgt, la, lb, out):
+    """upper/forearm angles that put the wrist at tgt; out(elbow) -> score, the higher wins (elbow placement)"""
+    dx, dy = tgt[0] - sh[0], tgt[1] - sh[1]
+    d = min(_m.hypot(dx, dy), la + lb - 1e-4)
+    th = _m.degrees(_m.atan2(dy, dx))
+    al = _m.degrees(_m.acos(max(-1, min(1, (la * la + d * d - lb * lb) / (2 * la * d)))))
+    best = None
+    for s in (1, -1):
+        ua = th + s * al
+        e = (sh[0] + la * _m.cos(_m.radians(ua)), sh[1] + la * _m.sin(_m.radians(ua)))
+        fa = _m.degrees(_m.atan2(tgt[1] - e[1], tgt[0] - e[0]))
+        sc = out(e)
+        if best is None or sc > best[0]: best = (sc, round(ua, 1), round(fa, 1))
+    return best[1], best[2]
+SH = {'1': (0.165, 0.47), '2': (-0.165, 0.47)}     # front view, upright: '1' is on the screen's right
+def farm(s, tip, hd, out='side', Ls=None):
+    """front-view arm whose fingertips touch tip, hand pointing hd degrees"""
+    k = (Ls or {}).get('ua' + s, 1), (Ls or {}).get('fa' + s, 1)
+    w = (tip[0] - _HD * _m.cos(_m.radians(hd)), tip[1] - _HD * _m.sin(_m.radians(hd)))
+    sx = SH[s][0]
+    score = {'side': lambda e: abs(e[0]) * (1 if e[0] * sx > 0 else -1), 'down': lambda e: -e[1], 'up': lambda e: e[1]}[out]
+    ua, fa = _ik(SH[s], w, _UA * k[0], _FA * k[1], score)
+    return {'ua' + s: ua, 'fa' + s: fa, 'hd' + s: hd}
+def fpose(*arms, base=None, **kw):
+    d = dict(base or S['qg_soft']); d.pop('hd1', None); d.pop('hd2', None)
+    Ls = dict(d.get('Ls', {}))
+    for a in arms:
+        Ls.update(a.pop('Ls', {})); d.update(a)
+    Ls.update(kw.pop('Ls', {})); d['Ls'] = Ls; d.update(kw)
+    return d
+_DOWN1, _DOWN2 = dict(ua1=-80, fa1=-82), dict(ua2=-100, fa2=-98)
+# 1 stand and breathe: feet shoulder-width, knees soft, hands resting on the lower belly
+S['qg_stand'] = dict(S['qg_soft'])
+# 2 feet: weight rolls round the edges of the feet (right, front, left, back)
+_SOFTL = dict(th1=0.95, th2=0.95)
+S['qg_roll_r'] = stand(t=93, h=91, ua1=-78, fa1=-80, ua2=-98, fa2=-96, th1=-80, sh1=-92, ft1=-25, th2=-84, sh2=-94, ft2=215, Ls=_SOFTL)
+S['qg_roll_f'] = stand(ua1=-80, fa1=-82, ua2=-100, fa2=-98, Ls=dict(th1=0.9, sh1=0.97, th2=0.9, sh2=0.97))
+S['qg_roll_l'] = mirror(S['qg_roll_r'])
+S['qg_roll_b'] = stand(ua1=-80, fa1=-82, ua2=-100, fa2=-98, Ls=dict(th1=1.0, th2=1.0))
+# 3 twist and swing: back heel lifts and pivots, front hand taps under the collarbone, back hand the kidney
+S['qg_twist_r'] = fpose(farm('2', (0.15, 0.5), 15, 'down'), t=91, h=97, ua1=-32, fa1=-60, hd1=-120,
+                        th1=-88, sh1=-90, ft1=-30, th2=-80, sh2=-96, ft2=230, Ls=dict(th2=.97, sh2=.95, ft2=.35))
+S['qg_twist_l'] = mirror(S['qg_twist_r'])
+# 4 open the arms wide, then hug yourself and tap behind the shoulders, bouncing in the knees
+_BOUNCE = dict(th1=0.9, sh1=0.97, th2=0.9, sh2=0.97)
+S['qg_open'] = stand(ua1=-25, fa1=-28, ua2=205, fa2=208, Ls=_SOFTL)
+S['qg_hug_a'] = fpose(farm('1', (-0.2, 0.47), 120, 'down'), farm('2', (0.2, 0.44), 60, 'down'), Ls=_BOUNCE)
+S['qg_hug_b'] = mirror(S['qg_hug_a'])
+# 5 arms swing up overhead and shake on the way down, knees keep bouncing
+S['qg_shk_up'] = stand(ua1=70, fa1=95, hd1=60, ua2=110, fa2=85, hd2=120, Ls=_SOFTL)
+S['qg_shk_mid'] = stand(ua1=10, fa1=-30, hd1=-70, ua2=170, fa2=210, hd2=250, Ls=_BOUNCE)
+S['qg_shk_down'] = stand(ua1=-70, fa1=-75, hd1=-80, ua2=-110, fa2=-105, hd2=-100, Ls=_BOUNCE)
+
+# 6 shoulder rolls, side view: forward, up, back, down
+_SV = dict(t=90, h=90, th1=-88, sh1=-92, ft1=0, th2=-88, sh2=-92, ft2=0)
+def _sv(**kw):
+    d = dict(_SV); d.update(kw); return d
+_ARM = {'f': (-76, -74), 'u': (-88, -88), 'b': (-104, -106), 'd': (-90, -91)}
+_SHR = {'f': 0.0, 'u': 0.06, 'b': 0.02, 'd': -0.015}
+for _a in 'fubd':
+    S['qg_sh_' + _a] = _sv(ua1=_ARM[_a][0], fa1=_ARM[_a][1], ua2=_ARM[_a][0] - 1, fa2=_ARM[_a][1] - 1, shrug=_SHR[_a],
+                           spine={'f': 0.025, 'u': 0, 'b': -0.02, 'd': 0}[_a])
+# alternating: one shoulder forward while the other goes back
+for _a, _b in [('f', 'b'), ('u', 'd'), ('b', 'f'), ('d', 'u')]:
+    S[f'qg_sh_{_a}{_b}'] = _sv(ua1=_ARM[_a][0], fa1=_ARM[_a][1], ua2=_ARM[_b][0], fa2=_ARM[_b][1], shrug=0.03)
+# 7 elbow circles, front view: elbows out, forearms circle (down, out, up, in)
+_FA1 = {'d': -95, 'o': -15, 'u': 80, 'i': 168}
+def _ec(a, b):
+    return stand(ua1=-28, fa1=_FA1[a], hd1=_FA1[a], ua2=208, fa2=180 - _FA1[b], hd2=180 - _FA1[b], Ls=_SOFTL)
+for _a, _b in [('d', 'd'), ('o', 'o'), ('u', 'u'), ('i', 'i'), ('d', 'u'), ('o', 'i'), ('u', 'd'), ('i', 'o')]:
+    S[f'qg_ec_{_a}{_b}'] = _ec(_a, _b)
+# 8 wrists: fingers interlaced in front of the chest, the hands roll in a circle
+for _k, (_dx, _dy, _h) in enumerate([(0, .035, 90), (.035, 0, 0), (0, -.035, -90), (-.035, 0, 180)]):
+    S[f'qg_wc{_k}'] = fpose(farm('1', (.012 + _dx, .43 + _dy), 180 + (_h - 90) * .5, 'down'),
+                            farm('2', (-.012 + _dx, .43 + _dy), 0 + (_h - 90) * .5, 'down'))
+# 9 reach forward, reach up, hold the back of the head and sway
+S['qg_reach_fwd'] = _sv(ua1=3, fa1=1, hd1=4, ua2=1, fa2=-1, hd2=2)        # side view: arms reach straight forward
+S['qg_reach_up'] = fpose(farm('1', (0.0, 1.03), 150, 'side'), farm('2', (0.0, 1.03), 30, 'side'), Ls=dict(th1=1, th2=1))
+S['qg_head_hold'] = fpose(farm('1', (0.05, 0.76), 150, 'up'), farm('2', (-0.05, 0.76), 30, 'up'))
+S['qg_sway_r'] = mod(S['qg_head_hold'], t=82, h=78)
+S['qg_sway_l'] = mod(S['qg_head_hold'], t=98, h=102)
+# 11 squat: palms together, then hands down to the floor; rise with the hands helping
+S['malasana_floor'] = mod(S['malasana'], t=50, h=40, ua1=-95, fa1=-100, hd1=-40, ua2=-97, fa2=-102, hd2=-42,
+                          Ls=dict(fa1=1, fa2=1))
+S['qg_rise'] = P(t=-40, h=-55, spine=0.03, ua1=-100, fa1=-110, hd1=-140, ua2=-102, fa2=-112, hd2=-142,
+                 th1=-75, sh1=-100, ft1=0, th2=-77, sh2=-102, ft2=0)
+# 12-15 Paida on the head, face and chest: one hand taps, the other hangs
+S['pd_crown'] = fpose(farm('2', (0.04, 0.83), -20, 'up'), _DOWN1)
+S['pd_crown2'] = fpose(farm('2', (0.02, 0.88), -20, 'up'), _DOWN1)
+S['pd_brow'] = fpose(farm('2', (-0.005, 0.735), 82, 'down'), _DOWN1)
+S['pd_brow2'] = fpose(farm('2', (-0.03, 0.71), 82, 'down'), _DOWN1)
+S['pd_chin'] = fpose(farm('2', (-0.005, 0.63), 72, 'down'), _DOWN1)
+S['pd_chin2'] = fpose(farm('2', (-0.03, 0.605), 72, 'down'), _DOWN1)
+S['pd_chest_a'] = fpose(farm('1', (0.005, 0.44), 185, 'side', Ls=dict(hd1=.6)), farm('2', (-0.07, 0.38), 60, 'down', Ls=dict(hd2=.6)),
+                        Ls=dict(hd1=.6, hd2=.6))
+S['pd_chest_b'] = mirror(S['pd_chest_a'])
+# 16-17 Paida on the arms: the left arm reaches forward (palm up, then palm down), the right hand taps along it
+_LA_UP = dict(ua1=-22, fa1=-14, hd1=-8, Ls=dict(ua1=.56, fa1=.56, hd1=.8))
+_LA_DN = dict(ua1=-8, fa1=-4, hd1=-2, Ls=dict(ua1=.5, fa1=.5, hd1=.8))
+def _along(arm, k):
+    """point k/4 of the way from the shoulder to the palm of the reaching arm, a little above it"""
+    L = arm['Ls']; s = (0.165, 0.47)
+    e = (s[0] + _UA * L['ua1'] * _m.cos(_m.radians(arm['ua1'])), s[1] + _UA * L['ua1'] * _m.sin(_m.radians(arm['ua1'])))
+    w = (e[0] + _FA * L['fa1'] * _m.cos(_m.radians(arm['fa1'])), e[1] + _FA * L['fa1'] * _m.sin(_m.radians(arm['fa1'])))
+    pts = [s, ((s[0] + e[0]) / 2, (s[1] + e[1]) / 2), e, ((e[0] + w[0]) / 2, (e[1] + w[1]) / 2), w]
+    return (pts[k][0], pts[k][1] + 0.035)
+for _nm, _arm in [('pd_in', _LA_UP), ('pd_out', _LA_DN)]:
+    for _k in range(5):
+        S[f'{_nm}{_k}'] = fpose(farm('2', _along(_arm, _k), -35, 'down'), dict(_arm), Ls=dict(_arm['Ls']))
+        S[f'{_nm}{_k}_m'] = mirror(S[f'{_nm}{_k}'])
+# 18-19 Paida on the legs, side view: fold forward tapping down the front/inside, then the back/outside
+def _sarm(t, tip, hd, fwd=True):
+    sh = (0.47 * _m.cos(_m.radians(t)), 0.47 * _m.sin(_m.radians(t)))
+    w = (tip[0] - _HD * _m.cos(_m.radians(hd)), tip[1] - _HD * _m.sin(_m.radians(hd)))
+    ua, fa = _ik(sh, w, _UA, _FA, (lambda e: e[0]) if fwd else (lambda e: -e[0]))
+    return dict(ua1=ua, fa1=fa, hd1=hd, ua2=ua - 1.5, fa2=fa - 1.5, hd2=hd - 1)
+_KN = dict(th1=-84, sh1=-95, ft1=0, th2=-85, sh2=-96, ft2=-1)
+for _nm, _t, _tip, _hd, _fwd in [('pd_lf0', 88, (0.11, 0.07), -100, True), ('pd_lf1', 55, (0.1, -0.2), -100, True),
+                                  ('pd_lf2', 15, (0.11, -0.44), -95, True), ('pd_lf3', -40, (0.1, -0.7), -95, True),
+                                  ('pd_lb0', 95, (-0.12, 0.24), -85, False), ('pd_lb1', 75, (-0.12, -0.03), -85, False),
+                                  ('pd_lb2', 40, (-0.08, -0.28), -80, False), ('pd_lb3', -45, (-0.07, -0.6), -80, False)]:
+    S[_nm] = dict(_KN, t=_t, h=_t - (8 if _t < 80 else 0), spine=0.02 if _t < 60 else 0, **_sarm(_t, _tip, _hd, _fwd))
+
 POSES = S
